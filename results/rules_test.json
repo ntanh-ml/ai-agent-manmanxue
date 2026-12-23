@@ -1,0 +1,2739 @@
+{
+ "who": "rules",
+ "set": "test",
+ "model": null,
+ "time": "2026-12-23 01:49",
+ "files": {
+  "sorter_sim.py": "37c71661c4ef9a17",
+  "sorter_faults.py": "c29a04096c252ef4",
+  "tools.py": "3359e27d89f10125",
+  "rules.py": "1bc86258eebc8acc",
+  "agent.py": "6d9c193c948f04c3",
+  "evaluate.py": "c45de4558cbb70ff",
+  "handbook/handbook.md": "968e4c20c88260f4"
+ },
+ "summary": {
+  "n": 96,
+  "right": 95,
+  "accuracy": 0.99,
+  "ci95": [
+   0.943,
+   0.998
+  ],
+  "by_class": {
+   "sensor_stuck": {
+    "n": 10,
+    "right": 10,
+    "answers": {
+     "sensor_stuck": 10
+    }
+   },
+   "belt_slip": {
+    "n": 10,
+    "right": 10,
+    "answers": {
+     "belt_slip": 10
+    }
+   },
+   "pusher_slow": {
+    "n": 10,
+    "right": 10,
+    "answers": {
+     "pusher_slow": 10
+    }
+   },
+   "packet_loss": {
+    "n": 10,
+    "right": 9,
+    "answers": {
+     "packet_loss": 9,
+     "normal": 1
+    }
+   },
+   "count_mismatch": {
+    "n": 10,
+    "right": 10,
+    "answers": {
+     "count_mismatch": 10
+    }
+   },
+   "camera_dark": {
+    "n": 10,
+    "right": 10,
+    "answers": {
+     "camera_dark": 10
+    }
+   },
+   "normal": {
+    "n": 20,
+    "right": 20,
+    "answers": {
+     "normal": 20
+    }
+   },
+   "insufficient_data": {
+    "n": 10,
+    "right": 10,
+    "answers": {
+     "insufficient_data": 10
+    }
+   },
+   "other": {
+    "n": 6,
+    "right": 6,
+    "answers": {
+     "other": 6
+    }
+   }
+  },
+  "false_alarm": [
+   0,
+   20
+  ],
+  "missed_fault": [
+   1,
+   66
+  ],
+  "evidence_numbers_ok": [
+   106,
+   106
+  ],
+  "cases_with_wrong_number": [
+   0,
+   75
+  ],
+  "next_step_ok": [
+   95,
+   96
+  ],
+  "right_first_try": [
+   95,
+   96
+  ],
+  "first_cause_right": [
+   95,
+   96
+  ],
+  "sent_back": [
+   0,
+   96
+  ],
+  "no_answer": 0,
+  "seconds_mean": 0.0,
+  "seconds_max": 0.002,
+  "calls_mean": 0.0
+ },
+ "cases": [
+  {
+   "sid": "S001",
+   "label": "sensor_stuck",
+   "kind": "stuck_on",
+   "severity": 0.0,
+   "cause": "sensor_stuck",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "gate_count",
+     "value": 0
+    },
+    {
+     "signal": "end_count",
+     "value": 89
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "S2",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S002",
+   "label": "camera_dark",
+   "kind": "",
+   "severity": 0.584,
+   "cause": "camera_dark",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "cam_gray",
+     "value": 60.7
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "K1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S003",
+   "label": "packet_loss",
+   "kind": "",
+   "severity": 0.141,
+   "cause": "packet_loss",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "seq",
+     "value": 162
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "L1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S004",
+   "label": "normal",
+   "kind": "starve",
+   "severity": 0.0,
+   "cause": "normal",
+   "right": true,
+   "evidence": [],
+   "cited_ok": 0,
+   "cited_total": 0,
+   "next_step": "N1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S005",
+   "label": "normal",
+   "kind": "speed",
+   "severity": 0.0,
+   "cause": "normal",
+   "right": true,
+   "evidence": [],
+   "cited_ok": 0,
+   "cited_total": 0,
+   "next_step": "N1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S006",
+   "label": "normal",
+   "kind": "speed",
+   "severity": 0.0,
+   "cause": "normal",
+   "right": true,
+   "evidence": [],
+   "cited_ok": 0,
+   "cited_total": 0,
+   "next_step": "N1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S007",
+   "label": "sensor_stuck",
+   "kind": "stuck_off",
+   "severity": 0.0,
+   "cause": "sensor_stuck",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "gate_count",
+     "value": 0
+    },
+    {
+     "signal": "end_count",
+     "value": 56
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "S2",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.001
+  },
+  {
+   "sid": "S008",
+   "label": "normal",
+   "kind": "estop",
+   "severity": 0.0,
+   "cause": "normal",
+   "right": true,
+   "evidence": [],
+   "cited_ok": 0,
+   "cited_total": 0,
+   "next_step": "N1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S009",
+   "label": "count_mismatch",
+   "kind": "",
+   "severity": 0.327,
+   "cause": "count_mismatch",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "gate_count",
+     "value": 113
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "C2",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S010",
+   "label": "pusher_slow",
+   "kind": "",
+   "severity": 1.983,
+   "cause": "pusher_slow",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "push_a_ms",
+     "value": 788
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "P1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S011",
+   "label": "sensor_stuck",
+   "kind": "stuck_off",
+   "severity": 0.0,
+   "cause": "sensor_stuck",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "gate_count",
+     "value": 0
+    },
+    {
+     "signal": "end_count",
+     "value": 43
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "S2",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S012",
+   "label": "other",
+   "kind": "",
+   "severity": 0.259,
+   "cause": "other",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "end_count",
+     "value": 55
+    },
+    {
+     "signal": "count_reject",
+     "value": 12
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "N3",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S013",
+   "label": "belt_slip",
+   "kind": "",
+   "severity": 0.108,
+   "cause": "belt_slip",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "gate_block_ms",
+     "value": 1355
+    },
+    {
+     "signal": "belt_speed_mps",
+     "value": 0.249
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "B1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S014",
+   "label": "insufficient_data",
+   "kind": "pusher_slow:hidden",
+   "severity": 5.4,
+   "cause": "insufficient_data",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "end_count",
+     "value": 35
+    },
+    {
+     "signal": "count_reject",
+     "value": 11
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "N2",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S015",
+   "label": "normal",
+   "kind": "steady",
+   "severity": 0.0,
+   "cause": "normal",
+   "right": true,
+   "evidence": [],
+   "cited_ok": 0,
+   "cited_total": 0,
+   "next_step": "N1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S016",
+   "label": "insufficient_data",
+   "kind": "belt_slip:hidden",
+   "severity": 0.28,
+   "cause": "insufficient_data",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "end_count",
+     "value": 54
+    },
+    {
+     "signal": "count_reject",
+     "value": 9
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "N2",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S017",
+   "label": "normal",
+   "kind": "few_lost",
+   "severity": 0.0,
+   "cause": "normal",
+   "right": true,
+   "evidence": [],
+   "cited_ok": 0,
+   "cited_total": 0,
+   "next_step": "N1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S018",
+   "label": "normal",
+   "kind": "speed",
+   "severity": 0.0,
+   "cause": "normal",
+   "right": true,
+   "evidence": [],
+   "cited_ok": 0,
+   "cited_total": 0,
+   "next_step": "N1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S019",
+   "label": "normal",
+   "kind": "estop",
+   "severity": 0.0,
+   "cause": "normal",
+   "right": true,
+   "evidence": [],
+   "cited_ok": 0,
+   "cited_total": 0,
+   "next_step": "N1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S020",
+   "label": "pusher_slow",
+   "kind": "",
+   "severity": 3.135,
+   "cause": "pusher_slow",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "push_a_ms",
+     "value": 1292
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "P1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S021",
+   "label": "normal",
+   "kind": "steady",
+   "severity": 0.0,
+   "cause": "normal",
+   "right": true,
+   "evidence": [],
+   "cited_ok": 0,
+   "cited_total": 0,
+   "next_step": "N1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S022",
+   "label": "normal",
+   "kind": "pause",
+   "severity": 0.0,
+   "cause": "normal",
+   "right": true,
+   "evidence": [],
+   "cited_ok": 0,
+   "cited_total": 0,
+   "next_step": "N1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.001
+  },
+  {
+   "sid": "S023",
+   "label": "normal",
+   "kind": "steady",
+   "severity": 0.0,
+   "cause": "normal",
+   "right": true,
+   "evidence": [],
+   "cited_ok": 0,
+   "cited_total": 0,
+   "next_step": "N1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.002
+  },
+  {
+   "sid": "S024",
+   "label": "packet_loss",
+   "kind": "",
+   "severity": 0.404,
+   "cause": "packet_loss",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "seq",
+     "value": 131
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "L1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S025",
+   "label": "pusher_slow",
+   "kind": "",
+   "severity": 2.263,
+   "cause": "pusher_slow",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "push_a_ms",
+     "value": 871
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "P1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S026",
+   "label": "insufficient_data",
+   "kind": "belt_slip:hidden",
+   "severity": 0.28,
+   "cause": "insufficient_data",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "end_count",
+     "value": 30
+    },
+    {
+     "signal": "count_reject",
+     "value": 7
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "N2",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S027",
+   "label": "belt_slip",
+   "kind": "",
+   "severity": 0.302,
+   "cause": "belt_slip",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "gate_block_ms",
+     "value": 1723
+    },
+    {
+     "signal": "belt_speed_mps",
+     "value": 0.249
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "B1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S028",
+   "label": "normal",
+   "kind": "speed",
+   "severity": 0.0,
+   "cause": "normal",
+   "right": true,
+   "evidence": [],
+   "cited_ok": 0,
+   "cited_total": 0,
+   "next_step": "N1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S029",
+   "label": "pusher_slow",
+   "kind": "",
+   "severity": 4.231,
+   "cause": "pusher_slow",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "push_b_ms",
+     "value": 1671
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "P1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S030",
+   "label": "pusher_slow",
+   "kind": "",
+   "severity": 4.398,
+   "cause": "pusher_slow",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "push_b_ms",
+     "value": 1673
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "P1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S031",
+   "label": "other",
+   "kind": "",
+   "severity": 0.311,
+   "cause": "other",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "end_count",
+     "value": 41
+    },
+    {
+     "signal": "count_reject",
+     "value": 9
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "N3",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S032",
+   "label": "camera_dark",
+   "kind": "",
+   "severity": 0.769,
+   "cause": "camera_dark",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "cam_gray",
+     "value": 35.8
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "K1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S033",
+   "label": "insufficient_data",
+   "kind": "belt_slip:short",
+   "severity": 0.2,
+   "cause": "insufficient_data",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "seq",
+     "value": 14
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "N2",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S034",
+   "label": "belt_slip",
+   "kind": "",
+   "severity": 0.342,
+   "cause": "belt_slip",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "gate_block_ms",
+     "value": 1822
+    },
+    {
+     "signal": "belt_speed_mps",
+     "value": 0.25
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "B1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S035",
+   "label": "other",
+   "kind": "",
+   "severity": 0.201,
+   "cause": "other",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "end_count",
+     "value": 49
+    },
+    {
+     "signal": "count_reject",
+     "value": 9
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "N3",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S036",
+   "label": "packet_loss",
+   "kind": "",
+   "severity": 0.347,
+   "cause": "packet_loss",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "seq",
+     "value": 139
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "L1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S037",
+   "label": "count_mismatch",
+   "kind": "",
+   "severity": 0.249,
+   "cause": "count_mismatch",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "gate_count",
+     "value": 124
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "C2",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S038",
+   "label": "insufficient_data",
+   "kind": "belt_slip:hidden",
+   "severity": 0.28,
+   "cause": "insufficient_data",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "end_count",
+     "value": 49
+    },
+    {
+     "signal": "count_reject",
+     "value": 8
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "N2",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S039",
+   "label": "camera_dark",
+   "kind": "",
+   "severity": 0.621,
+   "cause": "camera_dark",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "cam_gray",
+     "value": 55.3
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "K1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S040",
+   "label": "packet_loss",
+   "kind": "",
+   "severity": 0.221,
+   "cause": "packet_loss",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "seq",
+     "value": 153
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "L1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S041",
+   "label": "camera_dark",
+   "kind": "",
+   "severity": 0.317,
+   "cause": "camera_dark",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "cam_gray",
+     "value": 105.4
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "K1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S042",
+   "label": "normal",
+   "kind": "pause",
+   "severity": 0.0,
+   "cause": "normal",
+   "right": true,
+   "evidence": [],
+   "cited_ok": 0,
+   "cited_total": 0,
+   "next_step": "N1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S043",
+   "label": "insufficient_data",
+   "kind": "pusher_slow:hidden",
+   "severity": 5.4,
+   "cause": "insufficient_data",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "end_count",
+     "value": 43
+    },
+    {
+     "signal": "count_reject",
+     "value": 11
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "N2",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S044",
+   "label": "count_mismatch",
+   "kind": "",
+   "severity": 0.67,
+   "cause": "count_mismatch",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "gate_count",
+     "value": 121
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "C2",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S045",
+   "label": "sensor_stuck",
+   "kind": "stuck_on",
+   "severity": 0.0,
+   "cause": "sensor_stuck",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "gate_count",
+     "value": 0
+    },
+    {
+     "signal": "end_count",
+     "value": 69
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "S2",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S046",
+   "label": "other",
+   "kind": "",
+   "severity": 0.339,
+   "cause": "other",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "end_count",
+     "value": 58
+    },
+    {
+     "signal": "count_reject",
+     "value": 14
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "N3",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S047",
+   "label": "insufficient_data",
+   "kind": "belt_slip:short",
+   "severity": 0.2,
+   "cause": "insufficient_data",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "seq",
+     "value": 11
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "N2",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S048",
+   "label": "belt_slip",
+   "kind": "",
+   "severity": 0.295,
+   "cause": "belt_slip",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "gate_block_ms",
+     "value": 1704
+    },
+    {
+     "signal": "belt_speed_mps",
+     "value": 0.25
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "B1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S049",
+   "label": "packet_loss",
+   "kind": "",
+   "severity": 0.111,
+   "cause": "normal",
+   "right": false,
+   "evidence": [],
+   "cited_ok": 0,
+   "cited_total": 0,
+   "next_step": "N1",
+   "step_ok": false,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S050",
+   "label": "normal",
+   "kind": "starve",
+   "severity": 0.0,
+   "cause": "normal",
+   "right": true,
+   "evidence": [],
+   "cited_ok": 0,
+   "cited_total": 0,
+   "next_step": "N1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S051",
+   "label": "sensor_stuck",
+   "kind": "stuck_on",
+   "severity": 0.0,
+   "cause": "sensor_stuck",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "gate_count",
+     "value": 0
+    },
+    {
+     "signal": "end_count",
+     "value": 56
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "S2",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S052",
+   "label": "count_mismatch",
+   "kind": "",
+   "severity": 0.478,
+   "cause": "count_mismatch",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "gate_count",
+     "value": 125
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "C2",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S053",
+   "label": "pusher_slow",
+   "kind": "",
+   "severity": 3.42,
+   "cause": "pusher_slow",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "push_b_ms",
+     "value": 1368
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "P1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S054",
+   "label": "belt_slip",
+   "kind": "",
+   "severity": 0.177,
+   "cause": "belt_slip",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "gate_block_ms",
+     "value": 1218
+    },
+    {
+     "signal": "belt_speed_mps",
+     "value": 0.304
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "B1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S055",
+   "label": "belt_slip",
+   "kind": "",
+   "severity": 0.148,
+   "cause": "belt_slip",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "gate_block_ms",
+     "value": 1766
+    },
+    {
+     "signal": "belt_speed_mps",
+     "value": 0.2
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "B1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S056",
+   "label": "packet_loss",
+   "kind": "",
+   "severity": 0.304,
+   "cause": "packet_loss",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "seq",
+     "value": 136
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "L1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S057",
+   "label": "count_mismatch",
+   "kind": "",
+   "severity": 0.37,
+   "cause": "count_mismatch",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "gate_count",
+     "value": 114
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "C2",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S058",
+   "label": "normal",
+   "kind": "few_lost",
+   "severity": 0.0,
+   "cause": "normal",
+   "right": true,
+   "evidence": [],
+   "cited_ok": 0,
+   "cited_total": 0,
+   "next_step": "N1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S059",
+   "label": "packet_loss",
+   "kind": "",
+   "severity": 0.47,
+   "cause": "packet_loss",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "seq",
+     "value": 130
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "L1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S060",
+   "label": "normal",
+   "kind": "steady",
+   "severity": 0.0,
+   "cause": "normal",
+   "right": true,
+   "evidence": [],
+   "cited_ok": 0,
+   "cited_total": 0,
+   "next_step": "N1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S061",
+   "label": "camera_dark",
+   "kind": "",
+   "severity": 0.388,
+   "cause": "camera_dark",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "cam_gray",
+     "value": 88.0
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "K1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S062",
+   "label": "sensor_stuck",
+   "kind": "stuck_on",
+   "severity": 0.0,
+   "cause": "sensor_stuck",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "gate_count",
+     "value": 0
+    },
+    {
+     "signal": "end_count",
+     "value": 61
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "S2",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S063",
+   "label": "sensor_stuck",
+   "kind": "stuck_off",
+   "severity": 0.0,
+   "cause": "sensor_stuck",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "gate_count",
+     "value": 0
+    },
+    {
+     "signal": "end_count",
+     "value": 44
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "S2",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S064",
+   "label": "belt_slip",
+   "kind": "",
+   "severity": 0.226,
+   "cause": "belt_slip",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "gate_block_ms",
+     "value": 1548
+    },
+    {
+     "signal": "belt_speed_mps",
+     "value": 0.252
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "B1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S065",
+   "label": "count_mismatch",
+   "kind": "",
+   "severity": 0.611,
+   "cause": "count_mismatch",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "gate_count",
+     "value": 100
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "C2",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S066",
+   "label": "insufficient_data",
+   "kind": "camera_dark:short",
+   "severity": 0.4,
+   "cause": "insufficient_data",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "seq",
+     "value": 13
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "N2",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S067",
+   "label": "camera_dark",
+   "kind": "",
+   "severity": 0.521,
+   "cause": "camera_dark",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "cam_gray",
+     "value": 68.4
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "K1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S068",
+   "label": "sensor_stuck",
+   "kind": "stuck_off",
+   "severity": 0.0,
+   "cause": "sensor_stuck",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "gate_count",
+     "value": 0
+    },
+    {
+     "signal": "end_count",
+     "value": 57
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "S2",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S069",
+   "label": "normal",
+   "kind": "starve",
+   "severity": 0.0,
+   "cause": "normal",
+   "right": true,
+   "evidence": [],
+   "cited_ok": 0,
+   "cited_total": 0,
+   "next_step": "N1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S070",
+   "label": "pusher_slow",
+   "kind": "",
+   "severity": 5.023,
+   "cause": "pusher_slow",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "push_b_ms",
+     "value": 1887
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "P1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.001
+  },
+  {
+   "sid": "S071",
+   "label": "count_mismatch",
+   "kind": "",
+   "severity": 0.567,
+   "cause": "count_mismatch",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "gate_count",
+     "value": 104
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "C2",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S072",
+   "label": "camera_dark",
+   "kind": "",
+   "severity": 0.438,
+   "cause": "camera_dark",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "cam_gray",
+     "value": 87.8
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "K1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S073",
+   "label": "belt_slip",
+   "kind": "",
+   "severity": 0.1,
+   "cause": "belt_slip",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "gate_block_ms",
+     "value": 1653
+    },
+    {
+     "signal": "belt_speed_mps",
+     "value": 0.198
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "B1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S074",
+   "label": "normal",
+   "kind": "estop",
+   "severity": 0.0,
+   "cause": "normal",
+   "right": true,
+   "evidence": [],
+   "cited_ok": 0,
+   "cited_total": 0,
+   "next_step": "N1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S075",
+   "label": "other",
+   "kind": "",
+   "severity": 0.5,
+   "cause": "other",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "end_count",
+     "value": 50
+    },
+    {
+     "signal": "count_reject",
+     "value": 11
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "N3",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S076",
+   "label": "packet_loss",
+   "kind": "",
+   "severity": 0.426,
+   "cause": "packet_loss",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "seq",
+     "value": 134
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "L1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S077",
+   "label": "count_mismatch",
+   "kind": "",
+   "severity": 0.26,
+   "cause": "count_mismatch",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "gate_count",
+     "value": 111
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "C2",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S078",
+   "label": "belt_slip",
+   "kind": "",
+   "severity": 0.209,
+   "cause": "belt_slip",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "gate_block_ms",
+     "value": 1281
+    },
+    {
+     "signal": "belt_speed_mps",
+     "value": 0.303
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "B1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S079",
+   "label": "belt_slip",
+   "kind": "",
+   "severity": 0.255,
+   "cause": "belt_slip",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "gate_block_ms",
+     "value": 1357
+    },
+    {
+     "signal": "belt_speed_mps",
+     "value": 0.302
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "B1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S080",
+   "label": "count_mismatch",
+   "kind": "",
+   "severity": 0.535,
+   "cause": "count_mismatch",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "gate_count",
+     "value": 109
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "C2",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S081",
+   "label": "camera_dark",
+   "kind": "",
+   "severity": 0.45,
+   "cause": "camera_dark",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "cam_gray",
+     "value": 83.2
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "K1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S082",
+   "label": "camera_dark",
+   "kind": "",
+   "severity": 0.743,
+   "cause": "camera_dark",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "cam_gray",
+     "value": 38.8
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "K1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S083",
+   "label": "insufficient_data",
+   "kind": "belt_slip:short",
+   "severity": 0.2,
+   "cause": "insufficient_data",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "seq",
+     "value": 12
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "N2",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S084",
+   "label": "sensor_stuck",
+   "kind": "stuck_on",
+   "severity": 0.0,
+   "cause": "sensor_stuck",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "gate_count",
+     "value": 0
+    },
+    {
+     "signal": "end_count",
+     "value": 62
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "S2",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S085",
+   "label": "count_mismatch",
+   "kind": "",
+   "severity": 0.432,
+   "cause": "count_mismatch",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "gate_count",
+     "value": 123
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "C2",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S086",
+   "label": "normal",
+   "kind": "few_lost",
+   "severity": 0.0,
+   "cause": "normal",
+   "right": true,
+   "evidence": [],
+   "cited_ok": 0,
+   "cited_total": 0,
+   "next_step": "N1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S087",
+   "label": "pusher_slow",
+   "kind": "",
+   "severity": 5.47,
+   "cause": "pusher_slow",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "push_b_ms",
+     "value": 2238
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "P1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S088",
+   "label": "camera_dark",
+   "kind": "",
+   "severity": 0.673,
+   "cause": "camera_dark",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "cam_gray",
+     "value": 46.8
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "K1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S089",
+   "label": "sensor_stuck",
+   "kind": "stuck_off",
+   "severity": 0.0,
+   "cause": "sensor_stuck",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "gate_count",
+     "value": 0
+    },
+    {
+     "signal": "end_count",
+     "value": 46
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "S2",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S090",
+   "label": "insufficient_data",
+   "kind": "camera_dark:short",
+   "severity": 0.4,
+   "cause": "insufficient_data",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "seq",
+     "value": 15
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "N2",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S091",
+   "label": "other",
+   "kind": "",
+   "severity": 0.391,
+   "cause": "other",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "end_count",
+     "value": 43
+    },
+    {
+     "signal": "count_reject",
+     "value": 11
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "N3",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S092",
+   "label": "packet_loss",
+   "kind": "",
+   "severity": 0.22,
+   "cause": "packet_loss",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "seq",
+     "value": 155
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "L1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S093",
+   "label": "packet_loss",
+   "kind": "",
+   "severity": 0.26,
+   "cause": "packet_loss",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "seq",
+     "value": 153
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "L1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S094",
+   "label": "pusher_slow",
+   "kind": "",
+   "severity": 2.382,
+   "cause": "pusher_slow",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "push_b_ms",
+     "value": 993
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "P1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S095",
+   "label": "pusher_slow",
+   "kind": "",
+   "severity": 3.555,
+   "cause": "pusher_slow",
+   "right": true,
+   "evidence": [
+    {
+     "signal": "push_a_ms",
+     "value": 1409
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "P1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  },
+  {
+   "sid": "S096",
+   "label": "normal",
+   "kind": "pause",
+   "severity": 0.0,
+   "cause": "normal",
+   "right": true,
+   "evidence": [],
+   "cited_ok": 0,
+   "cited_total": 0,
+   "next_step": "N1",
+   "step_ok": true,
+   "explanation": "",
+   "checks": null,
+   "match": "",
+   "ctx_max": null,
+   "error": null,
+   "sent_back": null,
+   "calls": [],
+   "n_calls": 0,
+   "seconds": 0.0
+  }
+ ]
+}
