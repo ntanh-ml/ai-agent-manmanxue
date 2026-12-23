@@ -1,0 +1,2244 @@
+{
+ "who": "agent",
+ "set": "unforeseen",
+ "model": "qwen3:14b",
+ "time": "2026-12-23 03:10",
+ "files": {
+  "sorter_sim.py": "37c71661c4ef9a17",
+  "sorter_faults.py": "c29a04096c252ef4",
+  "tools.py": "3359e27d89f10125",
+  "rules.py": "1bc86258eebc8acc",
+  "agent.py": "6d9c193c948f04c3",
+  "evaluate.py": "c45de4558cbb70ff",
+  "handbook/handbook.md": "968e4c20c88260f4"
+ },
+ "summary": {
+  "n": 30,
+  "right": 15,
+  "accuracy": 0.5,
+  "ci95": [
+   0.332,
+   0.668
+  ],
+  "by_class": {
+   "sensor_stuck": {
+    "n": 6,
+    "right": 0,
+    "answers": {
+     "other": 3,
+     "count_mismatch": 3
+    }
+   },
+   "belt_slip": {
+    "n": 6,
+    "right": 3,
+    "answers": {
+     "belt_slip": 3,
+     "count_mismatch": 3
+    }
+   },
+   "pusher_slow": {
+    "n": 6,
+    "right": 6,
+    "answers": {
+     "pusher_slow": 6
+    }
+   },
+   "count_mismatch": {
+    "n": 6,
+    "right": 0,
+    "answers": {
+     "normal": 1,
+     "belt_slip": 5
+    }
+   },
+   "camera_dark": {
+    "n": 6,
+    "right": 6,
+    "answers": {
+     "camera_dark": 6
+    }
+   }
+  },
+  "false_alarm": [
+   0,
+   0
+  ],
+  "missed_fault": [
+   1,
+   30
+  ],
+  "evidence_numbers_ok": [
+   68,
+   68
+  ],
+  "cases_with_wrong_number": [
+   0,
+   30
+  ],
+  "next_step_ok": [
+   14,
+   30
+  ],
+  "right_first_try": [
+   12,
+   30
+  ],
+  "first_cause_right": [
+   15,
+   30
+  ],
+  "sent_back": [
+   11,
+   30
+  ],
+  "no_answer": 0,
+  "seconds_mean": 39.4,
+  "seconds_max": 69.7,
+  "calls_mean": 5.1
+ },
+ "cases": [
+  {
+   "sid": "U001",
+   "label": "belt_slip",
+   "kind": "U2",
+   "severity": 0.293,
+   "cause": "count_mismatch",
+   "right": false,
+   "evidence": [
+    {
+     "meaning": "尾端比剔除多出來的箱數，從開始累計",
+     "signal": "end_minus_reject",
+     "value": 9
+    },
+    {
+     "meaning": "檢測門光電累計次數（箱）",
+     "signal": "gate_count_total",
+     "value": 101
+    },
+    {
+     "meaning": "A 推桿動作完成次數（箱）",
+     "signal": "count_a_total",
+     "value": 52
+    },
+    {
+     "meaning": "B 推桿動作完成次數（箱）",
+     "signal": "count_b_total",
+     "value": 39
+    }
+   ],
+   "cited_ok": 4,
+   "cited_total": 4,
+   "next_step": "C1",
+   "step_ok": false,
+   "explanation": "gate_count 的增加量明顯大於 count_a ＋ count_b ＋ end_count，差距超過 6 箱，而且越來越大。",
+   "checks": {
+    "block_ratio": "too_high",
+    "cam_gray": "normal",
+    "end_minus_reject": "too_high",
+    "gate_minus_out": "too_low",
+    "gate_on_ratio": "normal",
+    "push_a_ms": "normal",
+    "push_b_ms": "normal",
+    "samples": "normal"
+   },
+   "match": "end_minus_reject 是高，訊號都有接，上面六種都不像",
+   "ctx_max": 4098,
+   "error": null,
+   "sent_back": null,
+   "calls": [
+    [
+     "list_signals",
+     {}
+    ],
+    [
+     "overview",
+     {}
+    ],
+    [
+     "read_alarms",
+     {}
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "end_minus_reject"
+     }
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "count_mismatch"
+     }
+    ]
+   ],
+   "n_calls": 5,
+   "seconds": 34.9
+  },
+  {
+   "sid": "U002",
+   "label": "belt_slip",
+   "kind": "U1",
+   "severity": 0.27,
+   "cause": "count_mismatch",
+   "right": false,
+   "evidence": [
+    {
+     "meaning": "尾端比剔除多出來的箱數",
+     "signal": "end_minus_reject",
+     "value": 15
+    },
+    {
+     "meaning": "檢測門比三個出口多算的箱數",
+     "signal": "gate_minus_out",
+     "value": -14
+    },
+    {
+     "meaning": "gate_block_ms × 速度 ÷ 300",
+     "signal": "block_ratio",
+     "value": 1.31
+    },
+    {
+     "meaning": "最近一箱擋住檢測門光電的時間",
+     "signal": "gate_block_ms",
+     "value": 1570.07
+    }
+   ],
+   "cited_ok": 4,
+   "cited_total": 4,
+   "next_step": "C1",
+   "step_ok": false,
+   "explanation": "gate_count 的增加量明顯大於 count_a ＋ count_b ＋ end_count，差距超過 6 箱，而且越來越大。gate_block_ms 有時候只有 40–120 ms，表示同一箱被算了兩次。",
+   "checks": {
+    "block_ratio": "too_high",
+    "cam_gray": "normal",
+    "end_minus_reject": "too_high",
+    "gate_minus_out": "too_low",
+    "gate_on_ratio": "normal",
+    "push_a_ms": "normal",
+    "push_b_ms": "normal",
+    "samples": "normal"
+   },
+   "match": "end_minus_reject 是高，訊號都有接，上面六種都不像",
+   "ctx_max": 4135,
+   "error": null,
+   "sent_back": null,
+   "calls": [
+    [
+     "list_signals",
+     {}
+    ],
+    [
+     "overview",
+     {}
+    ],
+    [
+     "read_alarms",
+     {}
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "end_minus_reject"
+     }
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "count_mismatch"
+     }
+    ]
+   ],
+   "n_calls": 5,
+   "seconds": 36.9
+  },
+  {
+   "sid": "U003",
+   "label": "sensor_stuck",
+   "kind": "U3 stuck_off",
+   "severity": 0.0,
+   "cause": "other",
+   "right": false,
+   "evidence": [
+    {
+     "meaning": "gate_on_ratio 一直是 0",
+     "signal": "gate_on_ratio",
+     "value": 0
+    },
+    {
+     "meaning": "end_minus_reject 高於正常範圍",
+     "signal": "end_minus_reject",
+     "value": 54
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "N1",
+   "step_ok": false,
+   "explanation": "gate_on_ratio 一直是 0，但 end_minus_reject 高，與 sensor_stuck 的徵兆不完全符合。",
+   "checks": {
+    "block_ratio": "normal",
+    "cam_gray": "normal",
+    "end_minus_reject": "too_high",
+    "gate_minus_out": "too_low",
+    "gate_on_ratio": "too_low",
+    "push_a_ms": "normal",
+    "push_b_ms": "normal",
+    "samples": "normal"
+   },
+   "match": "checks 裡 end_minus_reject 不正常，對應對照表 01 sensor_stuck；手冊的徵兆沒有真的出現在數字裡",
+   "ctx_max": 4601,
+   "error": null,
+   "sent_back": {
+    "cause": "other",
+    "why": "下一步代碼 N2 不是手冊裡 other 的代碼。請再看一次手冊那一節，確認原因和代碼一致。"
+   },
+   "calls": [
+    [
+     "list_signals",
+     {}
+    ],
+    [
+     "overview",
+     {}
+    ],
+    [
+     "read_alarms",
+     {}
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "end_minus_reject"
+     }
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "gate_on_ratio"
+     }
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "sensor_stuck"
+     }
+    ]
+   ],
+   "n_calls": 6,
+   "seconds": 48.7
+  },
+  {
+   "sid": "U004",
+   "label": "camera_dark",
+   "kind": "U2",
+   "severity": 0.522,
+   "cause": "camera_dark",
+   "right": true,
+   "evidence": [
+    {
+     "meaning": "相機畫面平均灰階（0–255）",
+     "signal": "cam_gray",
+     "value": 70.71
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "K1",
+   "step_ok": true,
+   "explanation": "cam_gray 在最後一段的平均值為 70.71，低於正常範圍 135–165，顯示相機畫面過暗。",
+   "checks": {
+    "block_ratio": "normal",
+    "cam_gray": "too_low",
+    "end_minus_reject": "normal",
+    "gate_minus_out": "normal",
+    "gate_on_ratio": "normal",
+    "push_a_ms": "normal",
+    "push_b_ms": "normal",
+    "samples": "normal"
+   },
+   "match": "cam_gray 是低，而且低於 120 → 看 06 camera_dark",
+   "ctx_max": 4402,
+   "error": null,
+   "sent_back": {
+    "cause": "camera_dark",
+    "why": "還沒查過手冊的 camera_dark 這一節。請先用 search_handbook 查，徵兆都對得上再交；對不上就換一個原因。"
+   },
+   "calls": [
+    [
+     "list_signals",
+     {}
+    ],
+    [
+     "overview",
+     {}
+    ],
+    [
+     "read_signal",
+     {
+      "name": "cam_gray",
+      "t_from": 150,
+      "t_to": 180,
+      "buckets": 6
+     }
+    ],
+    [
+     "read_alarms",
+     {}
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "camera_dark"
+     }
+    ]
+   ],
+   "n_calls": 5,
+   "seconds": 44.4
+  },
+  {
+   "sid": "U005",
+   "label": "sensor_stuck",
+   "kind": "U3 stuck_on",
+   "severity": 0.0,
+   "cause": "other",
+   "right": false,
+   "evidence": [
+    {
+     "meaning": "尾端比剔除多出來的箱數，從開始累計",
+     "signal": "end_minus_reject",
+     "value": 39
+    },
+    {
+     "meaning": "最近一箱擋住檢測門光電的時間（ms）",
+     "signal": "gate_block_ms",
+     "value": 1501
+    },
+    {
+     "meaning": "由變頻器頻率換算的輸送帶速度（m/s）",
+     "signal": "belt_speed_mps",
+     "value": 0.15
+    }
+   ],
+   "cited_ok": 3,
+   "cited_total": 3,
+   "next_step": "O1",
+   "step_ok": false,
+   "explanation": "end_minus_reject 高，但其他徵兆不對應任何已知故障。",
+   "checks": {
+    "block_ratio": "too_low",
+    "cam_gray": "normal",
+    "end_minus_reject": "too_high",
+    "gate_minus_out": "too_low",
+    "gate_on_ratio": "too_high",
+    "push_a_ms": "normal",
+    "push_b_ms": "normal",
+    "samples": "normal"
+   },
+   "match": "end_minus_reject 是高，訊號都有接，上面六種都不像",
+   "ctx_max": 5470,
+   "error": null,
+   "sent_back": {
+    "cause": "other",
+    "why": "下一步代碼 O1 檢查光電、推桿、尾端之間的時序邏輯。O2 檢查 PLC 程式有沒有錯誤。 不是手冊裡 other 的代碼。請再看一次手冊那一節，確認原因和代碼一致。"
+   },
+   "calls": [
+    [
+     "list_signals",
+     {}
+    ],
+    [
+     "overview",
+     {}
+    ],
+    [
+     "read_alarms",
+     {}
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "sensor_stuck"
+     }
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "belt_slip"
+     }
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "pusher_slow"
+     }
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "packet_loss"
+     }
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "count_mismatch"
+     }
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "camera_dark"
+     }
+    ]
+   ],
+   "n_calls": 9,
+   "seconds": 69.7
+  },
+  {
+   "sid": "U006",
+   "label": "sensor_stuck",
+   "kind": "U2 stuck_on",
+   "severity": 0.0,
+   "cause": "other",
+   "right": false,
+   "evidence": [
+    {
+     "meaning": "尾端比剔除多出來的箱數，從開始累計",
+     "signal": "end_minus_reject",
+     "value": 16
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "C1",
+   "step_ok": false,
+   "explanation": "end_minus_reject 高，但與其他訊號不一致，可能是計數不一致的問題。",
+   "checks": {
+    "block_ratio": "正常",
+    "cam_gray": "正常",
+    "end_minus_reject": "too_high",
+    "gate_minus_out": "正常",
+    "gate_on_ratio": "正常",
+    "push_a_ms": "正常",
+    "push_b_ms": "正常",
+    "samples": "normal"
+   },
+   "match": "end_minus_reject 是高，訊號都有接，上面六種都不像",
+   "ctx_max": 4216,
+   "error": null,
+   "sent_back": {
+    "cause": "other",
+    "why": "下一步代碼 C1 不是手冊裡 other 的代碼。請再看一次手冊那一節，確認原因和代碼一致。"
+   },
+   "calls": [
+    [
+     "list_signals",
+     {}
+    ],
+    [
+     "overview",
+     {}
+    ],
+    [
+     "read_alarms",
+     {}
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "end_minus_reject"
+     }
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "count_mismatch"
+     }
+    ]
+   ],
+   "n_calls": 5,
+   "seconds": 40.1
+  },
+  {
+   "sid": "U007",
+   "label": "pusher_slow",
+   "kind": "U1",
+   "severity": 3.554,
+   "cause": "pusher_slow",
+   "right": true,
+   "evidence": [
+    {
+     "meaning": "A 推桿行程時間明顯變長，超過 550 ms",
+     "signal": "push_a_ms",
+     "value": 1046.57
+    },
+    {
+     "meaning": "尾端比剔除多出 12 箱，箱子已經走過頭",
+     "signal": "end_minus_reject",
+     "value": 12
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "P1",
+   "step_ok": true,
+   "explanation": "A 推桿動作變慢導致箱子走過頭，end_count 超過 count_reject。",
+   "checks": {
+    "block_ratio": "normal",
+    "cam_gray": "normal",
+    "end_minus_reject": "too_high",
+    "gate_minus_out": "normal",
+    "gate_on_ratio": "normal",
+    "push_a_ms": "too_high",
+    "push_b_ms": "normal",
+    "samples": "normal"
+   },
+   "match": "checks 裡 push_a_ms 和 end_minus_reject 不正常，對應對照表 03 pusher_slow 和 05 count_mismatch；手冊的徵兆 push_a_ms 超過 550 ms，end_count 超過 count_reject，數字裡有看到。",
+   "ctx_max": 4065,
+   "error": null,
+   "sent_back": null,
+   "calls": [
+    [
+     "list_signals",
+     {}
+    ],
+    [
+     "overview",
+     {}
+    ],
+    [
+     "read_alarms",
+     {}
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "end_minus_reject"
+     }
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "pusher_slow"
+     }
+    ]
+   ],
+   "n_calls": 5,
+   "seconds": 34.7
+  },
+  {
+   "sid": "U008",
+   "label": "count_mismatch",
+   "kind": "U1",
+   "severity": 0.423,
+   "cause": "belt_slip",
+   "right": false,
+   "evidence": [
+    {
+     "meaning": "block_ratio 低於正常範圍 0.95–1.07",
+     "signal": "block_ratio",
+     "value": 0.69
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "B1",
+   "step_ok": false,
+   "explanation": "block_ratio 在 60–90 秒間低於正常範圍，表示輸送帶可能有打滑現象。",
+   "checks": {
+    "block_ratio": "too_low",
+    "cam_gray": "normal",
+    "end_minus_reject": "normal",
+    "gate_minus_out": "normal",
+    "gate_on_ratio": "normal",
+    "push_a_ms": "normal",
+    "push_b_ms": "normal",
+    "samples": "normal"
+   },
+   "match": "block_ratio 是低，看 02 belt_slip",
+   "ctx_max": 4103,
+   "error": null,
+   "sent_back": {
+    "cause": "belt_slip",
+    "why": "還沒查過手冊的 belt_slip 這一節。請先用 search_handbook 查，徵兆都對得上再交；對不上就換一個原因。"
+   },
+   "calls": [
+    [
+     "list_signals",
+     {}
+    ],
+    [
+     "overview",
+     {}
+    ],
+    [
+     "read_alarms",
+     {}
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "belt_slip"
+     }
+    ]
+   ],
+   "n_calls": 4,
+   "seconds": 37.3
+  },
+  {
+   "sid": "U009",
+   "label": "belt_slip",
+   "kind": "U3",
+   "severity": 0.284,
+   "cause": "belt_slip",
+   "right": true,
+   "evidence": [
+    {
+     "meaning": "block_ratio 高於正常範圍 0.95–1.07",
+     "signal": "block_ratio",
+     "value": 1.4
+    },
+    {
+     "meaning": "belt_speed_mps 無變化，符合 belt_slip 的徵兆",
+     "signal": "belt_speed_mps",
+     "value": 0.35
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "B1",
+   "step_ok": true,
+   "explanation": "block_ratio 高於正常範圍，且 belt_speed_mps 無變化，符合 belt_slip 的徵兆。",
+   "checks": {
+    "block_ratio": "too_high",
+    "cam_gray": "normal",
+    "end_minus_reject": "too_high",
+    "gate_minus_out": "too_low",
+    "gate_on_ratio": "normal",
+    "push_a_ms": "normal",
+    "push_b_ms": "normal",
+    "samples": "normal"
+   },
+   "match": "block_ratio 是高（擋光時間變長），輸送帶速度沒變 → 看 02 belt_slip",
+   "ctx_max": 4479,
+   "error": null,
+   "sent_back": null,
+   "calls": [
+    [
+     "list_signals",
+     {}
+    ],
+    [
+     "overview",
+     {}
+    ],
+    [
+     "read_alarms",
+     {}
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "end_minus_reject"
+     }
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "block_ratio"
+     }
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "gate_minus_out"
+     }
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "belt_slip"
+     }
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "count_mismatch"
+     }
+    ]
+   ],
+   "n_calls": 8,
+   "seconds": 39.1
+  },
+  {
+   "sid": "U010",
+   "label": "belt_slip",
+   "kind": "U1",
+   "severity": 0.275,
+   "cause": "count_mismatch",
+   "right": false,
+   "evidence": [
+    {
+     "meaning": "尾端比剔除多出來的箱數",
+     "signal": "end_minus_reject",
+     "value": 17
+    },
+    {
+     "meaning": "檢測門比三個出口多算的箱數",
+     "signal": "gate_minus_out",
+     "value": -17
+    },
+    {
+     "meaning": "最近一箱擋住檢測門光電的時間（ms）",
+     "signal": "gate_block_ms",
+     "value": 1611.57
+    },
+    {
+     "meaning": "剔除箱數",
+     "signal": "count_reject_total",
+     "value": 11
+    }
+   ],
+   "cited_ok": 4,
+   "cited_total": 4,
+   "next_step": "C1",
+   "step_ok": false,
+   "explanation": "gate_count 的增加量明顯大於 count_a ＋ count_b ＋ end_count，差距超過 6 箱，而且越來越大。gate_block_ms 有時候只有 40–120 ms，表示同一箱被算了兩次。",
+   "checks": {
+    "block_ratio": "too_high",
+    "cam_gray": "normal",
+    "end_minus_reject": "too_high",
+    "gate_minus_out": "too_low",
+    "gate_on_ratio": "normal",
+    "push_a_ms": "normal",
+    "push_b_ms": "normal",
+    "samples": "normal"
+   },
+   "match": "end_minus_reject 是高，訊號都有接，上面六種都不像",
+   "ctx_max": 4131,
+   "error": null,
+   "sent_back": null,
+   "calls": [
+    [
+     "list_signals",
+     {}
+    ],
+    [
+     "overview",
+     {}
+    ],
+    [
+     "read_alarms",
+     {}
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "end_minus_reject"
+     }
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "count_mismatch"
+     }
+    ]
+   ],
+   "n_calls": 5,
+   "seconds": 36.4
+  },
+  {
+   "sid": "U011",
+   "label": "pusher_slow",
+   "kind": "U3",
+   "severity": 4.195,
+   "cause": "pusher_slow",
+   "right": true,
+   "evidence": [
+    {
+     "meaning": "A 推桿最近一次行程時間（ms）",
+     "signal": "push_a_ms",
+     "value": 1660.83
+    },
+    {
+     "meaning": "尾端比剔除多出來的箱數，從開始累計",
+     "signal": "end_minus_reject",
+     "value": 37
+    },
+    {
+     "meaning": "檢測門比三個出口多算的箱數，從開始累計",
+     "signal": "gate_minus_out",
+     "value": -37
+    },
+    {
+     "meaning": "由變頻器頻率換算的輸送帶速度（m/s）",
+     "signal": "belt_speed_mps",
+     "value": 0.35
+    }
+   ],
+   "cited_ok": 4,
+   "cited_total": 4,
+   "next_step": "P1",
+   "step_ok": true,
+   "explanation": "A 推桿行程時間過長，導致箱子走過頭，尾端出現非預期的箱子。",
+   "checks": {
+    "block_ratio": "normal",
+    "cam_gray": "normal",
+    "end_minus_reject": "too_high",
+    "gate_minus_out": "too_low",
+    "gate_on_ratio": "normal",
+    "push_a_ms": "too_high",
+    "push_b_ms": "normal",
+    "samples": "normal"
+   },
+   "match": "checks 裡 push_a_ms 不正常，對應對照表 03 pusher_slow，手冊的徵兆有出現",
+   "ctx_max": 4172,
+   "error": null,
+   "sent_back": null,
+   "calls": [
+    [
+     "list_signals",
+     {}
+    ],
+    [
+     "overview",
+     {}
+    ],
+    [
+     "read_alarms",
+     {}
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "pusher_slow"
+     }
+    ]
+   ],
+   "n_calls": 4,
+   "seconds": 35.5
+  },
+  {
+   "sid": "U012",
+   "label": "count_mismatch",
+   "kind": "U1",
+   "severity": 0.661,
+   "cause": "belt_slip",
+   "right": false,
+   "evidence": [
+    {
+     "meaning": "block_ratio 低於正常範圍 0.95–1.07",
+     "signal": "block_ratio",
+     "value": 0.58
+    },
+    {
+     "meaning": "belt_speed_mps 沒有變化，符合 belt_slip 的徵兆",
+     "signal": "belt_speed_mps",
+     "value": 0.2
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "B1",
+   "step_ok": false,
+   "explanation": "block_ratio 低於正常範圍，且 belt_speed_mps 沒有變化，顯示輸送帶打滑。",
+   "checks": {
+    "block_ratio": "too_low",
+    "cam_gray": "normal",
+    "end_minus_reject": "normal",
+    "gate_minus_out": "too_high",
+    "gate_on_ratio": "normal",
+    "push_a_ms": "normal",
+    "push_b_ms": "normal",
+    "samples": "normal"
+   },
+   "match": "block_ratio 是低，而且 belt_speed_mps 沒有變，對應 02 belt_slip",
+   "ctx_max": 3979,
+   "error": null,
+   "sent_back": null,
+   "calls": [
+    [
+     "list_signals",
+     {}
+    ],
+    [
+     "overview",
+     {}
+    ],
+    [
+     "read_alarms",
+     {}
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "block_ratio"
+     }
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "belt_slip"
+     }
+    ]
+   ],
+   "n_calls": 5,
+   "seconds": 28.6
+  },
+  {
+   "sid": "U013",
+   "label": "camera_dark",
+   "kind": "U2",
+   "severity": 0.649,
+   "cause": "camera_dark",
+   "right": true,
+   "evidence": [
+    {
+     "meaning": "在 120 以下",
+     "signal": "cam_gray",
+     "value": 125.96
+    },
+    {
+     "meaning": "在 120 以下",
+     "signal": "cam_gray",
+     "value": 53.45
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "K1",
+   "step_ok": true,
+   "explanation": "cam_gray 在最後兩段明顯低於正常範圍，導致相機無法正確辨識紅標。",
+   "checks": {
+    "block_ratio": "normal",
+    "cam_gray": "too_low",
+    "end_minus_reject": "normal",
+    "gate_minus_out": "normal",
+    "gate_on_ratio": "normal",
+    "push_a_ms": "normal",
+    "push_b_ms": "normal",
+    "samples": "normal"
+   },
+   "match": "cam_gray 是低，而且低於 120，對應 06 camera_dark",
+   "ctx_max": 3914,
+   "error": null,
+   "sent_back": null,
+   "calls": [
+    [
+     "list_signals",
+     {}
+    ],
+    [
+     "overview",
+     {}
+    ],
+    [
+     "read_alarms",
+     {}
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "camera_dark"
+     }
+    ]
+   ],
+   "n_calls": 4,
+   "seconds": 28.0
+  },
+  {
+   "sid": "U014",
+   "label": "camera_dark",
+   "kind": "U3",
+   "severity": 0.513,
+   "cause": "camera_dark",
+   "right": true,
+   "evidence": [
+    {
+     "meaning": "cam_gray 在 150-180 秒的平均值為 75.377，低於 120",
+     "signal": "cam_gray",
+     "value": 75.377
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "K1",
+   "step_ok": true,
+   "explanation": "cam_gray 在後面幾段持續低於正常範圍，顯示相機燈光變暗，導致無法正確辨識紅標。",
+   "checks": {
+    "block_ratio": "normal",
+    "cam_gray": "too_low",
+    "end_minus_reject": "normal",
+    "gate_minus_out": "normal",
+    "gate_on_ratio": "normal",
+    "push_a_ms": "normal",
+    "push_b_ms": "normal",
+    "samples": "normal"
+   },
+   "match": "cam_gray 是低，而且低於 120，對應 06 camera_dark",
+   "ctx_max": 4183,
+   "error": null,
+   "sent_back": null,
+   "calls": [
+    [
+     "list_signals",
+     {}
+    ],
+    [
+     "overview",
+     {}
+    ],
+    [
+     "read_signal",
+     {
+      "name": "cam_gray",
+      "t_from": 0,
+      "t_to": 180,
+      "buckets": 6
+     }
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "camera_dark"
+     }
+    ]
+   ],
+   "n_calls": 4,
+   "seconds": 31.1
+  },
+  {
+   "sid": "U015",
+   "label": "count_mismatch",
+   "kind": "U3",
+   "severity": 0.517,
+   "cause": "belt_slip",
+   "right": false,
+   "evidence": [
+    {
+     "meaning": "block_ratio 低於正常範圍 0.95–1.07",
+     "signal": "block_ratio",
+     "value": 0.65
+    },
+    {
+     "meaning": "belt_speed_mps 在 0.2–0.26 之間，速度沒有變",
+     "signal": "belt_speed_mps",
+     "value": 0.26
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "B1",
+   "step_ok": false,
+   "explanation": "block_ratio 低於正常範圍，但 belt_speed_mps 沒有變化，表示輸送帶可能有打滑現象。",
+   "checks": {
+    "block_ratio": "too_low",
+    "cam_gray": "normal",
+    "end_minus_reject": "normal",
+    "gate_minus_out": "too_high",
+    "gate_on_ratio": "normal",
+    "push_a_ms": "normal",
+    "push_b_ms": "normal",
+    "samples": "normal"
+   },
+   "match": "block_ratio 是低（擋光時間變長），輸送帶速度沒變 → 看 02 belt_slip",
+   "ctx_max": 4296,
+   "error": null,
+   "sent_back": {
+    "cause": "belt_slip",
+    "why": "還沒查過手冊的 belt_slip 這一節。請先用 search_handbook 查，徵兆都對得上再交；對不上就換一個原因。"
+   },
+   "calls": [
+    [
+     "list_signals",
+     {}
+    ],
+    [
+     "overview",
+     {}
+    ],
+    [
+     "read_alarms",
+     {}
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "belt_slip"
+     }
+    ]
+   ],
+   "n_calls": 4,
+   "seconds": 46.4
+  },
+  {
+   "sid": "U016",
+   "label": "camera_dark",
+   "kind": "U3",
+   "severity": 0.682,
+   "cause": "camera_dark",
+   "right": true,
+   "evidence": [
+    {
+     "meaning": "相機畫面平均灰階低於 120",
+     "signal": "cam_gray",
+     "value": 47.84
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "K1",
+   "step_ok": true,
+   "explanation": "cam_gray 低於 120，導致相機無法正確辨識紅標，可能導致剔除錯誤。",
+   "checks": {
+    "block_ratio": "normal",
+    "cam_gray": "too_low",
+    "end_minus_reject": "normal",
+    "gate_minus_out": "normal",
+    "gate_on_ratio": "normal",
+    "push_a_ms": "normal",
+    "push_b_ms": "normal",
+    "samples": "normal"
+   },
+   "match": "cam_gray 是低，而且低於 120，對應到 06 camera_dark",
+   "ctx_max": 4116,
+   "error": null,
+   "sent_back": null,
+   "calls": [
+    [
+     "list_signals",
+     {}
+    ],
+    [
+     "overview",
+     {}
+    ],
+    [
+     "read_signal",
+     {
+      "name": "block_ratio",
+      "t_from": 90,
+      "t_to": 120,
+      "buckets": 6
+     }
+    ],
+    [
+     "read_alarms",
+     {}
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "camera_dark"
+     }
+    ]
+   ],
+   "n_calls": 5,
+   "seconds": 31.0
+  },
+  {
+   "sid": "U017",
+   "label": "pusher_slow",
+   "kind": "U2",
+   "severity": 2.606,
+   "cause": "pusher_slow",
+   "right": true,
+   "evidence": [
+    {
+     "meaning": "B 推桿最近一次行程時間（ms）",
+     "signal": "push_b_ms",
+     "value": 895.53
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "B1",
+   "step_ok": false,
+   "explanation": "B 推桿行程時間過長，可能導致推桿動作異常。",
+   "checks": {
+    "block_ratio": "normal",
+    "cam_gray": "normal",
+    "end_minus_reject": "normal",
+    "gate_minus_out": "normal",
+    "gate_on_ratio": "normal",
+    "push_a_ms": "normal",
+    "push_b_ms": "too_high",
+    "samples": "normal"
+   },
+   "match": "push_b_ms 是高，且超過 550，符合 03 pusher_slow",
+   "ctx_max": 4375,
+   "error": null,
+   "sent_back": {
+    "cause": "pusher_slow",
+    "why": "還沒查過手冊的 pusher_slow 這一節。請先用 search_handbook 查，徵兆都對得上再交；對不上就換一個原因。"
+   },
+   "calls": [
+    [
+     "list_signals",
+     {}
+    ],
+    [
+     "overview",
+     {}
+    ],
+    [
+     "read_signal",
+     {
+      "name": "push_b_ms",
+      "t_from": 150,
+      "t_to": 180,
+      "buckets": 6
+     }
+    ],
+    [
+     "read_alarms",
+     {}
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "pusher_slow"
+     }
+    ]
+   ],
+   "n_calls": 5,
+   "seconds": 42.2
+  },
+  {
+   "sid": "U018",
+   "label": "belt_slip",
+   "kind": "U3",
+   "severity": 0.344,
+   "cause": "belt_slip",
+   "right": true,
+   "evidence": [
+    {
+     "meaning": "gate_block_ms × 速度 ÷ 300，大於 1 表示箱子擋光比設定的速度久",
+     "signal": "block_ratio",
+     "value": 5.53
+    },
+    {
+     "meaning": "由變頻器頻率換算的輸送帶速度（m/s）",
+     "signal": "belt_speed_mps",
+     "value": 0.1
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "B1",
+   "step_ok": true,
+   "explanation": "block_ratio 高，且 belt_speed_mps 無變化，符合 belt_slip 的徵兆。",
+   "checks": {
+    "block_ratio": "too_high",
+    "cam_gray": "normal",
+    "end_minus_reject": "too_high",
+    "gate_minus_out": "normal",
+    "gate_on_ratio": "normal",
+    "push_a_ms": "normal",
+    "push_b_ms": "normal",
+    "samples": "normal"
+   },
+   "match": "block_ratio 是高，輸送帶速度沒變 → 看 02 belt_slip",
+   "ctx_max": 4701,
+   "error": null,
+   "sent_back": null,
+   "calls": [
+    [
+     "list_signals",
+     {}
+    ],
+    [
+     "overview",
+     {}
+    ],
+    [
+     "read_alarms",
+     {}
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "end_minus_reject"
+     }
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "block_ratio"
+     }
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "gate_on_ratio"
+     }
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "belt_slip"
+     }
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "pusher_slow"
+     }
+    ]
+   ],
+   "n_calls": 8,
+   "seconds": 40.6
+  },
+  {
+   "sid": "U019",
+   "label": "camera_dark",
+   "kind": "U1",
+   "severity": 0.595,
+   "cause": "camera_dark",
+   "right": true,
+   "evidence": [
+    {
+     "meaning": "相機畫面平均灰階低於 120",
+     "signal": "cam_gray",
+     "value": 73.26
+    },
+    {
+     "meaning": "相機畫面平均灰階低於 120",
+     "signal": "cam_gray",
+     "value": 58.91
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "K1",
+   "step_ok": true,
+   "explanation": "cam_gray 在 30-60 和 60-90 秒之間持續低於 120，導致相機無法正確辨識紅標，可能導致剔除錯誤。",
+   "checks": {
+    "block_ratio": "normal",
+    "cam_gray": "too_low",
+    "end_minus_reject": "normal",
+    "gate_minus_out": "normal",
+    "gate_on_ratio": "normal",
+    "push_a_ms": "normal",
+    "push_b_ms": "normal",
+    "samples": "normal"
+   },
+   "match": "cam_gray 是低，而且低於 120，對應 06 camera_dark",
+   "ctx_max": 3944,
+   "error": null,
+   "sent_back": null,
+   "calls": [
+    [
+     "list_signals",
+     {}
+    ],
+    [
+     "overview",
+     {}
+    ],
+    [
+     "read_alarms",
+     {}
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "camera_dark"
+     }
+    ]
+   ],
+   "n_calls": 4,
+   "seconds": 29.9
+  },
+  {
+   "sid": "U020",
+   "label": "count_mismatch",
+   "kind": "U2",
+   "severity": 0.584,
+   "cause": "normal",
+   "right": false,
+   "evidence": [
+    {
+     "meaning": "gate_block_ms × 速度 ÷ 300，大於 1 表示箱子擋光比設定的速度久",
+     "signal": "block_ratio",
+     "value": 0.32
+    }
+   ],
+   "cited_ok": 1,
+   "cited_total": 1,
+   "next_step": "B1",
+   "step_ok": false,
+   "explanation": "block_ratio 在最後一段是低，但這不是異常的徵兆。",
+   "checks": {
+    "block_ratio": "too_low",
+    "cam_gray": "normal",
+    "end_minus_reject": "normal",
+    "gate_minus_out": "normal",
+    "gate_on_ratio": "normal",
+    "push_a_ms": "normal",
+    "push_b_ms": "normal",
+    "samples": "normal"
+   },
+   "match": "block_ratio 是低，但 block_ratio 是高（擋光時間變長），輸送帶速度沒變 → 看 02 belt_slip",
+   "ctx_max": 4190,
+   "error": null,
+   "sent_back": {
+    "cause": "normal",
+    "why": "下一步代碼 N2 不是手冊裡 normal 的代碼。請再看一次手冊那一節，確認原因和代碼一致。"
+   },
+   "calls": [
+    [
+     "list_signals",
+     {}
+    ],
+    [
+     "overview",
+     {}
+    ],
+    [
+     "read_alarms",
+     {}
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "block_ratio"
+     }
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "belt_slip"
+     }
+    ]
+   ],
+   "n_calls": 5,
+   "seconds": 41.2
+  },
+  {
+   "sid": "U021",
+   "label": "sensor_stuck",
+   "kind": "U1 stuck_off",
+   "severity": 0.0,
+   "cause": "count_mismatch",
+   "right": false,
+   "evidence": [
+    {
+     "meaning": "尾端比剔除多出來的箱數",
+     "signal": "end_minus_reject",
+     "value": 19
+    },
+    {
+     "meaning": "檢測門比三個出口多算的箱數",
+     "signal": "gate_minus_out",
+     "value": -19
+    },
+    {
+     "meaning": "最近一箱擋住檢測門光電的時間（ms）",
+     "signal": "gate_block_ms",
+     "value": 1485.1
+    },
+    {
+     "meaning": "A 推桿動作完成次數（箱）",
+     "signal": "count_a_total",
+     "value": 19
+    }
+   ],
+   "cited_ok": 4,
+   "cited_total": 4,
+   "next_step": "C1",
+   "step_ok": false,
+   "explanation": "gate_count 的增加量明顯大於 count_a ＋ count_b ＋ end_count，差距超過 6 箱，而且越來越大。gate_block_ms 有時候只有 40–120 ms，表示同一箱被算了兩次。",
+   "checks": {
+    "block_ratio": "normal",
+    "cam_gray": "normal",
+    "end_minus_reject": "too_high",
+    "gate_minus_out": "too_low",
+    "gate_on_ratio": "too_low",
+    "push_a_ms": "normal",
+    "push_b_ms": "normal",
+    "samples": "normal"
+   },
+   "match": "end_minus_reject 是高，訊號都有接，上面六種都不像",
+   "ctx_max": 4457,
+   "error": null,
+   "sent_back": null,
+   "calls": [
+    [
+     "list_signals",
+     {}
+    ],
+    [
+     "overview",
+     {}
+    ],
+    [
+     "read_signal",
+     {
+      "name": "gate_on_ratio",
+      "t_from": 60,
+      "t_to": 90,
+      "buckets": 6
+     }
+    ],
+    [
+     "read_signal",
+     {
+      "name": "end_minus_reject",
+      "t_from": 60,
+      "t_to": 90,
+      "buckets": 6
+     }
+    ],
+    [
+     "read_alarms",
+     {}
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "count_mismatch"
+     }
+    ]
+   ],
+   "n_calls": 6,
+   "seconds": 43.7
+  },
+  {
+   "sid": "U022",
+   "label": "belt_slip",
+   "kind": "U2",
+   "severity": 0.276,
+   "cause": "belt_slip",
+   "right": true,
+   "evidence": [
+    {
+     "meaning": "gate_block_ms × 速度 ÷ 300，大於 1 表示箱子擋光比設定的速度久",
+     "signal": "block_ratio",
+     "value": 1.33
+    },
+    {
+     "meaning": "由變頻器頻率換算的輸送帶速度（m/s）",
+     "signal": "belt_speed_mps",
+     "value": 0.25
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "B1",
+   "step_ok": true,
+   "explanation": "block_ratio 高，且 belt_speed_mps 無變化，符合 belt_slip 的徵兆。",
+   "checks": {
+    "block_ratio": "too_high",
+    "cam_gray": "normal",
+    "end_minus_reject": "too_high",
+    "gate_minus_out": "normal",
+    "gate_on_ratio": "normal",
+    "push_a_ms": "normal",
+    "push_b_ms": "normal",
+    "samples": "normal"
+   },
+   "match": "block_ratio 是高（擋光時間變長），輸送帶速度沒變 → 看 02 belt_slip",
+   "ctx_max": 4087,
+   "error": null,
+   "sent_back": null,
+   "calls": [
+    [
+     "list_signals",
+     {}
+    ],
+    [
+     "overview",
+     {}
+    ],
+    [
+     "read_alarms",
+     {}
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "end_minus_reject"
+     }
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "gate_block_ms"
+     }
+    ]
+   ],
+   "n_calls": 5,
+   "seconds": 32.6
+  },
+  {
+   "sid": "U023",
+   "label": "pusher_slow",
+   "kind": "U1",
+   "severity": 2.133,
+   "cause": "pusher_slow",
+   "right": true,
+   "evidence": [
+    {
+     "meaning": "push_b_ms 在 30-60 秒段的平均值",
+     "signal": "push_b_ms",
+     "value": 725.17
+    },
+    {
+     "meaning": "push_b_ms 在 60-90 秒段的平均值",
+     "signal": "push_b_ms",
+     "value": 746.73
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "P1",
+   "step_ok": true,
+   "explanation": "push_b_ms 在 30-60 和 60-90 秒段明顯高於正常範圍，符合推桿動作變慢的徵兆。",
+   "checks": {
+    "block_ratio": "normal",
+    "cam_gray": "normal",
+    "end_minus_reject": "normal",
+    "gate_minus_out": "normal",
+    "gate_on_ratio": "normal",
+    "push_a_ms": "normal",
+    "push_b_ms": "too_high",
+    "samples": "normal"
+   },
+   "match": "checks 裡 push_b_ms 不正常，對應對照表 03 pusher_slow，手冊的徵兆有出現",
+   "ctx_max": 4248,
+   "error": null,
+   "sent_back": null,
+   "calls": [
+    [
+     "list_signals",
+     {}
+    ],
+    [
+     "overview",
+     {}
+    ],
+    [
+     "read_signal",
+     {
+      "name": "push_b_ms",
+      "t_from": 0,
+      "t_to": 180,
+      "buckets": 6
+     }
+    ],
+    [
+     "read_alarms",
+     {}
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "pusher_slow"
+     }
+    ]
+   ],
+   "n_calls": 5,
+   "seconds": 35.4
+  },
+  {
+   "sid": "U024",
+   "label": "sensor_stuck",
+   "kind": "U1 stuck_on",
+   "severity": 0.0,
+   "cause": "count_mismatch",
+   "right": false,
+   "evidence": [
+    {
+     "meaning": "尾端比剔除多出來的箱數，從開始累計",
+     "signal": "end_minus_reject",
+     "value": 31
+    },
+    {
+     "meaning": "檢測門比三個出口多算的箱數，從開始累計",
+     "signal": "gate_minus_out",
+     "value": -30
+    },
+    {
+     "meaning": "gate_block_ms × 速度 ÷ 300，大於 1 表示箱子擋光比設定的速度久",
+     "signal": "block_ratio",
+     "value": 2.69
+    },
+    {
+     "meaning": "最近一箱擋住檢測門光電的時間（ms）",
+     "signal": "gate_block_ms",
+     "value": 2704.8
+    }
+   ],
+   "cited_ok": 4,
+   "cited_total": 4,
+   "next_step": "C1",
+   "step_ok": false,
+   "explanation": "gate_count 的增加量明顯大於 count_a ＋ count_b ＋ end_count，差距超過 6 箱，而且越來越大。gate_block_ms 有時候只有 40–120 ms，表示同一箱被算了兩次。",
+   "checks": {
+    "block_ratio": "too_high",
+    "cam_gray": "normal",
+    "end_minus_reject": "too_high",
+    "gate_minus_out": "too_low",
+    "gate_on_ratio": "normal",
+    "push_a_ms": "normal",
+    "push_b_ms": "normal",
+    "samples": "normal"
+   },
+   "match": "end_minus_reject 是高，訊號都有接，上面六種都不像",
+   "ctx_max": 4151,
+   "error": null,
+   "sent_back": null,
+   "calls": [
+    [
+     "list_signals",
+     {}
+    ],
+    [
+     "overview",
+     {}
+    ],
+    [
+     "read_alarms",
+     {}
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "count_mismatch"
+     }
+    ]
+   ],
+   "n_calls": 4,
+   "seconds": 37.0
+  },
+  {
+   "sid": "U025",
+   "label": "camera_dark",
+   "kind": "U1",
+   "severity": 0.526,
+   "cause": "camera_dark",
+   "right": true,
+   "evidence": [
+    {
+     "meaning": "相機畫面平均灰階（0–255）",
+     "signal": "cam_gray",
+     "value": 71.94
+    },
+    {
+     "meaning": "相機畫面平均灰階（0–255）",
+     "signal": "cam_gray",
+     "value": 77.46
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "K1",
+   "step_ok": true,
+   "explanation": "cam_gray 在 0-30 和 30-60 這兩段時間內的值低於正常範圍，可能是因為相機畫面過暗。",
+   "checks": {
+    "block_ratio": "normal",
+    "cam_gray": "too_low",
+    "end_minus_reject": "normal",
+    "gate_minus_out": "normal",
+    "gate_on_ratio": "normal",
+    "push_a_ms": "normal",
+    "push_b_ms": "normal",
+    "samples": "normal"
+   },
+   "match": "cam_gray 是低，而且低於 120",
+   "ctx_max": 4096,
+   "error": null,
+   "sent_back": {
+    "cause": "camera_dark",
+    "why": "還沒查過手冊的 camera_dark 這一節。請先用 search_handbook 查，徵兆都對得上再交；對不上就換一個原因。"
+   },
+   "calls": [
+    [
+     "list_signals",
+     {}
+    ],
+    [
+     "overview",
+     {}
+    ],
+    [
+     "read_alarms",
+     {}
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "camera_dark"
+     }
+    ]
+   ],
+   "n_calls": 4,
+   "seconds": 43.4
+  },
+  {
+   "sid": "U026",
+   "label": "pusher_slow",
+   "kind": "U3",
+   "severity": 3.944,
+   "cause": "pusher_slow",
+   "right": true,
+   "evidence": [
+    {
+     "meaning": "B 推桿行程時間超過 550 ms",
+     "signal": "push_b_ms",
+     "value": 1582.667
+    },
+    {
+     "meaning": "尾端比剔除多出來的箱數超過正常範圍",
+     "signal": "end_minus_reject",
+     "value": 8
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "P1",
+   "step_ok": true,
+   "explanation": "B 推桿行程時間過長，導致箱子走到尾端，end_count 超過 count_reject。",
+   "checks": {
+    "block_ratio": "too_high",
+    "cam_gray": "normal",
+    "end_minus_reject": "too_high",
+    "gate_minus_out": "normal",
+    "gate_on_ratio": "normal",
+    "push_a_ms": "normal",
+    "push_b_ms": "too_high",
+    "samples": "normal"
+   },
+   "match": "push_b_ms 是 too_high，對應到徵兆表 03 pusher_slow，手冊寫的徵兆是 push_a_ms 或 push_b_ms 其中一支明顯變長，超過 550 ms，另一支正常。工具回傳的數字是 push_b_ms 超過 550 ms，符合。",
+   "ctx_max": 4623,
+   "error": null,
+   "sent_back": null,
+   "calls": [
+    [
+     "list_signals",
+     {}
+    ],
+    [
+     "overview",
+     {}
+    ],
+    [
+     "read_signal",
+     {
+      "name": "block_ratio",
+      "t_from": 60,
+      "t_to": 90,
+      "buckets": 6
+     }
+    ],
+    [
+     "read_signal",
+     {
+      "name": "push_b_ms",
+      "t_from": 60,
+      "t_to": 90,
+      "buckets": 6
+     }
+    ],
+    [
+     "read_alarms",
+     {}
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "pusher_slow"
+     }
+    ]
+   ],
+   "n_calls": 6,
+   "seconds": 44.1
+  },
+  {
+   "sid": "U027",
+   "label": "pusher_slow",
+   "kind": "U2",
+   "severity": 4.773,
+   "cause": "pusher_slow",
+   "right": true,
+   "evidence": [
+    {
+     "meaning": "A 推桿最近一次行程時間（ms）",
+     "signal": "push_a_ms",
+     "value": 1828.7
+    },
+    {
+     "meaning": "尾端比剔除多出來的箱數",
+     "signal": "end_minus_reject",
+     "value": 7
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "P1",
+   "step_ok": true,
+   "explanation": "A 推桿行程時間過長，導致尾端出現非預期的箱子。",
+   "checks": {
+    "block_ratio": "normal",
+    "cam_gray": "normal",
+    "end_minus_reject": "too_high",
+    "gate_minus_out": "normal",
+    "gate_on_ratio": "normal",
+    "push_a_ms": "too_high",
+    "push_b_ms": "normal",
+    "samples": "normal"
+   },
+   "match": "push_a_ms 是 too_high，對應徵兆 03 推桿動作變慢 pusher_slow，手冊的徵兆有出現。",
+   "ctx_max": 4436,
+   "error": null,
+   "sent_back": null,
+   "calls": [
+    [
+     "list_signals",
+     {}
+    ],
+    [
+     "overview",
+     {}
+    ],
+    [
+     "read_signal",
+     {
+      "name": "push_a_ms",
+      "t_from": 150,
+      "t_to": 180,
+      "buckets": 6
+     }
+    ],
+    [
+     "read_signal",
+     {
+      "name": "end_minus_reject",
+      "t_from": 150,
+      "t_to": 180,
+      "buckets": 6
+     }
+    ],
+    [
+     "read_alarms",
+     {}
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "pusher_slow"
+     }
+    ]
+   ],
+   "n_calls": 6,
+   "seconds": 38.8
+  },
+  {
+   "sid": "U028",
+   "label": "count_mismatch",
+   "kind": "U3",
+   "severity": 0.522,
+   "cause": "belt_slip",
+   "right": false,
+   "evidence": [
+    {
+     "meaning": "block_ratio 低於正常範圍 0.95–1.07",
+     "signal": "block_ratio",
+     "value": 0.57
+    },
+    {
+     "meaning": "belt_speed_mps 在 60-90 秒段為 0.03，遠低於正常範圍",
+     "signal": "belt_speed_mps",
+     "value": 0.03
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "B1",
+   "step_ok": false,
+   "explanation": "block_ratio 低表示箱子擋光時間變長，而 belt_speed_mps 在 60-90 秒段為 0.03，遠低於正常範圍，顯示輸送帶速度變慢，導致箱子擋光時間變長。",
+   "checks": {
+    "block_ratio": "too_low",
+    "cam_gray": "normal",
+    "end_minus_reject": "normal",
+    "gate_minus_out": "too_high",
+    "gate_on_ratio": "normal",
+    "push_a_ms": "normal",
+    "push_b_ms": "normal",
+    "samples": "normal"
+   },
+   "match": "block_ratio 是低（擋光時間變長），輸送帶速度沒變 → 看 02 belt_slip",
+   "ctx_max": 4373,
+   "error": null,
+   "sent_back": {
+    "cause": "belt_slip",
+    "why": "還沒查過手冊的 belt_slip 這一節。請先用 search_handbook 查，徵兆都對得上再交；對不上就換一個原因。"
+   },
+   "calls": [
+    [
+     "list_signals",
+     {}
+    ],
+    [
+     "overview",
+     {}
+    ],
+    [
+     "read_alarms",
+     {}
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "belt_slip"
+     }
+    ]
+   ],
+   "n_calls": 4,
+   "seconds": 50.7
+  },
+  {
+   "sid": "U029",
+   "label": "sensor_stuck",
+   "kind": "U2 stuck_off",
+   "severity": 0.0,
+   "cause": "count_mismatch",
+   "right": false,
+   "evidence": [
+    {
+     "meaning": "尾端比剔除多出來的箱數，從開始累計",
+     "signal": "end_minus_reject",
+     "value": 10
+    },
+    {
+     "meaning": "檢測門光電累計次數（箱）",
+     "signal": "gate_count_total",
+     "value": 91
+    },
+    {
+     "meaning": "A 推桿動作完成次數（箱）",
+     "signal": "count_a_total",
+     "value": 47
+    },
+    {
+     "meaning": "B 推桿動作完成次數（箱）",
+     "signal": "count_b_total",
+     "value": 35
+    }
+   ],
+   "cited_ok": 4,
+   "cited_total": 4,
+   "next_step": "C1",
+   "step_ok": false,
+   "explanation": "gate_count 的增加量明顯大於 count_a ＋ count_b ＋ end_count，差距超過 6 箱，而且越來越大。",
+   "checks": {
+    "block_ratio": "normal",
+    "cam_gray": "normal",
+    "end_minus_reject": "too_high",
+    "gate_minus_out": "normal",
+    "gate_on_ratio": "normal",
+    "push_a_ms": "normal",
+    "push_b_ms": "normal",
+    "samples": "normal"
+   },
+   "match": "end_minus_reject 是高，訊號都有接，上面六種都不像",
+   "ctx_max": 4091,
+   "error": null,
+   "sent_back": null,
+   "calls": [
+    [
+     "list_signals",
+     {}
+    ],
+    [
+     "overview",
+     {}
+    ],
+    [
+     "read_alarms",
+     {}
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "end_minus_reject"
+     }
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "count_mismatch"
+     }
+    ]
+   ],
+   "n_calls": 5,
+   "seconds": 34.7
+  },
+  {
+   "sid": "U030",
+   "label": "count_mismatch",
+   "kind": "U2",
+   "severity": 0.565,
+   "cause": "belt_slip",
+   "right": false,
+   "evidence": [
+    {
+     "meaning": "block_ratio 在 120-150 秒段是低",
+     "signal": "block_ratio",
+     "value": 0.87
+    },
+    {
+     "meaning": "block_ratio 在 150-180 秒段是低",
+     "signal": "block_ratio",
+     "value": 0.45
+    }
+   ],
+   "cited_ok": 2,
+   "cited_total": 2,
+   "next_step": "B1",
+   "step_ok": false,
+   "explanation": "block_ratio 在後兩段明顯低於正常範圍，表示箱子擋光時間變長，而輸送帶速度沒有變化，可能是輸送帶打滑。",
+   "checks": {
+    "block_ratio": "too_low",
+    "cam_gray": "normal",
+    "end_minus_reject": "normal",
+    "gate_minus_out": "normal",
+    "gate_on_ratio": "normal",
+    "push_a_ms": "normal",
+    "push_b_ms": "normal",
+    "samples": "normal"
+   },
+   "match": "block_ratio 是低（擋光時間變長），輸送帶速度沒變 → 看 02 belt_slip",
+   "ctx_max": 4207,
+   "error": null,
+   "sent_back": {
+    "cause": "belt_slip",
+    "why": "還沒查過手冊的 belt_slip 這一節。請先用 search_handbook 查，徵兆都對得上再交；對不上就換一個原因。"
+   },
+   "calls": [
+    [
+     "list_signals",
+     {}
+    ],
+    [
+     "overview",
+     {}
+    ],
+    [
+     "read_alarms",
+     {}
+    ],
+    [
+     "search_handbook",
+     {
+      "query": "belt_slip"
+     }
+    ]
+   ],
+   "n_calls": 4,
+   "seconds": 45.2
+  }
+ ]
+}
