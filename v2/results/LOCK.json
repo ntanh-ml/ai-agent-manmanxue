@@ -1,0 +1,18 @@
+{
+ "time": "2026-12-23 16:29",
+ "files": {
+  "../sorter_sim.py": "37c71661c4ef9a17",
+  "../sorter_faults.py": "c29a04096c252ef4",
+  "../tools.py": "3359e27d89f10125",
+  "../rules.py": "1bc86258eebc8acc",
+  "../agent.py": "6d9c193c948f04c3",
+  "../evaluate.py": "c45de4558cbb70ff",
+  "../handbook/handbook.md": "968e4c20c88260f4",
+  "facts.py": "a233837b3faf42d3",
+  "cases.py": "e94ec6b10d6eeb0c",
+  "template.py": "2caa3abd5a4a1759",
+  "explain.py": "23718b984715616f",
+  "score.py": "e287505986ce3fb2",
+  "run.py": "27603bf6e4f90e12"
+ }
+}
