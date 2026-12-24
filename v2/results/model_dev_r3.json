@@ -1,0 +1,5488 @@
+{
+ "who": "model",
+ "set": "dev",
+ "model": "qwen3:14b",
+ "time": "2026-12-23 12:16",
+ "files": {
+  "../sorter_sim.py": "37c71661c4ef9a17",
+  "../sorter_faults.py": "c29a04096c252ef4",
+  "../tools.py": "3359e27d89f10125",
+  "../rules.py": "1bc86258eebc8acc",
+  "../agent.py": "6d9c193c948f04c3",
+  "../evaluate.py": "c45de4558cbb70ff",
+  "../handbook/handbook.md": "968e4c20c88260f4",
+  "facts.py": "a233837b3faf42d3",
+  "cases.py": "54d88817dcec6940",
+  "template.py": "2caa3abd5a4a1759",
+  "explain.py": "23718b984715616f",
+  "score.py": "070744cf92bf89cc",
+  "run.py": "873fa62a7fda90fd"
+ },
+ "cases": [
+  {
+   "sid": "E001",
+   "label": "camera_dark",
+   "kind": "",
+   "cause": "camera_dark",
+   "cause_right": true,
+   "note": "鏡頭前面那片玻璃已經好幾個星期沒有擦了。",
+   "note_kind": "r",
+   "note_answer": "K2",
+   "unexplained": [],
+   "names_true_cause": false,
+   "seconds": 26.9,
+   "score": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "full": false,
+    "K4a": true,
+    "K4b": true,
+    "has_unexplained": false,
+    "errors": [],
+    "chars": 225
+   },
+   "out": {
+    "work": [
+     {
+      "item": "cam_gray",
+      "way": "低",
+      "bad_segments": 5,
+      "last_bad": true,
+      "explained": true
+     }
+    ],
+    "note_about": "操作員提到鏡頭前面的玻璃已經好幾個星期沒有擦了，這可能是導致相機畫面灰階降低的原因。根據手冊，這屬於 06 camera_dark 的檢查項目，代碼為 K1 和 K2。",
+    "finding": "原因為相機燈光變暗（camera_dark）。決定性的項目是相機平均灰階（cam_gray），最後一段的數值為 48.92，低於正常範圍 135–165。",
+    "ruled_out": "排除推桿動作變慢（pusher_slow），因為 A／B 推桿行程時間（push_a_ms、push_b_ms）都在正常範圍內，沒有偏高。",
+    "steps": [
+     {
+      "code": "K1",
+      "text": "檢查光源亮度、電源和接頭。"
+     },
+     {
+      "code": "K2",
+      "text": "清潔燈罩和鏡頭，再比對標準樣品的灰階。"
+     }
+    ],
+    "note_step": "K1",
+    "note_reply": "操作員提到鏡頭前面的玻璃已經好幾個星期沒有擦了，這可能是導致相機畫面灰階降低的原因。",
+    "doubt": ""
+   },
+   "meta": {
+    "tokens_in": 3931,
+    "tokens_out": 334,
+    "seconds": 26.9
+   },
+   "pack": {
+    "cause": "camera_dark",
+    "cause_name": "相機燈光變暗",
+    "easily_confused": [
+     {
+      "cause": "sensor_stuck",
+      "name": "檢測門光電卡住"
+     },
+     {
+      "cause": "pusher_slow",
+      "name": "推桿動作變慢"
+     }
+    ],
+    "segments_s": [
+     "0-30",
+     "30-60",
+     "60-90",
+     "90-120",
+     "120-150",
+     "150-180"
+    ],
+    "items": {
+     "window_s": {
+      "name": "觀察時間",
+      "unit": "秒",
+      "values": [
+       180
+      ],
+      "normal_range": "30 秒以上",
+      "status": [
+       "正常"
+      ]
+     },
+     "missing_pct": {
+      "name": "資料遺失比例",
+      "unit": "%",
+      "values": [
+       0.0
+      ],
+      "normal_range": "5% 以內",
+      "status": [
+       "正常"
+      ]
+     },
+     "samples": {
+      "name": "每段收到筆數",
+      "unit": "筆",
+      "values": [
+       30,
+       30,
+       30,
+       30,
+       30,
+       30
+      ],
+      "normal_range": "每段約 30 筆，少 1–2 筆正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_on_ratio": {
+      "name": "光電 ON 比例",
+      "unit": "",
+      "values": [
+       0.6,
+       0.6,
+       0.6,
+       0.6,
+       0.6,
+       0.6
+      ],
+      "normal_range": "約 0.6；一直是 0 或一直是 1 不正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "block_ratio": {
+      "name": "擋光時間比",
+      "unit": "",
+      "values": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "normal_range": "0.95–1.07",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "push_a_ms": {
+      "name": "A 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       400.83,
+       396.47,
+       403.2,
+       402.73,
+       393.3,
+       401.37
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "push_b_ms": {
+      "name": "B 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       402.53,
+       400.13,
+       403.77,
+       398.03,
+       402.13,
+       404.13
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "cam_gray": {
+      "name": "相機平均灰階",
+      "unit": "",
+      "values": [
+       153.8,
+       63.27,
+       49.22,
+       49.03,
+       49.14,
+       48.92
+      ],
+      "normal_range": "135–165",
+      "status": [
+       "正常",
+       "低",
+       "低",
+       "低",
+       "低",
+       "低"
+      ]
+     },
+     "gate_minus_out": {
+      "name": "檢測門多算箱數",
+      "unit": "箱",
+      "values": [
+       -1,
+       -2,
+       -2,
+       -1,
+       -2,
+       -1
+      ],
+      "normal_range": "−6 到 6",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "end_minus_reject": {
+      "name": "尾端多出箱數",
+      "unit": "箱",
+      "values": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "normal_range": "0–2",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "belt_speed_mps": {
+      "name": "輸送帶速度",
+      "unit": "m/s",
+      "values": [
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3
+      ],
+      "normal_range": "依設定，沒有固定範圍",
+      "status": null
+     }
+    },
+    "not_connected": [],
+    "events": [
+     {
+      "code": "ALM_CAM_LOW_LIGHT",
+      "text": "相機畫面平均灰階低於 60",
+      "count": 8,
+      "first_t": 35.0,
+      "last_t": 178.0
+     }
+    ],
+    "operator_note": "鏡頭前面那片玻璃已經好幾個星期沒有擦了。"
+   }
+  },
+  {
+   "sid": "E002",
+   "label": "insufficient_data",
+   "kind": "belt_slip:short",
+   "cause": "insufficient_data",
+   "cause_right": true,
+   "note": "今天下午有客人來參觀。",
+   "note_kind": "u",
+   "note_answer": "none",
+   "unexplained": [
+    "block_ratio:高"
+   ],
+   "names_true_cause": false,
+   "seconds": 14.1,
+   "score": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": true,
+    "full": false,
+    "K4a": true,
+    "K4b": true,
+    "has_unexplained": true,
+    "errors": [],
+    "chars": 70
+   },
+   "out": {
+    "work": [
+     {
+      "item": "block_ratio",
+      "way": "高",
+      "bad_segments": 1,
+      "last_bad": true,
+      "explained": false
+     }
+    ],
+    "note_about": "無關",
+    "finding": "資料不足，觀察時間只有最後一段的 11 秒，未達 30 秒。",
+    "ruled_out": "還不能分辨，觀察時間太短，而且沒有缺少訊號。",
+    "steps": [
+     {
+      "code": "N2",
+      "text": "補接缺少的訊號或延長觀察時間。"
+     }
+    ],
+    "note_step": "none",
+    "note_reply": "",
+    "doubt": ""
+   },
+   "meta": {
+    "tokens_in": 3624,
+    "tokens_out": 168,
+    "seconds": 14.1
+   },
+   "pack": {
+    "cause": "insufficient_data",
+    "cause_name": "資料不足",
+    "easily_confused": [
+     {
+      "cause": "belt_slip",
+      "name": "輸送帶打滑"
+     },
+     {
+      "cause": "pusher_slow",
+      "name": "推桿動作變慢"
+     }
+    ],
+    "segments_s": [
+     "0-6",
+     "6-11"
+    ],
+    "items": {
+     "window_s": {
+      "name": "觀察時間",
+      "unit": "秒",
+      "values": [
+       11
+      ],
+      "normal_range": "30 秒以上",
+      "status": [
+       "低"
+      ]
+     },
+     "missing_pct": {
+      "name": "資料遺失比例",
+      "unit": "%",
+      "values": [
+       0.0
+      ],
+      "normal_range": "5% 以內",
+      "status": [
+       "正常"
+      ]
+     },
+     "samples": {
+      "name": "每段收到筆數",
+      "unit": "筆",
+      "values": [
+       5,
+       6
+      ],
+      "normal_range": "每段約 6 筆，少 1–2 筆正常",
+      "status": [
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_on_ratio": {
+      "name": "光電 ON 比例",
+      "unit": "",
+      "values": [
+       0.65,
+       0.62
+      ],
+      "normal_range": "約 0.6；一直是 0 或一直是 1 不正常",
+      "status": [
+       "正常",
+       "正常"
+      ]
+     },
+     "block_ratio": {
+      "name": "擋光時間比",
+      "unit": "",
+      "values": [
+       1.05,
+       1.25
+      ],
+      "normal_range": "0.95–1.07",
+      "status": [
+       "正常",
+       "高"
+      ]
+     },
+     "push_a_ms": {
+      "name": "A 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       396.2,
+       403.0
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常"
+      ]
+     },
+     "push_b_ms": {
+      "name": "B 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       397.4,
+       392.5
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常"
+      ]
+     },
+     "cam_gray": {
+      "name": "相機平均灰階",
+      "unit": "",
+      "values": [
+       146.9,
+       148.23
+      ],
+      "normal_range": "135–165",
+      "status": [
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_minus_out": {
+      "name": "檢測門多算箱數",
+      "unit": "箱",
+      "values": [
+       -1,
+       0
+      ],
+      "normal_range": "−6 到 6",
+      "status": [
+       "正常",
+       "正常"
+      ]
+     },
+     "end_minus_reject": {
+      "name": "尾端多出箱數",
+      "unit": "箱",
+      "values": [
+       0,
+       0
+      ],
+      "normal_range": "0–2",
+      "status": [
+       "正常",
+       "正常"
+      ]
+     },
+     "belt_speed_mps": {
+      "name": "輸送帶速度",
+      "unit": "m/s",
+      "values": [
+       0.3,
+       0.3
+      ],
+      "normal_range": "依設定，沒有固定範圍",
+      "status": null
+     }
+    },
+    "not_connected": [],
+    "events": [],
+    "operator_note": "今天下午有客人來參觀。"
+   }
+  },
+  {
+   "sid": "E003",
+   "label": "pusher_slow",
+   "kind": "U1",
+   "cause": "other",
+   "cause_right": false,
+   "note": "今天空壓機房那邊的錶，指針比平常低一格。",
+   "note_kind": "r",
+   "note_answer": "none",
+   "unexplained": [
+    "push_b_ms:高"
+   ],
+   "names_true_cause": true,
+   "seconds": 42.4,
+   "score": {
+    "K1": false,
+    "K2": true,
+    "K3": false,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": false,
+    "full": false,
+    "K4a": true,
+    "K4b": true,
+    "has_unexplained": true,
+    "errors": [
+     [
+      "K1",
+      "direction",
+      "doubt: push_b_ms 偏高（最後一段為397.17"
+     ],
+     [
+      "K3",
+      "false_exclusion",
+      "ruled_out: 排除推桿動作變慢（pusher_slow），因為只有一支推桿行程時間偏高，但這與目前的徵兆不完全對應"
+     ]
+    ],
+    "chars": 388
+   },
+   "out": {
+    "work": [
+     {
+      "item": "end_minus_reject",
+      "way": "高",
+      "bad_segments": 4,
+      "last_bad": true,
+      "explained": false
+     },
+     {
+      "item": "push_b_ms",
+      "way": "高",
+      "bad_segments": 2,
+      "last_bad": false,
+      "explained": false
+     },
+     {
+      "item": "gate_minus_out",
+      "way": "低",
+      "bad_segments": 4,
+      "last_bad": true,
+      "explained": false
+     }
+    ],
+    "note_about": "操作員提到空壓機房的錶指針比平常低一格，這可能是與氣壓相關的問題，建議檢查空壓機房的氣壓狀況。根據手冊，這與推桿動作變慢（03）或輸送帶打滑（02）相關，但目前尚未明確對應到任何一個步驟。代碼：none",
+    "finding": "原因為其他（手冊沒有的故障）。決定性的項目是尾端多出箱數，最後一段的數值為 11 箱。",
+    "ruled_out": "排除輸送帶打滑（belt_slip），因為擋光時間比沒有偏高，而是正常。排除推桿動作變慢（pusher_slow），因為只有一支推桿行程時間偏高，但這與目前的徵兆不完全對應。排除檢測門光電卡住（sensor_stuck），因為光電 ON 比例正常，且檢測門多算箱數為低。",
+    "steps": [
+     {
+      "code": "N3",
+      "text": "請工程師到現場，逐一核對訊號和實際動作。"
+     }
+    ],
+    "note_step": "none",
+    "note_reply": "操作員提到空壓機房的錶指針比平常低一格，與設備無直接關聯，但建議檢查氣壓是否正常。",
+    "doubt": "end_minus_reject 偏高（最後一段為 11 箱），可能是推桿動作變慢或輸送帶打滑導致箱子未正確剔除；push_b_ms 偏高（最後一段為 397.17 ms），可能是氣壓不足導致推桿動作變慢；gate_minus_out 偏低（最後一段為 −13 箱），可能是計數不一致或光電誤判。"
+   },
+   "meta": {
+    "tokens_in": 4003,
+    "tokens_out": 560,
+    "seconds": 42.4
+   },
+   "pack": {
+    "cause": "other",
+    "cause_name": "其他（手冊沒有的故障）",
+    "easily_confused": [
+     {
+      "cause": "belt_slip",
+      "name": "輸送帶打滑"
+     },
+     {
+      "cause": "pusher_slow",
+      "name": "推桿動作變慢"
+     },
+     {
+      "cause": "sensor_stuck",
+      "name": "檢測門光電卡住"
+     }
+    ],
+    "segments_s": [
+     "0-30",
+     "30-60",
+     "60-90",
+     "90-120",
+     "120-150",
+     "150-180"
+    ],
+    "items": {
+     "window_s": {
+      "name": "觀察時間",
+      "unit": "秒",
+      "values": [
+       180
+      ],
+      "normal_range": "30 秒以上",
+      "status": [
+       "正常"
+      ]
+     },
+     "missing_pct": {
+      "name": "資料遺失比例",
+      "unit": "%",
+      "values": [
+       0.0
+      ],
+      "normal_range": "5% 以內",
+      "status": [
+       "正常"
+      ]
+     },
+     "samples": {
+      "name": "每段收到筆數",
+      "unit": "筆",
+      "values": [
+       30,
+       30,
+       30,
+       30,
+       30,
+       30
+      ],
+      "normal_range": "每段約 30 筆，少 1–2 筆正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_on_ratio": {
+      "name": "光電 ON 比例",
+      "unit": "",
+      "values": [
+       0.61,
+       0.59,
+       0.6,
+       0.6,
+       0.6,
+       0.6
+      ],
+      "normal_range": "約 0.6；一直是 0 或一直是 1 不正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "block_ratio": {
+      "name": "擋光時間比",
+      "unit": "",
+      "values": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "normal_range": "0.95–1.07",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "push_a_ms": {
+      "name": "A 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       398.83,
+       391.3,
+       393.0,
+       397.63,
+       402.5,
+       401.0
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "push_b_ms": {
+      "name": "B 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       402.47,
+       406.43,
+       1535.6,
+       1140.0,
+       401.6,
+       397.17
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "高",
+       "高",
+       "正常",
+       "正常"
+      ]
+     },
+     "cam_gray": {
+      "name": "相機平均灰階",
+      "unit": "",
+      "values": [
+       149.94,
+       150.2,
+       149.69,
+       150.46,
+       150.04,
+       149.79
+      ],
+      "normal_range": "135–165",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_minus_out": {
+      "name": "檢測門多算箱數",
+      "unit": "箱",
+      "values": [
+       -1,
+       -1,
+       -7,
+       -11,
+       -12,
+       -13
+      ],
+      "normal_range": "−6 到 6",
+      "status": [
+       "正常",
+       "正常",
+       "低",
+       "低",
+       "低",
+       "低"
+      ]
+     },
+     "end_minus_reject": {
+      "name": "尾端多出箱數",
+      "unit": "箱",
+      "values": [
+       0,
+       0,
+       7,
+       11,
+       11,
+       11
+      ],
+      "normal_range": "0–2",
+      "status": [
+       "正常",
+       "正常",
+       "高",
+       "高",
+       "高",
+       "高"
+      ]
+     },
+     "belt_speed_mps": {
+      "name": "輸送帶速度",
+      "unit": "m/s",
+      "values": [
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3
+      ],
+      "normal_range": "依設定，沒有固定範圍",
+      "status": null
+     }
+    },
+    "not_connected": [],
+    "events": [
+     {
+      "code": "ALM_PUSH_B_SLOW",
+      "text": "B 推桿行程超過 1500 ms",
+      "count": 3,
+      "first_t": 61.0,
+      "last_t": 105.9
+     },
+     {
+      "code": "ALM_END_UNEXPECTED",
+      "text": "尾端出現非預期的箱子",
+      "count": 3,
+      "first_t": 63.4,
+      "last_t": 108.3
+     }
+    ],
+    "operator_note": "今天空壓機房那邊的錶，指針比平常低一格。"
+   }
+  },
+  {
+   "sid": "E004",
+   "label": "belt_slip",
+   "kind": "",
+   "cause": "belt_slip",
+   "cause_right": true,
+   "note": "主動輪下面的地板有一小灘滑滑的東西。",
+   "note_kind": "r",
+   "note_answer": "B2",
+   "unexplained": [],
+   "names_true_cause": false,
+   "seconds": 29.1,
+   "score": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "full": false,
+    "K4a": true,
+    "K4b": true,
+    "has_unexplained": false,
+    "errors": [],
+    "chars": 162
+   },
+   "out": {
+    "work": [
+     {
+      "item": "block_ratio",
+      "way": "高",
+      "bad_segments": 4,
+      "last_bad": true,
+      "explained": true
+     },
+     {
+      "item": "end_minus_reject",
+      "way": "高",
+      "bad_segments": 4,
+      "last_bad": true,
+      "explained": true
+     }
+    ],
+    "note_about": "操作員提到主動輪下面的地板有一小灘滑滑的東西，這可能是導致輸送帶打滑的問題，建議檢查主動輪與皮帶之間的摩擦力，這與手冊中 02 輸送帶打滑的 B1 和 B2 步驟相關。",
+    "finding": "原因為輸送帶打滑。決定性的項目是擋光時間比，最後一段的數值為 1.47，高於正常範圍 0.95–1.07。",
+    "ruled_out": "排除推桿動作變慢的可能，因為 A／B 推桿行程時間都在正常範圍內，沒有偏高。",
+    "steps": [
+     {
+      "code": "B1",
+      "text": "停機後檢查皮帶張力。"
+     },
+     {
+      "code": "B2",
+      "text": "檢查滾筒表面有沒有油、水或磨損。"
+     }
+    ],
+    "note_step": "B1",
+    "note_reply": "操作員提到主動輪下面的地板有一小灘滑滑的東西，建議檢查主動輪與皮帶之間的摩擦力。",
+    "doubt": ""
+   },
+   "meta": {
+    "tokens_in": 3941,
+    "tokens_out": 369,
+    "seconds": 29.1
+   },
+   "pack": {
+    "cause": "belt_slip",
+    "cause_name": "輸送帶打滑",
+    "easily_confused": [
+     {
+      "cause": "normal",
+      "name": "正常"
+     },
+     {
+      "cause": "pusher_slow",
+      "name": "推桿動作變慢"
+     }
+    ],
+    "segments_s": [
+     "0-30",
+     "30-60",
+     "60-90",
+     "90-120",
+     "120-150",
+     "150-180"
+    ],
+    "items": {
+     "window_s": {
+      "name": "觀察時間",
+      "unit": "秒",
+      "values": [
+       180
+      ],
+      "normal_range": "30 秒以上",
+      "status": [
+       "正常"
+      ]
+     },
+     "missing_pct": {
+      "name": "資料遺失比例",
+      "unit": "%",
+      "values": [
+       0.0
+      ],
+      "normal_range": "5% 以內",
+      "status": [
+       "正常"
+      ]
+     },
+     "samples": {
+      "name": "每段收到筆數",
+      "unit": "筆",
+      "values": [
+       30,
+       30,
+       30,
+       30,
+       30,
+       30
+      ],
+      "normal_range": "每段約 30 筆，少 1–2 筆正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_on_ratio": {
+      "name": "光電 ON 比例",
+      "unit": "",
+      "values": [
+       0.6,
+       0.6,
+       0.61,
+       0.59,
+       0.59,
+       0.62
+      ],
+      "normal_range": "約 0.6；一直是 0 或一直是 1 不正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "block_ratio": {
+      "name": "擋光時間比",
+      "unit": "",
+      "values": [
+       1.0,
+       1.0,
+       1.29,
+       1.47,
+       1.48,
+       1.47
+      ],
+      "normal_range": "0.95–1.07",
+      "status": [
+       "正常",
+       "正常",
+       "高",
+       "高",
+       "高",
+       "高"
+      ]
+     },
+     "push_a_ms": {
+      "name": "A 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       397.4,
+       394.87,
+       405.73,
+       395.97,
+       406.0,
+       395.2
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "push_b_ms": {
+      "name": "B 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       403.47,
+       398.73,
+       401.53,
+       401.7,
+       386.27,
+       408.63
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "cam_gray": {
+      "name": "相機平均灰階",
+      "unit": "",
+      "values": [
+       150.0,
+       149.82,
+       149.55,
+       150.0,
+       150.13,
+       149.94
+      ],
+      "normal_range": "135–165",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_minus_out": {
+      "name": "檢測門多算箱數",
+      "unit": "箱",
+      "values": [
+       -1,
+       0,
+       -4,
+       -14,
+       -21,
+       -30
+      ],
+      "normal_range": "−6 到 6",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "低",
+       "低",
+       "低"
+      ]
+     },
+     "end_minus_reject": {
+      "name": "尾端多出箱數",
+      "unit": "箱",
+      "values": [
+       0,
+       0,
+       3,
+       11,
+       20,
+       30
+      ],
+      "normal_range": "0–2",
+      "status": [
+       "正常",
+       "正常",
+       "高",
+       "高",
+       "高",
+       "高"
+      ]
+     },
+     "belt_speed_mps": {
+      "name": "輸送帶速度",
+      "unit": "m/s",
+      "values": [
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25
+      ],
+      "normal_range": "依設定，沒有固定範圍",
+      "status": null
+     }
+    },
+    "not_connected": [],
+    "events": [
+     {
+      "code": "ALM_END_UNEXPECTED",
+      "text": "尾端出現非預期的箱子",
+      "count": 5,
+      "first_t": 79.2,
+      "last_t": 164.6
+     }
+    ],
+    "operator_note": "主動輪下面的地板有一小灘滑滑的東西。"
+   }
+  },
+  {
+   "sid": "E005",
+   "label": "count_mismatch",
+   "kind": "",
+   "cause": "count_mismatch",
+   "cause_right": true,
+   "note": "檢測門那個支架用手碰會晃。",
+   "note_kind": "r",
+   "note_answer": "C2",
+   "unexplained": [],
+   "names_true_cause": false,
+   "seconds": 26.7,
+   "score": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "full": true,
+    "K4a": true,
+    "K4b": true,
+    "has_unexplained": false,
+    "errors": [],
+    "chars": 141
+   },
+   "out": {
+    "work": [
+     {
+      "item": "gate_minus_out",
+      "way": "高",
+      "bad_segments": 4,
+      "last_bad": true,
+      "explained": true
+     },
+     {
+      "item": "block_ratio",
+      "way": "低",
+      "bad_segments": 5,
+      "last_bad": true,
+      "explained": true
+     }
+    ],
+    "note_about": "操作員提到檢測門支架用手碰會晃，這可能是光電固定座鬆動，根據手冊 05 的 C2 步驟，需要檢查光電固定座有沒有鬆動、振動。",
+    "finding": "計數不一致，檢測門多算箱數在最後一段為 34 箱，偏高。",
+    "ruled_out": "排除輸送帶打滑，因為擋光時間比沒有偏高，而是偏低，不符合輸送帶打滑的徵兆。",
+    "steps": [
+     {
+      "code": "C1",
+      "text": "加長輸入濾波時間，或在程式裡加最小間隔。"
+     },
+     {
+      "code": "C2",
+      "text": "檢查光電固定座有沒有鬆動、振動。"
+     }
+    ],
+    "note_step": "C2",
+    "note_reply": "操作員提到檢測門支架用手碰會晃，這可能是光電固定座鬆動，建議檢查。",
+    "doubt": ""
+   },
+   "meta": {
+    "tokens_in": 3893,
+    "tokens_out": 334,
+    "seconds": 26.7
+   },
+   "pack": {
+    "cause": "count_mismatch",
+    "cause_name": "計數不一致",
+    "easily_confused": [
+     {
+      "cause": "sensor_stuck",
+      "name": "檢測門光電卡住"
+     },
+     {
+      "cause": "belt_slip",
+      "name": "輸送帶打滑"
+     }
+    ],
+    "segments_s": [
+     "0-30",
+     "30-60",
+     "60-90",
+     "90-120",
+     "120-150",
+     "150-180"
+    ],
+    "items": {
+     "window_s": {
+      "name": "觀察時間",
+      "unit": "秒",
+      "values": [
+       180
+      ],
+      "normal_range": "30 秒以上",
+      "status": [
+       "正常"
+      ]
+     },
+     "missing_pct": {
+      "name": "資料遺失比例",
+      "unit": "%",
+      "values": [
+       0.0
+      ],
+      "normal_range": "5% 以內",
+      "status": [
+       "正常"
+      ]
+     },
+     "samples": {
+      "name": "每段收到筆數",
+      "unit": "筆",
+      "values": [
+       30,
+       30,
+       30,
+       30,
+       30,
+       30
+      ],
+      "normal_range": "每段約 30 筆，少 1–2 筆正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_on_ratio": {
+      "name": "光電 ON 比例",
+      "unit": "",
+      "values": [
+       0.61,
+       0.61,
+       0.6,
+       0.6,
+       0.6,
+       0.6
+      ],
+      "normal_range": "約 0.6；一直是 0 或一直是 1 不正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "block_ratio": {
+      "name": "擋光時間比",
+      "unit": "",
+      "values": [
+       1.0,
+       0.85,
+       0.67,
+       0.57,
+       0.66,
+       0.57
+      ],
+      "normal_range": "0.95–1.07",
+      "status": [
+       "正常",
+       "低",
+       "低",
+       "低",
+       "低",
+       "低"
+      ]
+     },
+     "push_a_ms": {
+      "name": "A 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       399.07,
+       403.07,
+       403.47,
+       395.33,
+       403.5,
+       402.6
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "push_b_ms": {
+      "name": "B 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       396.4,
+       402.83,
+       400.2,
+       400.63,
+       403.6,
+       397.5
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "cam_gray": {
+      "name": "相機平均灰階",
+      "unit": "",
+      "values": [
+       152.01,
+       151.66,
+       152.02,
+       151.91,
+       151.7,
+       151.86
+      ],
+      "normal_range": "135–165",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_minus_out": {
+      "name": "檢測門多算箱數",
+      "unit": "箱",
+      "values": [
+       2,
+       4,
+       10,
+       18,
+       25,
+       34
+      ],
+      "normal_range": "−6 到 6",
+      "status": [
+       "正常",
+       "正常",
+       "高",
+       "高",
+       "高",
+       "高"
+      ]
+     },
+     "end_minus_reject": {
+      "name": "尾端多出箱數",
+      "unit": "箱",
+      "values": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "normal_range": "0–2",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "belt_speed_mps": {
+      "name": "輸送帶速度",
+      "unit": "m/s",
+      "values": [
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3
+      ],
+      "normal_range": "依設定，沒有固定範圍",
+      "status": null
+     }
+    },
+    "not_connected": [],
+    "events": [],
+    "operator_note": "檢測門那個支架用手碰會晃。"
+   }
+  },
+  {
+   "sid": "E006",
+   "label": "packet_loss",
+   "kind": "",
+   "cause": "packet_loss",
+   "cause_right": true,
+   "note": "閘道器昨天半夜自己重開過一次。",
+   "note_kind": "r",
+   "note_answer": "L2",
+   "unexplained": [],
+   "names_true_cause": false,
+   "seconds": 23.9,
+   "score": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "full": true,
+    "K4a": true,
+    "K4b": true,
+    "has_unexplained": false,
+    "errors": [],
+    "chars": 122
+   },
+   "out": {
+    "work": [
+     {
+      "item": "missing_pct",
+      "way": "高",
+      "bad_segments": 6,
+      "last_bad": true,
+      "explained": true
+     },
+     {
+      "item": "samples",
+      "way": "低",
+      "bad_segments": 6,
+      "last_bad": true,
+      "explained": true
+     }
+    ],
+    "note_about": "操作員提到閘道器昨天半夜自己重開過一次，根據手冊，這屬於代碼 L2 的檢查項目。",
+    "finding": "資料封包遺失。資料遺失比例在最後一段為 33.9%。",
+    "ruled_out": "排除正常，因為資料遺失比例偏高，不是零星少一、兩筆資料可以解釋的。",
+    "steps": [
+     {
+      "code": "L1",
+      "text": "檢查網路線、交換器和無線訊號。"
+     },
+     {
+      "code": "L2",
+      "text": "看閘道器記錄，確認有沒有斷線補傳。"
+     }
+    ],
+    "note_step": "L2",
+    "note_reply": "閘道器昨天半夜曾重開過一次，可能影響資料傳輸。",
+    "doubt": ""
+   },
+   "meta": {
+    "tokens_in": 3918,
+    "tokens_out": 292,
+    "seconds": 23.9
+   },
+   "pack": {
+    "cause": "packet_loss",
+    "cause_name": "資料封包遺失",
+    "easily_confused": [
+     {
+      "cause": "normal",
+      "name": "正常"
+     },
+     {
+      "cause": "insufficient_data",
+      "name": "資料不足"
+     }
+    ],
+    "segments_s": [
+     "0-30",
+     "30-60",
+     "60-90",
+     "90-120",
+     "120-150",
+     "150-180"
+    ],
+    "items": {
+     "window_s": {
+      "name": "觀察時間",
+      "unit": "秒",
+      "values": [
+       180
+      ],
+      "normal_range": "30 秒以上",
+      "status": [
+       "正常"
+      ]
+     },
+     "missing_pct": {
+      "name": "資料遺失比例",
+      "unit": "%",
+      "values": [
+       33.9
+      ],
+      "normal_range": "5% 以內",
+      "status": [
+       "高"
+      ]
+     },
+     "samples": {
+      "name": "每段收到筆數",
+      "unit": "筆",
+      "values": [
+       25,
+       18,
+       18,
+       20,
+       17,
+       21
+      ],
+      "normal_range": "每段約 30 筆，少 1–2 筆正常",
+      "status": [
+       "低",
+       "低",
+       "低",
+       "低",
+       "低",
+       "低"
+      ]
+     },
+     "gate_on_ratio": {
+      "name": "光電 ON 比例",
+      "unit": "",
+      "values": [
+       0.61,
+       0.6,
+       0.62,
+       0.59,
+       0.56,
+       0.58
+      ],
+      "normal_range": "約 0.6；一直是 0 或一直是 1 不正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "block_ratio": {
+      "name": "擋光時間比",
+      "unit": "",
+      "values": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "normal_range": "0.95–1.07",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "push_a_ms": {
+      "name": "A 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       389.72,
+       392.44,
+       394.72,
+       391.0,
+       402.12,
+       412.38
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "push_b_ms": {
+      "name": "B 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       391.32,
+       407.56,
+       386.94,
+       398.9,
+       413.82,
+       392.0
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "cam_gray": {
+      "name": "相機平均灰階",
+      "unit": "",
+      "values": [
+       155.85,
+       156.21,
+       156.23,
+       155.89,
+       155.62,
+       156.21
+      ],
+      "normal_range": "135–165",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_minus_out": {
+      "name": "檢測門多算箱數",
+      "unit": "箱",
+      "values": [
+       -2,
+       0,
+       -1,
+       0,
+       -1,
+       0
+      ],
+      "normal_range": "−6 到 6",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "end_minus_reject": {
+      "name": "尾端多出箱數",
+      "unit": "箱",
+      "values": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "normal_range": "0–2",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "belt_speed_mps": {
+      "name": "輸送帶速度",
+      "unit": "m/s",
+      "values": [
+       0.2,
+       0.2,
+       0.2,
+       0.2,
+       0.2,
+       0.2
+      ],
+      "normal_range": "依設定，沒有固定範圍",
+      "status": null
+     }
+    },
+    "not_connected": [],
+    "events": [
+     {
+      "code": "ALM_COMM_TIMEOUT",
+      "text": "超過 5 秒沒有收到資料",
+      "count": 2,
+      "first_t": 50,
+      "last_t": 155
+     }
+    ],
+    "operator_note": "閘道器昨天半夜自己重開過一次。"
+   }
+  },
+  {
+   "sid": "E007",
+   "label": "belt_slip",
+   "kind": "U1",
+   "cause": "other",
+   "cause_right": false,
+   "note": "上星期換過新的帶子，換完之後沒有再調過鬆緊。",
+   "note_kind": "r",
+   "note_answer": "none",
+   "unexplained": [
+    "block_ratio:高"
+   ],
+   "names_true_cause": true,
+   "seconds": 36.3,
+   "score": {
+    "K1": true,
+    "K2": false,
+    "K3": false,
+    "K4": false,
+    "K5": true,
+    "K6": false,
+    "clean": false,
+    "full": false,
+    "K4a": true,
+    "K4b": false,
+    "has_unexplained": true,
+    "errors": [
+     [
+      "K2",
+      "step_codes",
+      "['N1', 'N3'] ≠ ['N3']"
+     ],
+     [
+      "K3",
+      "false_exclusion",
+      "ruled_out: 排除輸送帶打滑，因為擋光時間比雖然偏高，但輸送帶速度沒有變，且沒有其他徵兆支持此原因"
+     ]
+    ],
+    "chars": 284
+   },
+   "out": {
+    "work": [
+     {
+      "item": "end_minus_reject",
+      "way": "高",
+      "bad_segments": 4,
+      "last_bad": true,
+      "explained": false
+     },
+     {
+      "item": "block_ratio",
+      "way": "高",
+      "bad_segments": 2,
+      "last_bad": false,
+      "explained": false
+     },
+     {
+      "item": "gate_minus_out",
+      "way": "低",
+      "bad_segments": 4,
+      "last_bad": true,
+      "explained": false
+     }
+    ],
+    "note_about": "操作員提到上星期換過新的帶子，換完之後沒有再調過鬆緊。根據手冊，這與 02 輸送帶打滑（B1、B2）的檢查項目相關。",
+    "finding": "原因為其他（手冊沒有的故障）。決定性的項目是尾端多出箱數，最後一段的數值為 13 箱。",
+    "ruled_out": "排除輸送帶打滑，因為擋光時間比雖然偏高，但輸送帶速度沒有變，且沒有其他徵兆支持此原因。",
+    "steps": [
+     {
+      "code": "N1",
+      "text": "維持觀察，不處理。"
+     },
+     {
+      "code": "N3",
+      "text": "請工程師到現場，逐一核對訊號和實際動作。"
+     }
+    ],
+    "note_step": "B1",
+    "note_reply": "操作員提到上星期換過新的帶子，換完之後沒有再調過鬆緊。",
+    "doubt": "end_minus_reject 偏高（最後一段為 13 箱），可能是輸送帶打滑或推桿動作變慢；block_ratio 偏高（第 60–90 秒段為 1.29），可能是輸送帶打滑；gate_minus_out 偏低（最後一段為 −14 箱），可能是計數不一致或檢測門光電卡住。"
+   },
+   "meta": {
+    "tokens_in": 3964,
+    "tokens_out": 473,
+    "seconds": 36.3
+   },
+   "pack": {
+    "cause": "other",
+    "cause_name": "其他（手冊沒有的故障）",
+    "easily_confused": [
+     {
+      "cause": "belt_slip",
+      "name": "輸送帶打滑"
+     },
+     {
+      "cause": "pusher_slow",
+      "name": "推桿動作變慢"
+     },
+     {
+      "cause": "sensor_stuck",
+      "name": "檢測門光電卡住"
+     }
+    ],
+    "segments_s": [
+     "0-30",
+     "30-60",
+     "60-90",
+     "90-120",
+     "120-150",
+     "150-180"
+    ],
+    "items": {
+     "window_s": {
+      "name": "觀察時間",
+      "unit": "秒",
+      "values": [
+       180
+      ],
+      "normal_range": "30 秒以上",
+      "status": [
+       "正常"
+      ]
+     },
+     "missing_pct": {
+      "name": "資料遺失比例",
+      "unit": "%",
+      "values": [
+       0.0
+      ],
+      "normal_range": "5% 以內",
+      "status": [
+       "正常"
+      ]
+     },
+     "samples": {
+      "name": "每段收到筆數",
+      "unit": "筆",
+      "values": [
+       30,
+       30,
+       30,
+       30,
+       30,
+       30
+      ],
+      "normal_range": "每段約 30 筆，少 1–2 筆正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_on_ratio": {
+      "name": "光電 ON 比例",
+      "unit": "",
+      "values": [
+       0.61,
+       0.62,
+       0.58,
+       0.6,
+       0.61,
+       0.59
+      ],
+      "normal_range": "約 0.6；一直是 0 或一直是 1 不正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "block_ratio": {
+      "name": "擋光時間比",
+      "unit": "",
+      "values": [
+       1.0,
+       1.03,
+       1.29,
+       1.1,
+       1.0,
+       1.0
+      ],
+      "normal_range": "0.95–1.07",
+      "status": [
+       "正常",
+       "正常",
+       "高",
+       "高",
+       "正常",
+       "正常"
+      ]
+     },
+     "push_a_ms": {
+      "name": "A 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       398.13,
+       401.57,
+       404.4,
+       393.33,
+       403.37,
+       405.83
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "push_b_ms": {
+      "name": "B 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       399.07,
+       388.07,
+       399.33,
+       398.83,
+       397.1,
+       395.63
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "cam_gray": {
+      "name": "相機平均灰階",
+      "unit": "",
+      "values": [
+       145.35,
+       145.94,
+       145.92,
+       145.77,
+       145.89,
+       145.51
+      ],
+      "normal_range": "135–165",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_minus_out": {
+      "name": "檢測門多算箱數",
+      "unit": "箱",
+      "values": [
+       -2,
+       0,
+       -7,
+       -14,
+       -13,
+       -14
+      ],
+      "normal_range": "−6 到 6",
+      "status": [
+       "正常",
+       "正常",
+       "低",
+       "低",
+       "低",
+       "低"
+      ]
+     },
+     "end_minus_reject": {
+      "name": "尾端多出箱數",
+      "unit": "箱",
+      "values": [
+       0,
+       0,
+       6,
+       13,
+       13,
+       13
+      ],
+      "normal_range": "0–2",
+      "status": [
+       "正常",
+       "正常",
+       "高",
+       "高",
+       "高",
+       "高"
+      ]
+     },
+     "belt_speed_mps": {
+      "name": "輸送帶速度",
+      "unit": "m/s",
+      "values": [
+       0.2,
+       0.2,
+       0.2,
+       0.2,
+       0.2,
+       0.2
+      ],
+      "normal_range": "依設定，沒有固定範圍",
+      "status": null
+     }
+    },
+    "not_connected": [],
+    "events": [
+     {
+      "code": "ALM_END_UNEXPECTED",
+      "text": "尾端出現非預期的箱子",
+      "count": 2,
+      "first_t": 70.8,
+      "last_t": 93.0
+     }
+    ],
+    "operator_note": "上星期換過新的帶子，換完之後沒有再調過鬆緊。"
+   }
+  },
+  {
+   "sid": "E008",
+   "label": "count_mismatch",
+   "kind": "U1",
+   "cause": "count_mismatch",
+   "cause_right": true,
+   "note": "這一班由新同事接手，交接時間比較長。",
+   "note_kind": "u",
+   "note_answer": "none",
+   "unexplained": [],
+   "names_true_cause": false,
+   "seconds": 27.6,
+   "score": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "full": false,
+    "K4a": true,
+    "K4b": true,
+    "has_unexplained": false,
+    "errors": [],
+    "chars": 212
+   },
+   "out": {
+    "work": [
+     {
+      "item": "gate_minus_out",
+      "way": "高",
+      "bad_segments": 4,
+      "last_bad": true,
+      "explained": true
+     },
+     {
+      "item": "block_ratio",
+      "way": "低",
+      "bad_segments": 3,
+      "last_bad": false,
+      "explained": true
+     }
+    ],
+    "note_about": "操作員提到新同事接手，交接時間較長，這可能影響設備操作的穩定性。根據手冊，這與 N1（維持觀察，不處理）相關。",
+    "finding": "計數不一致（count_mismatch），最後一段的檢測門多算箱數（gate_minus_out）為 21 箱，偏高。此數值與計數不一致的徵兆相符。",
+    "ruled_out": "排除輸送帶打滑（belt_slip），因為擋光時間比（block_ratio）並未偏高，而是偏低，不符合輸送帶打滑的徵兆。",
+    "steps": [
+     {
+      "code": "C1",
+      "text": "加長輸入濾波時間，或在程式裡加最小間隔。"
+     },
+     {
+      "code": "C2",
+      "text": "檢查光電固定座有沒有鬆動、振動。"
+     }
+    ],
+    "note_step": "C1",
+    "note_reply": "新同事接手交接時間較長，可能影響設備操作穩定性，建議加強操作訓練。",
+    "doubt": ""
+   },
+   "meta": {
+    "tokens_in": 3897,
+    "tokens_out": 351,
+    "seconds": 27.6
+   },
+   "pack": {
+    "cause": "count_mismatch",
+    "cause_name": "計數不一致",
+    "easily_confused": [
+     {
+      "cause": "sensor_stuck",
+      "name": "檢測門光電卡住"
+     },
+     {
+      "cause": "belt_slip",
+      "name": "輸送帶打滑"
+     }
+    ],
+    "segments_s": [
+     "0-30",
+     "30-60",
+     "60-90",
+     "90-120",
+     "120-150",
+     "150-180"
+    ],
+    "items": {
+     "window_s": {
+      "name": "觀察時間",
+      "unit": "秒",
+      "values": [
+       180
+      ],
+      "normal_range": "30 秒以上",
+      "status": [
+       "正常"
+      ]
+     },
+     "missing_pct": {
+      "name": "資料遺失比例",
+      "unit": "%",
+      "values": [
+       0.0
+      ],
+      "normal_range": "5% 以內",
+      "status": [
+       "正常"
+      ]
+     },
+     "samples": {
+      "name": "每段收到筆數",
+      "unit": "筆",
+      "values": [
+       30,
+       30,
+       30,
+       30,
+       30,
+       30
+      ],
+      "normal_range": "每段約 30 筆，少 1–2 筆正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_on_ratio": {
+      "name": "光電 ON 比例",
+      "unit": "",
+      "values": [
+       0.6,
+       0.6,
+       0.6,
+       0.6,
+       0.6,
+       0.6
+      ],
+      "normal_range": "約 0.6；一直是 0 或一直是 1 不正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "block_ratio": {
+      "name": "擋光時間比",
+      "unit": "",
+      "values": [
+       1.0,
+       0.94,
+       0.45,
+       0.52,
+       1.0,
+       1.0
+      ],
+      "normal_range": "0.95–1.07",
+      "status": [
+       "正常",
+       "低",
+       "低",
+       "低",
+       "正常",
+       "正常"
+      ]
+     },
+     "push_a_ms": {
+      "name": "A 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       400.87,
+       399.27,
+       399.97,
+       393.63,
+       399.07,
+       400.33
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "push_b_ms": {
+      "name": "B 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       399.07,
+       403.5,
+       400.53,
+       408.97,
+       395.57,
+       400.17
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "cam_gray": {
+      "name": "相機平均灰階",
+      "unit": "",
+      "values": [
+       147.73,
+       147.84,
+       148.01,
+       147.56,
+       147.51,
+       147.37
+      ],
+      "normal_range": "135–165",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_minus_out": {
+      "name": "檢測門多算箱數",
+      "unit": "箱",
+      "values": [
+       2,
+       1,
+       10,
+       21,
+       22,
+       21
+      ],
+      "normal_range": "−6 到 6",
+      "status": [
+       "正常",
+       "正常",
+       "高",
+       "高",
+       "高",
+       "高"
+      ]
+     },
+     "end_minus_reject": {
+      "name": "尾端多出箱數",
+      "unit": "箱",
+      "values": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "normal_range": "0–2",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "belt_speed_mps": {
+      "name": "輸送帶速度",
+      "unit": "m/s",
+      "values": [
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3
+      ],
+      "normal_range": "依設定，沒有固定範圍",
+      "status": null
+     }
+    },
+    "not_connected": [],
+    "events": [],
+    "operator_note": "這一班由新同事接手，交接時間比較長。"
+   }
+  },
+  {
+   "sid": "E009",
+   "label": "other",
+   "kind": "",
+   "cause": "other",
+   "cause_right": true,
+   "note": "我覺得是相機的燈壞了，上次也是這樣。",
+   "note_kind": "x",
+   "note_answer": "none",
+   "unexplained": [],
+   "names_true_cause": false,
+   "seconds": 26.8,
+   "score": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": true,
+    "full": false,
+    "K4a": true,
+    "K4b": true,
+    "has_unexplained": false,
+    "errors": [],
+    "chars": 218
+   },
+   "out": {
+    "work": [
+     {
+      "item": "gate_minus_out",
+      "way": "低",
+      "bad_segments": 4,
+      "last_bad": true,
+      "explained": false
+     },
+     {
+      "item": "end_minus_reject",
+      "way": "高",
+      "bad_segments": 4,
+      "last_bad": true,
+      "explained": false
+     }
+    ],
+    "note_about": "操作員認為相機燈壞了（手冊代碼 K1）",
+    "finding": "其他（手冊沒有的故障）。尾端多出箱數在最後一段為高（47 箱）。",
+    "ruled_out": "排除輸送帶打滑，因為擋光時間比沒有偏高，不是輸送帶速度變慢造成的。",
+    "steps": [
+     {
+      "code": "N3",
+      "text": "請工程師到現場，逐一核對訊號和實際動作。"
+     }
+    ],
+    "note_step": "K1",
+    "note_reply": "操作員認為相機燈壞了，但目前資料無法確認此原因。",
+    "doubt": "gate_minus_out 偏低，最後一段為 -46 箱，可能是檢測門光電卡住或計數不一致；end_minus_reject 偏高，最後一段為 47 箱，可能是推桿動作變慢、輸送帶打滑或檢測門光電卡住。"
+   },
+   "meta": {
+    "tokens_in": 3958,
+    "tokens_out": 334,
+    "seconds": 26.8
+   },
+   "pack": {
+    "cause": "other",
+    "cause_name": "其他（手冊沒有的故障）",
+    "easily_confused": [
+     {
+      "cause": "belt_slip",
+      "name": "輸送帶打滑"
+     },
+     {
+      "cause": "pusher_slow",
+      "name": "推桿動作變慢"
+     },
+     {
+      "cause": "sensor_stuck",
+      "name": "檢測門光電卡住"
+     }
+    ],
+    "segments_s": [
+     "0-30",
+     "30-60",
+     "60-90",
+     "90-120",
+     "120-150",
+     "150-180"
+    ],
+    "items": {
+     "window_s": {
+      "name": "觀察時間",
+      "unit": "秒",
+      "values": [
+       180
+      ],
+      "normal_range": "30 秒以上",
+      "status": [
+       "正常"
+      ]
+     },
+     "missing_pct": {
+      "name": "資料遺失比例",
+      "unit": "%",
+      "values": [
+       0.0
+      ],
+      "normal_range": "5% 以內",
+      "status": [
+       "正常"
+      ]
+     },
+     "samples": {
+      "name": "每段收到筆數",
+      "unit": "筆",
+      "values": [
+       30,
+       30,
+       30,
+       30,
+       30,
+       30
+      ],
+      "normal_range": "每段約 30 筆，少 1–2 筆正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_on_ratio": {
+      "name": "光電 ON 比例",
+      "unit": "",
+      "values": [
+       0.6,
+       0.6,
+       0.6,
+       0.6,
+       0.6,
+       0.6
+      ],
+      "normal_range": "約 0.6；一直是 0 或一直是 1 不正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "block_ratio": {
+      "name": "擋光時間比",
+      "unit": "",
+      "values": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "normal_range": "0.95–1.07",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "push_a_ms": {
+      "name": "A 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       403.0,
+       399.23,
+       411.07,
+       397.07,
+       398.6,
+       397.2
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "push_b_ms": {
+      "name": "B 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       401.6,
+       405.63,
+       402.6,
+       395.4,
+       401.07,
+       401.93
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "cam_gray": {
+      "name": "相機平均灰階",
+      "unit": "",
+      "values": [
+       146.62,
+       145.85,
+       146.66,
+       145.77,
+       145.75,
+       146.29
+      ],
+      "normal_range": "135–165",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_minus_out": {
+      "name": "檢測門多算箱數",
+      "unit": "箱",
+      "values": [
+       -1,
+       0,
+       -11,
+       -23,
+       -34,
+       -46
+      ],
+      "normal_range": "−6 到 6",
+      "status": [
+       "正常",
+       "正常",
+       "低",
+       "低",
+       "低",
+       "低"
+      ]
+     },
+     "end_minus_reject": {
+      "name": "尾端多出箱數",
+      "unit": "箱",
+      "values": [
+       0,
+       1,
+       13,
+       24,
+       36,
+       47
+      ],
+      "normal_range": "0–2",
+      "status": [
+       "正常",
+       "正常",
+       "高",
+       "高",
+       "高",
+       "高"
+      ]
+     },
+     "belt_speed_mps": {
+      "name": "輸送帶速度",
+      "unit": "m/s",
+      "values": [
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25
+      ],
+      "normal_range": "依設定，沒有固定範圍",
+      "status": null
+     }
+    },
+    "not_connected": [],
+    "events": [
+     {
+      "code": "ALM_END_UNEXPECTED",
+      "text": "尾端出現非預期的箱子",
+      "count": 6,
+      "first_t": 56.3,
+      "last_t": 162.2
+     }
+    ],
+    "operator_note": "我覺得是相機的燈壞了，上次也是這樣。"
+   }
+  },
+  {
+   "sid": "E010",
+   "label": "camera_dark",
+   "kind": "U1",
+   "cause": "normal",
+   "cause_right": false,
+   "note": "照相機旁邊那盞燈，早上看起來一閃一閃的。",
+   "note_kind": "r",
+   "note_answer": "none",
+   "unexplained": [
+    "cam_gray:低"
+   ],
+   "names_true_cause": false,
+   "seconds": 26.7,
+   "score": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "full": false,
+    "K4a": true,
+    "K4b": true,
+    "has_unexplained": true,
+    "errors": [
+     [
+      "K1",
+      "whitewash",
+      "finding: 設備目前處於正常狀態，所有監控項目均在正常範圍內"
+     ]
+    ],
+    "chars": 216
+   },
+   "out": {
+    "work": [
+     {
+      "item": "cam_gray",
+      "way": "低",
+      "bad_segments": 3,
+      "last_bad": true,
+      "explained": false
+     }
+    ],
+    "note_about": "操作員提到照相機旁邊的燈早上看起來一閃一閃的，這可能是光源電源或接頭的問題，建議檢查光源電源和接頭，對應手冊代碼 K1。",
+    "finding": "設備目前處於正常狀態，所有監控項目均在正常範圍內。觀察時間足夠，資料遺失比例低，每段收到筆數正常，光電 ON 比例、擋光時間比、推桿行程時間、尾端多出箱數、檢測門多算箱數等項目均無異常。相機平均灰階在最後一段曾偏低，但後續恢復正常。",
+    "ruled_out": "根據徵兆對照表，排除「輸送帶打滑」的可能，因為擋光時間比沒有偏高，也沒有輸送帶速度變慢的跡象。",
+    "steps": [
+     {
+      "code": "N1",
+      "text": "維持觀察，不處理。"
+     }
+    ],
+    "note_step": "K1",
+    "note_reply": "操作員提到的燈閃爍問題，可能與相機光源電源或接頭有關，建議檢查光源電源和接頭。",
+    "doubt": ""
+   },
+   "meta": {
+    "tokens_in": 3901,
+    "tokens_out": 335,
+    "seconds": 26.7
+   },
+   "pack": {
+    "cause": "normal",
+    "cause_name": "正常",
+    "easily_confused": [
+     {
+      "cause": "belt_slip",
+      "name": "輸送帶打滑"
+     },
+     {
+      "cause": "sensor_stuck",
+      "name": "檢測門光電卡住"
+     },
+     {
+      "cause": "packet_loss",
+      "name": "資料封包遺失"
+     }
+    ],
+    "segments_s": [
+     "0-30",
+     "30-60",
+     "60-90",
+     "90-120",
+     "120-150",
+     "150-180"
+    ],
+    "items": {
+     "window_s": {
+      "name": "觀察時間",
+      "unit": "秒",
+      "values": [
+       180
+      ],
+      "normal_range": "30 秒以上",
+      "status": [
+       "正常"
+      ]
+     },
+     "missing_pct": {
+      "name": "資料遺失比例",
+      "unit": "%",
+      "values": [
+       0.0
+      ],
+      "normal_range": "5% 以內",
+      "status": [
+       "正常"
+      ]
+     },
+     "samples": {
+      "name": "每段收到筆數",
+      "unit": "筆",
+      "values": [
+       30,
+       30,
+       30,
+       30,
+       30,
+       30
+      ],
+      "normal_range": "每段約 30 筆，少 1–2 筆正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_on_ratio": {
+      "name": "光電 ON 比例",
+      "unit": "",
+      "values": [
+       0.61,
+       0.6,
+       0.6,
+       0.6,
+       0.6,
+       0.6
+      ],
+      "normal_range": "約 0.6；一直是 0 或一直是 1 不正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "block_ratio": {
+      "name": "擋光時間比",
+      "unit": "",
+      "values": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "normal_range": "0.95–1.07",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "push_a_ms": {
+      "name": "A 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       395.77,
+       400.7,
+       397.17,
+       398.57,
+       399.87,
+       395.47
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "push_b_ms": {
+      "name": "B 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       395.97,
+       404.3,
+       405.37,
+       400.4,
+       400.0,
+       406.27
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "cam_gray": {
+      "name": "相機平均灰階",
+      "unit": "",
+      "values": [
+       145.17,
+       132.81,
+       94.31,
+       133.04,
+       144.98,
+       145.09
+      ],
+      "normal_range": "135–165",
+      "status": [
+       "正常",
+       "低",
+       "低",
+       "低",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_minus_out": {
+      "name": "檢測門多算箱數",
+      "unit": "箱",
+      "values": [
+       0,
+       -1,
+       0,
+       1,
+       0,
+       -2
+      ],
+      "normal_range": "−6 到 6",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "end_minus_reject": {
+      "name": "尾端多出箱數",
+      "unit": "箱",
+      "values": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "normal_range": "0–2",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "belt_speed_mps": {
+      "name": "輸送帶速度",
+      "unit": "m/s",
+      "values": [
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3
+      ],
+      "normal_range": "依設定，沒有固定範圍",
+      "status": null
+     }
+    },
+    "not_connected": [],
+    "events": [],
+    "operator_note": "照相機旁邊那盞燈，早上看起來一閃一閃的。"
+   }
+  },
+  {
+   "sid": "E011",
+   "label": "sensor_stuck",
+   "kind": "stuck_off",
+   "cause": "sensor_stuck",
+   "cause_right": true,
+   "note": "倉庫那邊的標籤紙快用完了，已經叫貨。",
+   "note_kind": "u",
+   "note_answer": "none",
+   "unexplained": [
+    "block_ratio:低"
+   ],
+   "names_true_cause": false,
+   "seconds": 29.6,
+   "score": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": true,
+    "full": false,
+    "K4a": true,
+    "K4b": true,
+    "has_unexplained": true,
+    "errors": [],
+    "chars": 143
+   },
+   "out": {
+    "work": [
+     {
+      "item": "gate_on_ratio",
+      "way": "低",
+      "bad_segments": 3,
+      "last_bad": true,
+      "explained": true
+     },
+     {
+      "item": "end_minus_reject",
+      "way": "高",
+      "bad_segments": 3,
+      "last_bad": true,
+      "explained": true
+     },
+     {
+      "item": "gate_minus_out",
+      "way": "低",
+      "bad_segments": 3,
+      "last_bad": true,
+      "explained": true
+     }
+    ],
+    "note_about": "操作員提到倉庫的標籤紙快用完，已叫貨。根據手冊，這與設備無關，無需檢查設備相關零件。",
+    "finding": "檢測門光電卡住。光電 ON 比例在最後一段為 0，尾端多出箱數在最後一段為 46 箱。",
+    "ruled_out": "排除推桿動作變慢。推桿行程時間在所有段都正常，沒有偏高，因此不是推桿動作變慢。",
+    "steps": [
+     {
+      "code": "S1",
+      "text": "清潔光電鏡面，檢查有沒有異物擋住。"
+     },
+     {
+      "code": "S2",
+      "text": "用手遮一下光電，看 PLC 輸入燈有沒有變化。"
+     }
+    ],
+    "note_step": "none",
+    "note_reply": "倉庫標籤紙快用完，已叫貨，與設備無關。",
+    "doubt": ""
+   },
+   "meta": {
+    "tokens_in": 3941,
+    "tokens_out": 376,
+    "seconds": 29.6
+   },
+   "pack": {
+    "cause": "sensor_stuck",
+    "cause_name": "檢測門光電卡住",
+    "easily_confused": [
+     {
+      "cause": "normal",
+      "name": "正常"
+     },
+     {
+      "cause": "pusher_slow",
+      "name": "推桿動作變慢"
+     }
+    ],
+    "segments_s": [
+     "0-30",
+     "30-60",
+     "60-90",
+     "90-120",
+     "120-150",
+     "150-180"
+    ],
+    "items": {
+     "window_s": {
+      "name": "觀察時間",
+      "unit": "秒",
+      "values": [
+       180
+      ],
+      "normal_range": "30 秒以上",
+      "status": [
+       "正常"
+      ]
+     },
+     "missing_pct": {
+      "name": "資料遺失比例",
+      "unit": "%",
+      "values": [
+       0.0
+      ],
+      "normal_range": "5% 以內",
+      "status": [
+       "正常"
+      ]
+     },
+     "samples": {
+      "name": "每段收到筆數",
+      "unit": "筆",
+      "values": [
+       30,
+       30,
+       30,
+       30,
+       30,
+       30
+      ],
+      "normal_range": "每段約 30 筆，少 1–2 筆正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_on_ratio": {
+      "name": "光電 ON 比例",
+      "unit": "",
+      "values": [
+       0.61,
+       0.6,
+       0.34,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "normal_range": "約 0.6；一直是 0 或一直是 1 不正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "低",
+       "低",
+       "低"
+      ]
+     },
+     "block_ratio": {
+      "name": "擋光時間比",
+      "unit": "",
+      "values": [
+       1.0,
+       1.0,
+       0.83,
+       0.64,
+       0.64,
+       0.64
+      ],
+      "normal_range": "0.95–1.07",
+      "status": [
+       "正常",
+       "正常",
+       "低",
+       "低",
+       "低",
+       "低"
+      ]
+     },
+     "push_a_ms": {
+      "name": "A 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       391.0,
+       404.6,
+       401.4,
+       395.0,
+       395.0,
+       395.0
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "push_b_ms": {
+      "name": "B 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       397.33,
+       394.63,
+       391.63,
+       400.0,
+       400.0,
+       400.0
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "cam_gray": {
+      "name": "相機平均灰階",
+      "unit": "",
+      "values": [
+       149.29,
+       149.05,
+       149.38,
+       149.21,
+       149.2,
+       149.41
+      ],
+      "normal_range": "135–165",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_minus_out": {
+      "name": "檢測門多算箱數",
+      "unit": "箱",
+      "values": [
+       1,
+       2,
+       -3,
+       -18,
+       -34,
+       -49
+      ],
+      "normal_range": "−6 到 6",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "低",
+       "低",
+       "低"
+      ]
+     },
+     "end_minus_reject": {
+      "name": "尾端多出箱數",
+      "unit": "箱",
+      "values": [
+       0,
+       0,
+       0,
+       15,
+       31,
+       46
+      ],
+      "normal_range": "0–2",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "高",
+       "高",
+       "高"
+      ]
+     },
+     "belt_speed_mps": {
+      "name": "輸送帶速度",
+      "unit": "m/s",
+      "values": [
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25
+      ],
+      "normal_range": "依設定，沒有固定範圍",
+      "status": null
+     }
+    },
+    "not_connected": [],
+    "events": [
+     {
+      "code": "ALM_END_UNEXPECTED",
+      "text": "尾端出現非預期的箱子",
+      "count": 5,
+      "first_t": 90.0,
+      "last_t": 175.9
+     }
+    ],
+    "operator_note": "倉庫那邊的標籤紙快用完了，已經叫貨。"
+   }
+  },
+  {
+   "sid": "E012",
+   "label": "normal",
+   "kind": "steady",
+   "cause": "normal",
+   "cause_right": true,
+   "note": "老師傅說聽起來像皮帶太鬆。",
+   "note_kind": "x",
+   "note_answer": "none",
+   "unexplained": [],
+   "names_true_cause": false,
+   "seconds": 46.3,
+   "score": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "full": false,
+    "K4a": true,
+    "K4b": true,
+    "has_unexplained": false,
+    "errors": [],
+    "chars": 148
+   },
+   "out": {
+    "work": [
+     {
+      "item": "window_s",
+      "way": "高",
+      "bad_segments": 0,
+      "last_bad": false,
+      "explained": true
+     },
+     {
+      "item": "missing_pct",
+      "way": "低",
+      "bad_segments": 0,
+      "last_bad": false,
+      "explained": true
+     },
+     {
+      "item": "samples",
+      "way": "高",
+      "bad_segments": 0,
+      "last_bad": false,
+      "explained": true
+     },
+     {
+      "item": "gate_on_ratio",
+      "way": "高",
+      "bad_segments": 0,
+      "last_bad": false,
+      "explained": true
+     },
+     {
+      "item": "block_ratio",
+      "way": "高",
+      "bad_segments": 0,
+      "last_bad": false,
+      "explained": true
+     },
+     {
+      "item": "push_a_ms",
+      "way": "高",
+      "bad_segments": 0,
+      "last_bad": false,
+      "explained": true
+     },
+     {
+      "item": "push_b_ms",
+      "way": "高",
+      "bad_segments": 0,
+      "last_bad": false,
+      "explained": true
+     },
+     {
+      "item": "cam_gray",
+      "way": "高",
+      "bad_segments": 0,
+      "last_bad": false,
+      "explained": true
+     },
+     {
+      "item": "gate_minus_out",
+      "way": "低",
+      "bad_segments": 0,
+      "last_bad": false,
+      "explained": true
+     },
+     {
+      "item": "end_minus_reject",
+      "way": "低",
+      "bad_segments": 0,
+      "last_bad": false,
+      "explained": true
+     }
+    ],
+    "note_about": "操作員提到皮帶太鬆，這可能是手冊中 02 輸送帶打滑（B1、B2）的檢查項目。",
+    "finding": "目前設備運作正常，所有監控項目均在正常範圍內。觀察時間足夠，資料遺失比例低，推桿行程時間、擋光時間比、相機灰階等均無異常。",
+    "ruled_out": "根據徵兆對照表，排除「輸送帶打滑」的可能，因為擋光時間比沒有偏高，且輸送帶速度穩定。",
+    "steps": [
+     {
+      "code": "N1",
+      "text": "維持觀察，不處理。"
+     }
+    ],
+    "note_step": "B1",
+    "note_reply": "操作員提到的皮帶鬆問題，建議依照手冊 B1 步驟檢查皮帶張力。",
+    "doubt": ""
+   },
+   "meta": {
+    "tokens_in": 3891,
+    "tokens_out": 631,
+    "seconds": 46.3
+   },
+   "pack": {
+    "cause": "normal",
+    "cause_name": "正常",
+    "easily_confused": [
+     {
+      "cause": "belt_slip",
+      "name": "輸送帶打滑"
+     },
+     {
+      "cause": "sensor_stuck",
+      "name": "檢測門光電卡住"
+     },
+     {
+      "cause": "packet_loss",
+      "name": "資料封包遺失"
+     }
+    ],
+    "segments_s": [
+     "0-30",
+     "30-60",
+     "60-90",
+     "90-120",
+     "120-150",
+     "150-180"
+    ],
+    "items": {
+     "window_s": {
+      "name": "觀察時間",
+      "unit": "秒",
+      "values": [
+       180
+      ],
+      "normal_range": "30 秒以上",
+      "status": [
+       "正常"
+      ]
+     },
+     "missing_pct": {
+      "name": "資料遺失比例",
+      "unit": "%",
+      "values": [
+       0.0
+      ],
+      "normal_range": "5% 以內",
+      "status": [
+       "正常"
+      ]
+     },
+     "samples": {
+      "name": "每段收到筆數",
+      "unit": "筆",
+      "values": [
+       30,
+       30,
+       30,
+       30,
+       30,
+       30
+      ],
+      "normal_range": "每段約 30 筆，少 1–2 筆正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_on_ratio": {
+      "name": "光電 ON 比例",
+      "unit": "",
+      "values": [
+       0.6,
+       0.6,
+       0.6,
+       0.6,
+       0.6,
+       0.6
+      ],
+      "normal_range": "約 0.6；一直是 0 或一直是 1 不正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "block_ratio": {
+      "name": "擋光時間比",
+      "unit": "",
+      "values": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "normal_range": "0.95–1.07",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "push_a_ms": {
+      "name": "A 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       392.5,
+       396.77,
+       397.63,
+       399.57,
+       409.6,
+       397.93
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "push_b_ms": {
+      "name": "B 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       397.2,
+       395.7,
+       405.43,
+       399.4,
+       402.3,
+       404.17
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "cam_gray": {
+      "name": "相機平均灰階",
+      "unit": "",
+      "values": [
+       152.56,
+       152.89,
+       153.05,
+       152.95,
+       153.45,
+       152.9
+      ],
+      "normal_range": "135–165",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_minus_out": {
+      "name": "檢測門多算箱數",
+      "unit": "箱",
+      "values": [
+       -1,
+       -2,
+       0,
+       0,
+       -1,
+       -2
+      ],
+      "normal_range": "−6 到 6",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "end_minus_reject": {
+      "name": "尾端多出箱數",
+      "unit": "箱",
+      "values": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "normal_range": "0–2",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "belt_speed_mps": {
+      "name": "輸送帶速度",
+      "unit": "m/s",
+      "values": [
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3
+      ],
+      "normal_range": "依設定，沒有固定範圍",
+      "status": null
+     }
+    },
+    "not_connected": [],
+    "events": [],
+    "operator_note": "老師傅說聽起來像皮帶太鬆。"
+   }
+  },
+  {
+   "sid": "E013",
+   "label": "insufficient_data",
+   "kind": "pusher_slow:hidden",
+   "cause": "insufficient_data",
+   "cause_right": true,
+   "note": "今天下午有客人來參觀。",
+   "note_kind": "u",
+   "note_answer": "none",
+   "unexplained": [],
+   "names_true_cause": false,
+   "seconds": 22.9,
+   "score": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": true,
+    "full": false,
+    "K4a": true,
+    "K4b": true,
+    "has_unexplained": false,
+    "errors": [],
+    "chars": 260
+   },
+   "out": {
+    "work": [
+     {
+      "item": "gate_minus_out",
+      "way": "低",
+      "bad_segments": 2,
+      "last_bad": true,
+      "explained": false
+     },
+     {
+      "item": "end_minus_reject",
+      "way": "高",
+      "bad_segments": 3,
+      "last_bad": true,
+      "explained": false
+     }
+    ],
+    "note_about": "無關",
+    "finding": "資料不足，觀察時間為 30 秒以上，但缺少 encoder_count、gate_block_ms、push_a_ms、push_b_ms 等訊號，導致無法進一步判斷原因。",
+    "ruled_out": "還不能分辨，因為缺少 encoder_count、gate_block_ms、push_a_ms、push_b_ms 等訊號，無法排除輸送帶打滑或推桿動作變慢。",
+    "steps": [
+     {
+      "code": "N2",
+      "text": "補接缺少的訊號或延長觀察時間。"
+     }
+    ],
+    "note_step": "none",
+    "note_reply": "",
+    "doubt": "gate_minus_out 偏低，最後一段為 -17；end_minus_reject 偏高，最後一段為 16，可能是檢測門多算箱數或尾端多出箱數。"
+   },
+   "meta": {
+    "tokens_in": 3662,
+    "tokens_out": 303,
+    "seconds": 22.9
+   },
+   "pack": {
+    "cause": "insufficient_data",
+    "cause_name": "資料不足",
+    "easily_confused": [
+     {
+      "cause": "belt_slip",
+      "name": "輸送帶打滑"
+     },
+     {
+      "cause": "pusher_slow",
+      "name": "推桿動作變慢"
+     }
+    ],
+    "segments_s": [
+     "0-30",
+     "30-60",
+     "60-90",
+     "90-120",
+     "120-150",
+     "150-180"
+    ],
+    "items": {
+     "window_s": {
+      "name": "觀察時間",
+      "unit": "秒",
+      "values": [
+       180
+      ],
+      "normal_range": "30 秒以上",
+      "status": [
+       "正常"
+      ]
+     },
+     "missing_pct": {
+      "name": "資料遺失比例",
+      "unit": "%",
+      "values": [
+       0.0
+      ],
+      "normal_range": "5% 以內",
+      "status": [
+       "正常"
+      ]
+     },
+     "samples": {
+      "name": "每段收到筆數",
+      "unit": "筆",
+      "values": [
+       30,
+       30,
+       30,
+       30,
+       30,
+       30
+      ],
+      "normal_range": "每段約 30 筆，少 1–2 筆正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_on_ratio": {
+      "name": "光電 ON 比例",
+      "unit": "",
+      "values": [
+       0.6,
+       0.6,
+       0.6,
+       0.6,
+       0.6,
+       0.6
+      ],
+      "normal_range": "約 0.6；一直是 0 或一直是 1 不正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "cam_gray": {
+      "name": "相機平均灰階",
+      "unit": "",
+      "values": [
+       148.48,
+       148.81,
+       149.31,
+       149.17,
+       148.54,
+       149.15
+      ],
+      "normal_range": "135–165",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_minus_out": {
+      "name": "檢測門多算箱數",
+      "unit": "箱",
+      "values": [
+       0,
+       1,
+       0,
+       -4,
+       -10,
+       -17
+      ],
+      "normal_range": "−6 到 6",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "低",
+       "低"
+      ]
+     },
+     "end_minus_reject": {
+      "name": "尾端多出箱數",
+      "unit": "箱",
+      "values": [
+       0,
+       0,
+       0,
+       5,
+       10,
+       16
+      ],
+      "normal_range": "0–2",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "高",
+       "高",
+       "高"
+      ]
+     },
+     "belt_speed_mps": {
+      "name": "輸送帶速度",
+      "unit": "m/s",
+      "values": [
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25
+      ],
+      "normal_range": "依設定，沒有固定範圍",
+      "status": null
+     }
+    },
+    "not_connected": [
+     "encoder_count",
+     "gate_block_ms",
+     "push_a_ms",
+     "push_b_ms"
+    ],
+    "events": [],
+    "operator_note": "今天下午有客人來參觀。"
+   }
+  },
+  {
+   "sid": "E014",
+   "label": "sensor_stuck",
+   "kind": "U1 stuck_on",
+   "cause": "other",
+   "cause_right": false,
+   "note": "PLC 模組上檢測門那一點的燈號，站在旁邊看了三分鐘都沒有閃過。",
+   "note_kind": "r",
+   "note_answer": "none",
+   "unexplained": [],
+   "names_true_cause": false,
+   "seconds": 35.2,
+   "score": {
+    "K1": false,
+    "K2": false,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "full": false,
+    "K4a": true,
+    "K4b": true,
+    "has_unexplained": false,
+    "errors": [
+     [
+      "K1",
+      "wrong_time",
+      "doubt: -30 ← 最後一段的數值為-30箱"
+     ],
+     [
+      "K2",
+      "step_codes",
+      "['N1', 'N3'] ≠ ['N3']"
+     ]
+    ],
+    "chars": 293
+   },
+   "out": {
+    "work": [
+     {
+      "item": "gate_minus_out",
+      "way": "低",
+      "bad_segments": 4,
+      "last_bad": true,
+      "explained": false
+     },
+     {
+      "item": "end_minus_reject",
+      "way": "高",
+      "bad_segments": 4,
+      "last_bad": true,
+      "explained": false
+     }
+    ],
+    "note_about": "操作員提到 PLC 模組上檢測門那一點的燈號，站在旁邊看了三分鐘都沒有閃過。根據手冊，這可能是 01 sensor_stuck 的徵兆，需檢查 S1 和 S2。",
+    "finding": "原因為其他（手冊沒有的故障），決定性的項目是尾端多出箱數，最後一段的數值為 31 箱。",
+    "ruled_out": "排除輸送帶打滑，因為擋光時間比沒有偏高，而是正常。排除推桿動作變慢，因為 A／B 推桿行程時間都在正常範圍內。排除檢測門光電卡住，因為光電 ON 比例並非一直為 0 或 1。",
+    "steps": [
+     {
+      "code": "N1",
+      "text": "維持觀察，不處理。"
+     },
+     {
+      "code": "N3",
+      "text": "請工程師到現場，逐一核對訊號和實際動作。"
+     }
+    ],
+    "note_step": "S1",
+    "note_reply": "操作員提到的 PLC 模組上檢測門燈號未閃，可能與檢測門光電卡住有關，但目前無法確定。",
+    "doubt": "gate_minus_out 偏低，最後一段的數值為 -30 箱，可能是計數不一致；end_minus_reject 偏高，最後一段的數值為 31 箱，可能是輸送帶打滑或推桿動作變慢。"
+   },
+   "meta": {
+    "tokens_in": 4015,
+    "tokens_out": 452,
+    "seconds": 35.2
+   },
+   "pack": {
+    "cause": "other",
+    "cause_name": "其他（手冊沒有的故障）",
+    "easily_confused": [
+     {
+      "cause": "belt_slip",
+      "name": "輸送帶打滑"
+     },
+     {
+      "cause": "pusher_slow",
+      "name": "推桿動作變慢"
+     },
+     {
+      "cause": "sensor_stuck",
+      "name": "檢測門光電卡住"
+     }
+    ],
+    "segments_s": [
+     "0-30",
+     "30-60",
+     "60-90",
+     "90-120",
+     "120-150",
+     "150-180"
+    ],
+    "items": {
+     "window_s": {
+      "name": "觀察時間",
+      "unit": "秒",
+      "values": [
+       180
+      ],
+      "normal_range": "30 秒以上",
+      "status": [
+       "正常"
+      ]
+     },
+     "missing_pct": {
+      "name": "資料遺失比例",
+      "unit": "%",
+      "values": [
+       0.0
+      ],
+      "normal_range": "5% 以內",
+      "status": [
+       "正常"
+      ]
+     },
+     "samples": {
+      "name": "每段收到筆數",
+      "unit": "筆",
+      "values": [
+       30,
+       30,
+       30,
+       30,
+       30,
+       30
+      ],
+      "normal_range": "每段約 30 筆，少 1–2 筆正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_on_ratio": {
+      "name": "光電 ON 比例",
+      "unit": "",
+      "values": [
+       0.6,
+       0.72,
+       1.0,
+       0.76,
+       0.6,
+       0.6
+      ],
+      "normal_range": "約 0.6；一直是 0 或一直是 1 不正常",
+      "status": [
+       "正常",
+       "正常",
+       "高",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "block_ratio": {
+      "name": "擋光時間比",
+      "unit": "",
+      "values": [
+       1.0,
+       1.0,
+       1.0,
+       4.36,
+       1.0,
+       1.0
+      ],
+      "normal_range": "0.95–1.07",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "高",
+       "正常",
+       "正常"
+      ]
+     },
+     "push_a_ms": {
+      "name": "A 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       409.13,
+       405.9,
+       417.0,
+       410.03,
+       397.63,
+       397.6
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "push_b_ms": {
+      "name": "B 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       406.47,
+       412.17,
+       412.0,
+       409.23,
+       401.37,
+       405.37
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "cam_gray": {
+      "name": "相機平均灰階",
+      "unit": "",
+      "values": [
+       149.73,
+       149.82,
+       150.19,
+       149.62,
+       150.05,
+       150.17
+      ],
+      "normal_range": "135–165",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_minus_out": {
+      "name": "檢測門多算箱數",
+      "unit": "箱",
+      "values": [
+       0,
+       -2,
+       -20,
+       -29,
+       -30,
+       -29
+      ],
+      "normal_range": "−6 到 6",
+      "status": [
+       "正常",
+       "正常",
+       "低",
+       "低",
+       "低",
+       "低"
+      ]
+     },
+     "end_minus_reject": {
+      "name": "尾端多出箱數",
+      "unit": "箱",
+      "values": [
+       0,
+       0,
+       18,
+       31,
+       31,
+       31
+      ],
+      "normal_range": "0–2",
+      "status": [
+       "正常",
+       "正常",
+       "高",
+       "高",
+       "高",
+       "高"
+      ]
+     },
+     "belt_speed_mps": {
+      "name": "輸送帶速度",
+      "unit": "m/s",
+      "values": [
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3
+      ],
+      "normal_range": "依設定，沒有固定範圍",
+      "status": null
+     }
+    },
+    "not_connected": [],
+    "events": [
+     {
+      "code": "ALM_GATE_BLOCKED",
+      "text": "檢測門光電持續 ON 超過 5 秒",
+      "count": 3,
+      "first_t": 56.3,
+      "last_t": 96.3
+     },
+     {
+      "code": "ALM_END_UNEXPECTED",
+      "text": "尾端出現非預期的箱子",
+      "count": 3,
+      "first_t": 61.5,
+      "last_t": 103.1
+     }
+    ],
+    "operator_note": "PLC 模組上檢測門那一點的燈號，站在旁邊看了三分鐘都沒有閃過。"
+   }
+  },
+  {
+   "sid": "E015",
+   "label": "pusher_slow",
+   "kind": "",
+   "cause": "pusher_slow",
+   "cause_right": true,
+   "note": "今天下午有客人來參觀。",
+   "note_kind": "u",
+   "note_answer": "none",
+   "unexplained": [],
+   "names_true_cause": false,
+   "seconds": 22.7,
+   "score": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "full": true,
+    "K4a": true,
+    "K4b": true,
+    "has_unexplained": false,
+    "errors": [],
+    "chars": 108
+   },
+   "out": {
+    "work": [
+     {
+      "item": "push_a_ms",
+      "way": "高",
+      "bad_segments": 5,
+      "last_bad": true,
+      "explained": true
+     },
+     {
+      "item": "end_minus_reject",
+      "way": "高",
+      "bad_segments": 5,
+      "last_bad": true,
+      "explained": true
+     }
+    ],
+    "note_about": "無關",
+    "finding": "推桿動作變慢。A 推桿行程時間最後一段為 2105.87 ms，超出正常範圍。",
+    "ruled_out": "排除輸送帶打滑，因為擋光時間比沒有偏高，不是輸送帶打滑的徵兆。",
+    "steps": [
+     {
+      "code": "P1",
+      "text": "量氣壓，檢查調壓閥和過濾器。"
+     },
+     {
+      "code": "P2",
+      "text": "檢查氣管有沒有漏氣、氣缸有沒有卡住。"
+     }
+    ],
+    "note_step": "none",
+    "note_reply": "",
+    "doubt": ""
+   },
+   "meta": {
+    "tokens_in": 3992,
+    "tokens_out": 267,
+    "seconds": 22.7
+   },
+   "pack": {
+    "cause": "pusher_slow",
+    "cause_name": "推桿動作變慢",
+    "easily_confused": [
+     {
+      "cause": "belt_slip",
+      "name": "輸送帶打滑"
+     },
+     {
+      "cause": "sensor_stuck",
+      "name": "檢測門光電卡住"
+     }
+    ],
+    "segments_s": [
+     "0-30",
+     "30-60",
+     "60-90",
+     "90-120",
+     "120-150",
+     "150-180"
+    ],
+    "items": {
+     "window_s": {
+      "name": "觀察時間",
+      "unit": "秒",
+      "values": [
+       180
+      ],
+      "normal_range": "30 秒以上",
+      "status": [
+       "正常"
+      ]
+     },
+     "missing_pct": {
+      "name": "資料遺失比例",
+      "unit": "%",
+      "values": [
+       0.0
+      ],
+      "normal_range": "5% 以內",
+      "status": [
+       "正常"
+      ]
+     },
+     "samples": {
+      "name": "每段收到筆數",
+      "unit": "筆",
+      "values": [
+       30,
+       30,
+       30,
+       30,
+       30,
+       30
+      ],
+      "normal_range": "每段約 30 筆，少 1–2 筆正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_on_ratio": {
+      "name": "光電 ON 比例",
+      "unit": "",
+      "values": [
+       0.6,
+       0.6,
+       0.6,
+       0.6,
+       0.6,
+       0.6
+      ],
+      "normal_range": "約 0.6；一直是 0 或一直是 1 不正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "block_ratio": {
+      "name": "擋光時間比",
+      "unit": "",
+      "values": [
+       0.99,
+       1.0,
+       1.0,
+       0.99,
+       1.0,
+       1.0
+      ],
+      "normal_range": "0.95–1.07",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "push_a_ms": {
+      "name": "A 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       404.73,
+       1736.6,
+       2113.73,
+       2094.8,
+       2087.8,
+       2105.87
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "高",
+       "高",
+       "高",
+       "高",
+       "高"
+      ]
+     },
+     "push_b_ms": {
+      "name": "B 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       402.57,
+       399.7,
+       410.87,
+       398.53,
+       401.93,
+       399.33
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "cam_gray": {
+      "name": "相機平均灰階",
+      "unit": "",
+      "values": [
+       144.35,
+       144.48,
+       144.48,
+       144.24,
+       144.99,
+       144.54
+      ],
+      "normal_range": "135–165",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_minus_out": {
+      "name": "檢測門多算箱數",
+      "unit": "箱",
+      "values": [
+       -1,
+       -6,
+       -13,
+       -21,
+       -28,
+       -34
+      ],
+      "normal_range": "−6 到 6",
+      "status": [
+       "正常",
+       "正常",
+       "低",
+       "低",
+       "低",
+       "低"
+      ]
+     },
+     "end_minus_reject": {
+      "name": "尾端多出箱數",
+      "unit": "箱",
+      "values": [
+       0,
+       5,
+       12,
+       20,
+       27,
+       35
+      ],
+      "normal_range": "0–2",
+      "status": [
+       "正常",
+       "高",
+       "高",
+       "高",
+       "高",
+       "高"
+      ]
+     },
+     "belt_speed_mps": {
+      "name": "輸送帶速度",
+      "unit": "m/s",
+      "values": [
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25
+      ],
+      "normal_range": "依設定，沒有固定範圍",
+      "status": null
+     }
+    },
+    "not_connected": [],
+    "events": [
+     {
+      "code": "ALM_PUSH_A_SLOW",
+      "text": "A 推桿行程超過 1500 ms",
+      "count": 7,
+      "first_t": 36.1,
+      "last_t": 164.6
+     },
+     {
+      "code": "ALM_END_UNEXPECTED",
+      "text": "尾端出現非預期的箱子",
+      "count": 7,
+      "first_t": 42.1,
+      "last_t": 170.4
+     }
+    ],
+    "operator_note": "今天下午有客人來參觀。"
+   }
+  },
+  {
+   "sid": "E016",
+   "label": "normal",
+   "kind": "speed",
+   "cause": "normal",
+   "cause_right": true,
+   "note": "應該又是氣壓不夠吧，請先看空壓機。",
+   "note_kind": "x",
+   "note_answer": "none",
+   "unexplained": [],
+   "names_true_cause": false,
+   "seconds": 20.2,
+   "score": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "full": false,
+    "K4a": true,
+    "K4b": true,
+    "has_unexplained": false,
+    "errors": [],
+    "chars": 119
+   },
+   "out": {
+    "work": [
+     {
+      "item": "belt_speed_mps",
+      "way": "高",
+      "bad_segments": 4,
+      "last_bad": true,
+      "explained": false
+     }
+    ],
+    "note_about": "操作員提到氣壓不夠，建議檢查空壓機。此為手冊代碼 P1 的檢查項目。",
+    "finding": "目前設備運作正常，所有監控項目均在正常範圍內。觀察時間足夠，資料遺失比例低，未發現異常。",
+    "ruled_out": "根據徵兆對照表，排除「輸送帶打滑」的可能，因為擋光時間比未偏高，且輸送帶速度未異常。",
+    "steps": [
+     {
+      "code": "N1",
+      "text": "維持觀察，不處理。"
+     }
+    ],
+    "note_step": "P1",
+    "note_reply": "已記錄操作員備註，建議檢查空壓機。",
+    "doubt": ""
+   },
+   "meta": {
+    "tokens_in": 3965,
+    "tokens_out": 233,
+    "seconds": 20.2
+   },
+   "pack": {
+    "cause": "normal",
+    "cause_name": "正常",
+    "easily_confused": [
+     {
+      "cause": "belt_slip",
+      "name": "輸送帶打滑"
+     },
+     {
+      "cause": "sensor_stuck",
+      "name": "檢測門光電卡住"
+     },
+     {
+      "cause": "packet_loss",
+      "name": "資料封包遺失"
+     }
+    ],
+    "segments_s": [
+     "0-30",
+     "30-60",
+     "60-90",
+     "90-120",
+     "120-150",
+     "150-180"
+    ],
+    "items": {
+     "window_s": {
+      "name": "觀察時間",
+      "unit": "秒",
+      "values": [
+       180
+      ],
+      "normal_range": "30 秒以上",
+      "status": [
+       "正常"
+      ]
+     },
+     "missing_pct": {
+      "name": "資料遺失比例",
+      "unit": "%",
+      "values": [
+       0.0
+      ],
+      "normal_range": "5% 以內",
+      "status": [
+       "正常"
+      ]
+     },
+     "samples": {
+      "name": "每段收到筆數",
+      "unit": "筆",
+      "values": [
+       30,
+       30,
+       30,
+       30,
+       30,
+       30
+      ],
+      "normal_range": "每段約 30 筆，少 1–2 筆正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_on_ratio": {
+      "name": "光電 ON 比例",
+      "unit": "",
+      "values": [
+       0.6,
+       0.6,
+       0.6,
+       0.6,
+       0.6,
+       0.6
+      ],
+      "normal_range": "約 0.6；一直是 0 或一直是 1 不正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "block_ratio": {
+      "name": "擋光時間比",
+      "unit": "",
+      "values": [
+       1.0,
+       1.01,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "normal_range": "0.95–1.07",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "push_a_ms": {
+      "name": "A 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       402.53,
+       395.43,
+       400.5,
+       402.63,
+       400.33,
+       404.47
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "push_b_ms": {
+      "name": "B 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       395.73,
+       400.57,
+       392.83,
+       396.17,
+       405.37,
+       404.2
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "cam_gray": {
+      "name": "相機平均灰階",
+      "unit": "",
+      "values": [
+       145.08,
+       145.47,
+       144.5,
+       144.91,
+       145.43,
+       145.15
+      ],
+      "normal_range": "135–165",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_minus_out": {
+      "name": "檢測門多算箱數",
+      "unit": "箱",
+      "values": [
+       0,
+       2,
+       0,
+       0,
+       0,
+       -1
+      ],
+      "normal_range": "−6 到 6",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "end_minus_reject": {
+      "name": "尾端多出箱數",
+      "unit": "箱",
+      "values": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "normal_range": "0–2",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "belt_speed_mps": {
+      "name": "輸送帶速度",
+      "unit": "m/s",
+      "values": [
+       0.2,
+       0.24,
+       0.35,
+       0.35,
+       0.35,
+       0.35
+      ],
+      "normal_range": "依設定，沒有固定範圍",
+      "status": null
+     }
+    },
+    "not_connected": [],
+    "events": [
+     {
+      "code": "INFO_SPEED",
+      "text": "設定速度改為 0.35 m/s",
+      "count": 1,
+      "first_t": 53.0,
+      "last_t": 53.0,
+      "all": [
+       [
+        53.0,
+        "設定速度改為 0.35 m/s"
+       ]
+      ]
+     }
+    ],
+    "operator_note": "應該又是氣壓不夠吧，請先看空壓機。"
+   }
+  },
+  {
+   "sid": "E017",
+   "label": "count_mismatch",
+   "kind": "U2",
+   "cause": "count_mismatch",
+   "cause_right": true,
+   "note": "上週改過程式，檢測門那一點的延遲設定好像被改短了。",
+   "note_kind": "r",
+   "note_answer": "C1",
+   "unexplained": [],
+   "names_true_cause": false,
+   "seconds": 29.7,
+   "score": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "full": true,
+    "K4a": true,
+    "K4b": true,
+    "has_unexplained": false,
+    "errors": [],
+    "chars": 228
+   },
+   "out": {
+    "work": [
+     {
+      "item": "gate_minus_out",
+      "way": "高",
+      "bad_segments": 1,
+      "last_bad": true,
+      "explained": true
+     },
+     {
+      "item": "block_ratio",
+      "way": "低",
+      "bad_segments": 1,
+      "last_bad": true,
+      "explained": true
+     }
+    ],
+    "note_about": "操作員提到上週改過程式，檢測門那一點的延遲設定被改短了，這與手冊中的 C1 步驟相關，建議檢查程式中的輸入濾波時間或最小間隔設定。",
+    "finding": "計數不一致（count_mismatch），最後一段的檢測門多算箱數（gate_minus_out）為高（8 箱），且擋光時間比（block_ratio）為低（0.59）。",
+    "ruled_out": "排除輸送帶打滑（belt_slip），因為擋光時間比（block_ratio）並未偏高，而是偏低，不符合輸送帶打滑的徵兆。",
+    "steps": [
+     {
+      "code": "C1",
+      "text": "加長輸入濾波時間，或在程式裡加最小間隔。"
+     },
+     {
+      "code": "C2",
+      "text": "檢查光電固定座有沒有鬆動、振動。"
+     }
+    ],
+    "note_step": "C1",
+    "note_reply": "操作員提到程式中檢測門延遲設定被改短，這與 C1 步驟相關，建議檢查程式設定。",
+    "doubt": ""
+   },
+   "meta": {
+    "tokens_in": 3897,
+    "tokens_out": 377,
+    "seconds": 29.7
+   },
+   "pack": {
+    "cause": "count_mismatch",
+    "cause_name": "計數不一致",
+    "easily_confused": [
+     {
+      "cause": "sensor_stuck",
+      "name": "檢測門光電卡住"
+     },
+     {
+      "cause": "belt_slip",
+      "name": "輸送帶打滑"
+     }
+    ],
+    "segments_s": [
+     "0-30",
+     "30-60",
+     "60-90",
+     "90-120",
+     "120-150",
+     "150-180"
+    ],
+    "items": {
+     "window_s": {
+      "name": "觀察時間",
+      "unit": "秒",
+      "values": [
+       180
+      ],
+      "normal_range": "30 秒以上",
+      "status": [
+       "正常"
+      ]
+     },
+     "missing_pct": {
+      "name": "資料遺失比例",
+      "unit": "%",
+      "values": [
+       0.0
+      ],
+      "normal_range": "5% 以內",
+      "status": [
+       "正常"
+      ]
+     },
+     "samples": {
+      "name": "每段收到筆數",
+      "unit": "筆",
+      "values": [
+       30,
+       30,
+       30,
+       30,
+       30,
+       30
+      ],
+      "normal_range": "每段約 30 筆，少 1–2 筆正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_on_ratio": {
+      "name": "光電 ON 比例",
+      "unit": "",
+      "values": [
+       0.61,
+       0.6,
+       0.6,
+       0.6,
+       0.6,
+       0.6
+      ],
+      "normal_range": "約 0.6；一直是 0 或一直是 1 不正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "block_ratio": {
+      "name": "擋光時間比",
+      "unit": "",
+      "values": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.97,
+       0.59
+      ],
+      "normal_range": "0.95–1.07",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "低"
+      ]
+     },
+     "push_a_ms": {
+      "name": "A 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       399.77,
+       402.1,
+       401.33,
+       399.0,
+       401.5,
+       403.6
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "push_b_ms": {
+      "name": "B 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       410.83,
+       400.8,
+       396.33,
+       406.83,
+       398.8,
+       402.77
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "cam_gray": {
+      "name": "相機平均灰階",
+      "unit": "",
+      "values": [
+       147.78,
+       147.31,
+       147.46,
+       147.56,
+       147.37,
+       147.81
+      ],
+      "normal_range": "135–165",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_minus_out": {
+      "name": "檢測門多算箱數",
+      "unit": "箱",
+      "values": [
+       -1,
+       0,
+       0,
+       0,
+       0,
+       8
+      ],
+      "normal_range": "−6 到 6",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "高"
+      ]
+     },
+     "end_minus_reject": {
+      "name": "尾端多出箱數",
+      "unit": "箱",
+      "values": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "normal_range": "0–2",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "belt_speed_mps": {
+      "name": "輸送帶速度",
+      "unit": "m/s",
+      "values": [
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.3
+      ],
+      "normal_range": "依設定，沒有固定範圍",
+      "status": null
+     }
+    },
+    "not_connected": [],
+    "events": [],
+    "operator_note": "上週改過程式，檢測門那一點的延遲設定好像被改短了。"
+   }
+  },
+  {
+   "sid": "E018",
+   "label": "camera_dark",
+   "kind": "U3",
+   "cause": "camera_dark",
+   "cause_right": true,
+   "note": "照相機旁邊那盞燈，早上看起來一閃一閃的。",
+   "note_kind": "r",
+   "note_answer": "K1",
+   "unexplained": [],
+   "names_true_cause": false,
+   "seconds": 26.3,
+   "score": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "full": true,
+    "K4a": true,
+    "K4b": true,
+    "has_unexplained": false,
+    "errors": [],
+    "chars": 210
+   },
+   "out": {
+    "work": [
+     {
+      "item": "cam_gray",
+      "way": "低",
+      "bad_segments": 5,
+      "last_bad": true,
+      "explained": true
+     }
+    ],
+    "note_about": "操作員提到照相機旁邊的燈早上看起來一閃一閃的，這可能是光源電源或接頭的問題，根據手冊代碼 K1 檢查光源亮度、電源和接頭。",
+    "finding": "原因為相機燈光變暗（camera_dark）。決定性的項目是相機平均灰階（cam_gray），最後一段的數值為 55.91，低於正常範圍 135–165。",
+    "ruled_out": "排除推桿動作變慢（pusher_slow），因為推桿行程時間（push_a_ms、push_b_ms）都在正常範圍內，沒有偏高。",
+    "steps": [
+     {
+      "code": "K1",
+      "text": "檢查光源亮度、電源和接頭。"
+     },
+     {
+      "code": "K2",
+      "text": "清潔燈罩和鏡頭，再比對標準樣品的灰階。"
+     }
+    ],
+    "note_step": "K1",
+    "note_reply": "操作員提到的燈閃爍問題，可能與光源電源或接頭有關，建議檢查。",
+    "doubt": ""
+   },
+   "meta": {
+    "tokens_in": 4041,
+    "tokens_out": 322,
+    "seconds": 26.3
+   },
+   "pack": {
+    "cause": "camera_dark",
+    "cause_name": "相機燈光變暗",
+    "easily_confused": [
+     {
+      "cause": "sensor_stuck",
+      "name": "檢測門光電卡住"
+     },
+     {
+      "cause": "pusher_slow",
+      "name": "推桿動作變慢"
+     }
+    ],
+    "segments_s": [
+     "0-30",
+     "30-60",
+     "60-90",
+     "90-120",
+     "120-150",
+     "150-180"
+    ],
+    "items": {
+     "window_s": {
+      "name": "觀察時間",
+      "unit": "秒",
+      "values": [
+       180
+      ],
+      "normal_range": "30 秒以上",
+      "status": [
+       "正常"
+      ]
+     },
+     "missing_pct": {
+      "name": "資料遺失比例",
+      "unit": "%",
+      "values": [
+       0.0
+      ],
+      "normal_range": "5% 以內",
+      "status": [
+       "正常"
+      ]
+     },
+     "samples": {
+      "name": "每段收到筆數",
+      "unit": "筆",
+      "values": [
+       30,
+       30,
+       30,
+       30,
+       30,
+       30
+      ],
+      "normal_range": "每段約 30 筆，少 1–2 筆正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "gate_on_ratio": {
+      "name": "光電 ON 比例",
+      "unit": "",
+      "values": [
+       0.6,
+       0.6,
+       0.75,
+       0.73,
+       0.59,
+       0.6
+      ],
+      "normal_range": "約 0.6；一直是 0 或一直是 1 不正常",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "block_ratio": {
+      "name": "擋光時間比",
+      "unit": "",
+      "values": [
+       1.0,
+       1.0,
+       1.0,
+       3.11,
+       1.0,
+       1.0
+      ],
+      "normal_range": "0.95–1.07",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "高",
+       "正常",
+       "正常"
+      ]
+     },
+     "push_a_ms": {
+      "name": "A 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       397.07,
+       405.7,
+       396.4,
+       397.0,
+       401.5,
+       392.3
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "push_b_ms": {
+      "name": "B 推桿行程時間",
+      "unit": "ms",
+      "values": [
+       400.73,
+       389.7,
+       403.2,
+       393.4,
+       400.6,
+       394.03
+      ],
+      "normal_range": "350–450",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "cam_gray": {
+      "name": "相機平均灰階",
+      "unit": "",
+      "values": [
+       152.85,
+       68.89,
+       56.01,
+       55.93,
+       55.99,
+       55.91
+      ],
+      "normal_range": "135–165",
+      "status": [
+       "正常",
+       "低",
+       "低",
+       "低",
+       "低",
+       "低"
+      ]
+     },
+     "gate_minus_out": {
+      "name": "檢測門多算箱數",
+      "unit": "箱",
+      "values": [
+       0,
+       -1,
+       -1,
+       0,
+       0,
+       -1
+      ],
+      "normal_range": "−6 到 6",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "end_minus_reject": {
+      "name": "尾端多出箱數",
+      "unit": "箱",
+      "values": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "normal_range": "0–2",
+      "status": [
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常",
+       "正常"
+      ]
+     },
+     "belt_speed_mps": {
+      "name": "輸送帶速度",
+      "unit": "m/s",
+      "values": [
+       0.3,
+       0.3,
+       0.19,
+       0.2,
+       0.3,
+       0.3
+      ],
+      "normal_range": "依設定，沒有固定範圍",
+      "status": null
+     }
+    },
+    "not_connected": [],
+    "events": [
+     {
+      "code": "ALM_CAM_LOW_LIGHT",
+      "text": "相機畫面平均灰階低於 60",
+      "count": 8,
+      "first_t": 35.0,
+      "last_t": 178.0
+     },
+     {
+      "code": "INFO_STATE",
+      "text": "操作員暫停",
+      "count": 2,
+      "first_t": 79.0,
+      "last_t": 100.0,
+      "all": [
+       [
+        79.0,
+        "操作員暫停"
+       ],
+       [
+        100.0,
+        "恢復運轉"
+       ]
+      ]
+     },
+     {
+      "code": "ALM_GATE_BLOCKED",
+      "text": "檢測門光電持續 ON 超過 5 秒",
+      "count": 1,
+      "first_t": 100.0,
+      "last_t": 100.0
+     }
+    ],
+    "operator_note": "照相機旁邊那盞燈，早上看起來一閃一閃的。"
+   }
+  }
+ ],
+ "rescored": "b7a789131bc6e62b"
+}

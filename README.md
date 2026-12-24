@@ -105,7 +105,7 @@
 | S014 資料不足 | 尾端多出 24 箱，但擋光時間和推桿行程的訊號都沒有接，分不出原因 | 計數不一致。它在表裡寫了「沒有接」，還是硬選了一個原因 | 錯 |
 
 ### 學到什麼
-可以算清楚的判斷，寫成規則比較準，也比較快。下一版想試的分工是：規則負責判斷原因，模型只負責查手冊和把結果寫成維修人員看得懂的說明。**這個分工還沒有測過。**
+可以算清楚的判斷，寫成規則比較準，也比較快。接著試了另一種分工：規則負責判斷原因，模型只負責查手冊和寫說明。**模型還是輸給寫得仔細的固定範本**（54 題全部合格的，16 題對 41 題），做法和結果在 [`v2/`](v2/README.md)。
 
 ### 自己跑一次
 需要 Python 3.10 以上（只用標準函式庫）、[Ollama](https://ollama.com/)。模型檔約 9.3 GB；這裡測試用的顯示卡是 GTX 1080 Ti（11 GB），顯示記憶體不夠時會用到 CPU，比較慢。
@@ -125,6 +125,7 @@ $env:OLLAMA_URL = 'http://127.0.0.1:11500'
 ```
 
 ### 限制
+- **這份考題量的是「會不會照表判斷」，不是「會不會推理」。** 徵兆對照表就寫在提示詞裡，高低也由程式比好。事後用 `table_check.py` 不靠模型、直接照表由上往下比，測試集對 95/96；所以模型只對 49 題，是沒有把給它的表照著做完。U 組照表做是 20/30 或 12/30，看「幾段不正常才算」怎麼解釋，表格本身在這裡就不夠用。
 - 故障是程式放進去的，一次只有一種。真實設備的故障會混在一起，訊號也比較亂。
 - 模擬器、手冊和規則是同一個專案寫的，所以規則很占便宜。
 - 沒有接真實設備，也沒有給維修人員試用過。
@@ -234,7 +235,7 @@ Paired comparison: only the agent was right in 4 cases, only the rules in 9; exa
 | S014 not enough data | 24 extra boxes at the end, but the blocking-time and pusher signals are not connected, so the cause cannot be told | Count mismatch. It wrote "not connected" in the table and still picked a cause | Wrong |
 
 ### What I learned
-Decisions that can be computed are more accurate and faster as rules. The split I want to try next is: rules decide the cause, and the model only looks up the handbook and writes the explanation for maintenance staff. **That split has not been tested.**
+Decisions that can be computed are more accurate and faster as rules. I then tried another split: the rules decide the cause, and the model only looks up the handbook and writes the explanation. **The model still lost to a careful fixed template** (16 of 54 cases fully passed, against 41); method and results are in [`v2/`](v2/README.md).
 
 ### Run it yourself
 You need Python 3.10 or later (standard library only) and [Ollama](https://ollama.com/). The model file is about 9.3 GB; these tests ran on a GTX 1080 Ti with 11 GB. With less video memory part of it runs on the CPU and is slower.
@@ -254,6 +255,7 @@ $env:OLLAMA_URL = 'http://127.0.0.1:11500'
 ```
 
 ### Limits
+- **This test measures whether the model can follow a table, not whether it can reason.** The symptom table is in the prompt and code has already marked each value high or low. Checked after scoring with `table_check.py`: applying the table mechanically, without a model, gets 95/96 on the test set, so the 49 means the model did not carry out the table it was given. On set U the table gives 20/30 or 12/30, depending on how many abnormal segments are required, so there the table itself falls short.
 - Faults are injected by code, one at a time. Real faults overlap and real signals are messier.
 - The simulator, the handbook and the rules come from the same project, which strongly favours the rules.
 - It has never been connected to real equipment or tried by maintenance staff.
@@ -269,6 +271,8 @@ $env:OLLAMA_URL = 'http://127.0.0.1:11500'
 | `rules.py` | 手寫規則 Hand-written rules |
 | `agent.py` | 呼叫工具的迴圈 The tool-calling loop |
 | `evaluate.py`, `make_report.py`, `analyze_errors.py` | 評分、產生結果表、錯誤分析 Scoring, result tables, error analysis |
+| `table_check.py` | 事後補充：不用模型，直接照表判斷 Added after scoring: the table applied without a model |
 | `tests/` | 自動測試（不需要模型）Automated tests, no model needed |
+| `v2/` | 第二版：規則判斷、模型寫說明 Version 2: rules decide, the model explains |
 
 程式、手冊與說明都有 AI 協助製作。授權：MIT。Code, handbook and text were made with AI assistance. License: MIT.

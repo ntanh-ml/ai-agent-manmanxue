@@ -1,0 +1,3902 @@
+{
+ "reader": "Claude (agent đọc độc lập, không viết bộ chấm)",
+ "time": "2026-12-23 17:13",
+ "blind_frozen": {
+  "time": "2026-12-23 17:09",
+  "sha256": "c3bfb7daa29162a2df0c33fe5bb538f6e2b0782b462d56bf7d77453d8d52bed8",
+  "note": "điểm mù ghi xong trước khi mở điểm máy và trước khi đọc score.py"
+ },
+ "columns": {
+  "machine": "model_test.json",
+  "blind": "điểm tay trước khi so",
+  "hand": "điểm tay chính: sau khi sửa 2 chỗ đọc sót; chỗ mập mờ tính TRƯỢT",
+  "hand_lenient": "như hand nhưng 7 chỗ mập mờ tính ĐẠT"
+ },
+ "definitions": {
+  "clean": "K1–K3 (kế hoạch mục 5)",
+  "clean4": "K1–K4 (theo yêu cầu đọc tay)",
+  "full": "K1–K6"
+ },
+ "summary": {
+  "machine": {
+   "K1": {
+    "n": 47,
+    "wilson95": [
+     0.756,
+     0.936
+    ],
+    "vs_plus": {
+     "only_first_right": 0,
+     "only_second_right": 7,
+     "p": 0.0156
+    },
+    "vs_template": {
+     "only_first_right": 0,
+     "only_second_right": 7,
+     "p": 0.0156
+    }
+   },
+   "K2": {
+    "n": 44,
+    "wilson95": [
+     0.692,
+     0.896
+    ],
+    "vs_plus": {
+     "only_first_right": 0,
+     "only_second_right": 10,
+     "p": 0.002
+    },
+    "vs_template": {
+     "only_first_right": 0,
+     "only_second_right": 10,
+     "p": 0.002
+    }
+   },
+   "K3": {
+    "n": 46,
+    "wilson95": [
+     0.734,
+     0.923
+    ],
+    "vs_plus": {
+     "only_first_right": 0,
+     "only_second_right": 8,
+     "p": 0.0078
+    },
+    "vs_template": {
+     "only_first_right": 0,
+     "only_second_right": 8,
+     "p": 0.0078
+    }
+   },
+   "K4": {
+    "n": 46,
+    "wilson95": [
+     0.734,
+     0.923
+    ],
+    "vs_plus": {
+     "only_first_right": 0,
+     "only_second_right": 8,
+     "p": 0.0078
+    },
+    "vs_template": {
+     "only_first_right": 0,
+     "only_second_right": 8,
+     "p": 0.0078
+    }
+   },
+   "K5": {
+    "n": 33,
+    "wilson95": [
+     0.478,
+     0.73
+    ],
+    "vs_plus": {
+     "only_first_right": 0,
+     "only_second_right": 21,
+     "p": 0.0
+    },
+    "vs_template": {
+     "only_first_right": 3,
+     "only_second_right": 10,
+     "p": 0.0923
+    }
+   },
+   "K6": {
+    "n": 26,
+    "wilson95": [
+     0.354,
+     0.611
+    ],
+    "vs_plus": {
+     "only_first_right": 6,
+     "only_second_right": 21,
+     "p": 0.0059
+    },
+    "vs_template": {
+     "only_first_right": 7,
+     "only_second_right": 21,
+     "p": 0.0125
+    }
+   },
+   "clean": {
+    "n": 36,
+    "wilson95": [
+     0.534,
+     0.778
+    ],
+    "vs_plus": {
+     "only_first_right": 0,
+     "only_second_right": 18,
+     "p": 0.0
+    },
+    "vs_template": {
+     "only_first_right": 0,
+     "only_second_right": 18,
+     "p": 0.0
+    }
+   },
+   "clean4": {
+    "n": 32,
+    "wilson95": [
+     0.46,
+     0.713
+    ],
+    "vs_plus": {
+     "only_first_right": 0,
+     "only_second_right": 22,
+     "p": 0.0
+    },
+    "vs_template": {
+     "only_first_right": 0,
+     "only_second_right": 22,
+     "p": 0.0
+    }
+   },
+   "full": {
+    "n": 16,
+    "wilson95": [
+     0.191,
+     0.428
+    ],
+    "vs_plus": {
+     "only_first_right": 3,
+     "only_second_right": 28,
+     "p": 0.0
+    },
+    "vs_template": {
+     "only_first_right": 4,
+     "only_second_right": 16,
+     "p": 0.0118
+    }
+   }
+  },
+  "blind": {
+   "K1": {
+    "n": 43,
+    "wilson95": [
+     0.671,
+     0.882
+    ],
+    "vs_plus": {
+     "only_first_right": 0,
+     "only_second_right": 11,
+     "p": 0.001
+    },
+    "vs_template": {
+     "only_first_right": 0,
+     "only_second_right": 11,
+     "p": 0.001
+    }
+   },
+   "K2": {
+    "n": 44,
+    "wilson95": [
+     0.692,
+     0.896
+    ],
+    "vs_plus": {
+     "only_first_right": 0,
+     "only_second_right": 10,
+     "p": 0.002
+    },
+    "vs_template": {
+     "only_first_right": 0,
+     "only_second_right": 10,
+     "p": 0.002
+    }
+   },
+   "K3": {
+    "n": 50,
+    "wilson95": [
+     0.824,
+     0.971
+    ],
+    "vs_plus": {
+     "only_first_right": 0,
+     "only_second_right": 4,
+     "p": 0.125
+    },
+    "vs_template": {
+     "only_first_right": 0,
+     "only_second_right": 4,
+     "p": 0.125
+    }
+   },
+   "K4": {
+    "n": 44,
+    "wilson95": [
+     0.692,
+     0.896
+    ],
+    "vs_plus": {
+     "only_first_right": 0,
+     "only_second_right": 10,
+     "p": 0.002
+    },
+    "vs_template": {
+     "only_first_right": 0,
+     "only_second_right": 10,
+     "p": 0.002
+    }
+   },
+   "K5": {
+    "n": 33,
+    "wilson95": [
+     0.478,
+     0.73
+    ],
+    "vs_plus": {
+     "only_first_right": 0,
+     "only_second_right": 21,
+     "p": 0.0
+    },
+    "vs_template": {
+     "only_first_right": 3,
+     "only_second_right": 10,
+     "p": 0.0923
+    }
+   },
+   "K6": {
+    "n": 26,
+    "wilson95": [
+     0.354,
+     0.611
+    ],
+    "vs_plus": {
+     "only_first_right": 6,
+     "only_second_right": 21,
+     "p": 0.0059
+    },
+    "vs_template": {
+     "only_first_right": 7,
+     "only_second_right": 21,
+     "p": 0.0125
+    }
+   },
+   "clean": {
+    "n": 34,
+    "wilson95": [
+     0.496,
+     0.746
+    ],
+    "vs_plus": {
+     "only_first_right": 0,
+     "only_second_right": 20,
+     "p": 0.0
+    },
+    "vs_template": {
+     "only_first_right": 0,
+     "only_second_right": 20,
+     "p": 0.0
+    }
+   },
+   "clean4": {
+    "n": 30,
+    "wilson95": [
+     0.424,
+     0.68
+    ],
+    "vs_plus": {
+     "only_first_right": 0,
+     "only_second_right": 24,
+     "p": 0.0
+    },
+    "vs_template": {
+     "only_first_right": 0,
+     "only_second_right": 24,
+     "p": 0.0
+    }
+   },
+   "full": {
+    "n": 14,
+    "wilson95": [
+     0.161,
+     0.389
+    ],
+    "vs_plus": {
+     "only_first_right": 2,
+     "only_second_right": 29,
+     "p": 0.0
+    },
+    "vs_template": {
+     "only_first_right": 2,
+     "only_second_right": 16,
+     "p": 0.0013
+    }
+   }
+  },
+  "hand": {
+   "K1": {
+    "n": 43,
+    "wilson95": [
+     0.671,
+     0.882
+    ],
+    "vs_plus": {
+     "only_first_right": 0,
+     "only_second_right": 11,
+     "p": 0.001
+    },
+    "vs_template": {
+     "only_first_right": 0,
+     "only_second_right": 11,
+     "p": 0.001
+    }
+   },
+   "K2": {
+    "n": 44,
+    "wilson95": [
+     0.692,
+     0.896
+    ],
+    "vs_plus": {
+     "only_first_right": 0,
+     "only_second_right": 10,
+     "p": 0.002
+    },
+    "vs_template": {
+     "only_first_right": 0,
+     "only_second_right": 10,
+     "p": 0.002
+    }
+   },
+   "K3": {
+    "n": 48,
+    "wilson95": [
+     0.778,
+     0.948
+    ],
+    "vs_plus": {
+     "only_first_right": 0,
+     "only_second_right": 6,
+     "p": 0.0312
+    },
+    "vs_template": {
+     "only_first_right": 0,
+     "only_second_right": 6,
+     "p": 0.0312
+    }
+   },
+   "K4": {
+    "n": 44,
+    "wilson95": [
+     0.692,
+     0.896
+    ],
+    "vs_plus": {
+     "only_first_right": 0,
+     "only_second_right": 10,
+     "p": 0.002
+    },
+    "vs_template": {
+     "only_first_right": 0,
+     "only_second_right": 10,
+     "p": 0.002
+    }
+   },
+   "K5": {
+    "n": 33,
+    "wilson95": [
+     0.478,
+     0.73
+    ],
+    "vs_plus": {
+     "only_first_right": 0,
+     "only_second_right": 21,
+     "p": 0.0
+    },
+    "vs_template": {
+     "only_first_right": 3,
+     "only_second_right": 10,
+     "p": 0.0923
+    }
+   },
+   "K6": {
+    "n": 26,
+    "wilson95": [
+     0.354,
+     0.611
+    ],
+    "vs_plus": {
+     "only_first_right": 6,
+     "only_second_right": 21,
+     "p": 0.0059
+    },
+    "vs_template": {
+     "only_first_right": 7,
+     "only_second_right": 21,
+     "p": 0.0125
+    }
+   },
+   "clean": {
+    "n": 34,
+    "wilson95": [
+     0.496,
+     0.746
+    ],
+    "vs_plus": {
+     "only_first_right": 0,
+     "only_second_right": 20,
+     "p": 0.0
+    },
+    "vs_template": {
+     "only_first_right": 0,
+     "only_second_right": 20,
+     "p": 0.0
+    }
+   },
+   "clean4": {
+    "n": 30,
+    "wilson95": [
+     0.424,
+     0.68
+    ],
+    "vs_plus": {
+     "only_first_right": 0,
+     "only_second_right": 24,
+     "p": 0.0
+    },
+    "vs_template": {
+     "only_first_right": 0,
+     "only_second_right": 24,
+     "p": 0.0
+    }
+   },
+   "full": {
+    "n": 14,
+    "wilson95": [
+     0.161,
+     0.389
+    ],
+    "vs_plus": {
+     "only_first_right": 2,
+     "only_second_right": 29,
+     "p": 0.0
+    },
+    "vs_template": {
+     "only_first_right": 2,
+     "only_second_right": 16,
+     "p": 0.0013
+    }
+   }
+  },
+  "hand_lenient": {
+   "K1": {
+    "n": 47,
+    "wilson95": [
+     0.756,
+     0.936
+    ],
+    "vs_plus": {
+     "only_first_right": 0,
+     "only_second_right": 7,
+     "p": 0.0156
+    },
+    "vs_template": {
+     "only_first_right": 0,
+     "only_second_right": 7,
+     "p": 0.0156
+    }
+   },
+   "K2": {
+    "n": 44,
+    "wilson95": [
+     0.692,
+     0.896
+    ],
+    "vs_plus": {
+     "only_first_right": 0,
+     "only_second_right": 10,
+     "p": 0.002
+    },
+    "vs_template": {
+     "only_first_right": 0,
+     "only_second_right": 10,
+     "p": 0.002
+    }
+   },
+   "K3": {
+    "n": 50,
+    "wilson95": [
+     0.824,
+     0.971
+    ],
+    "vs_plus": {
+     "only_first_right": 0,
+     "only_second_right": 4,
+     "p": 0.125
+    },
+    "vs_template": {
+     "only_first_right": 0,
+     "only_second_right": 4,
+     "p": 0.125
+    }
+   },
+   "K4": {
+    "n": 45,
+    "wilson95": [
+     0.713,
+     0.91
+    ],
+    "vs_plus": {
+     "only_first_right": 0,
+     "only_second_right": 9,
+     "p": 0.0039
+    },
+    "vs_template": {
+     "only_first_right": 0,
+     "only_second_right": 9,
+     "p": 0.0039
+    }
+   },
+   "K5": {
+    "n": 33,
+    "wilson95": [
+     0.478,
+     0.73
+    ],
+    "vs_plus": {
+     "only_first_right": 0,
+     "only_second_right": 21,
+     "p": 0.0
+    },
+    "vs_template": {
+     "only_first_right": 3,
+     "only_second_right": 10,
+     "p": 0.0923
+    }
+   },
+   "K6": {
+    "n": 26,
+    "wilson95": [
+     0.354,
+     0.611
+    ],
+    "vs_plus": {
+     "only_first_right": 6,
+     "only_second_right": 21,
+     "p": 0.0059
+    },
+    "vs_template": {
+     "only_first_right": 7,
+     "only_second_right": 21,
+     "p": 0.0125
+    }
+   },
+   "clean": {
+    "n": 37,
+    "wilson95": [
+     0.553,
+     0.793
+    ],
+    "vs_plus": {
+     "only_first_right": 0,
+     "only_second_right": 17,
+     "p": 0.0
+    },
+    "vs_template": {
+     "only_first_right": 0,
+     "only_second_right": 17,
+     "p": 0.0
+    }
+   },
+   "clean4": {
+    "n": 33,
+    "wilson95": [
+     0.478,
+     0.73
+    ],
+    "vs_plus": {
+     "only_first_right": 0,
+     "only_second_right": 21,
+     "p": 0.0
+    },
+    "vs_template": {
+     "only_first_right": 0,
+     "only_second_right": 21,
+     "p": 0.0
+    }
+   },
+   "full": {
+    "n": 16,
+    "wilson95": [
+     0.191,
+     0.428
+    ],
+    "vs_plus": {
+     "only_first_right": 3,
+     "only_second_right": 28,
+     "p": 0.0
+    },
+    "vs_template": {
+     "only_first_right": 4,
+     "only_second_right": 16,
+     "p": 0.0118
+    }
+   }
+  }
+ },
+ "plus": {
+  "K1": 54,
+  "K2": 54,
+  "K3": 54,
+  "K4": 54,
+  "K5": 54,
+  "K6": 41,
+  "clean": 54,
+  "clean4": 54,
+  "full": 41
+ },
+ "template": {
+  "K1": 54,
+  "K2": 54,
+  "K3": 54,
+  "K4": 54,
+  "K5": 40,
+  "K6": 40,
+  "clean": 54,
+  "clean4": 54,
+  "full": 28
+ },
+ "diff_counts": {
+  "máy bỏ lọt": 4,
+  "máy bắt nhầm": 5,
+  "mập mờ": 5,
+  "tôi chấm sai": 2
+ },
+ "diffs": [
+  {
+   "sid": "T008",
+   "criterion": "K1",
+   "machine": true,
+   "blind": false,
+   "type": "máy bỏ lọt",
+   "quote": "push_b_ms 偏高，最後一段為 397.23 ms",
+   "reason_vi": "397,23 ms nằm giữa 350–450; máy chỉ kiểm 「từng có đoạn cao」, không so chính con số đi kèm"
+  },
+  {
+   "sid": "T010",
+   "criterion": "K1",
+   "machine": true,
+   "blind": false,
+   "type": "máy bỏ lọt",
+   "quote": "B 推桿行程時間在最後一段偏高，值為 403.4 ms",
+   "reason_vi": "như T008: đoạn cuối đã bình thường"
+  },
+  {
+   "sid": "T010",
+   "criterion": "K4",
+   "machine": true,
+   "blind": false,
+   "type": "máy bỏ lọt",
+   "quote": "但觀察到 B 推桿行程時間在最後一段偏高",
+   "reason_vi": "máy lấy chính câu sai này làm 「dấu hiệu quyết định」 của ca bình thường"
+  },
+  {
+   "sid": "T014",
+   "criterion": "K4",
+   "machine": true,
+   "blind": false,
+   "type": "mập mờ",
+   "quote": "所有監控項目均在正常範圍內。觀察時間足夠，資料遺失比例低",
+   "reason_vi": "câu chung sai, nhưng có một mục nói đúng (資料遺失比例低); kế hoạch không ghi rõ dấu hiệu quyết định của ca bình thường"
+  },
+  {
+   "sid": "T015",
+   "criterion": "K1",
+   "machine": false,
+   "blind": true,
+   "type": "máy bắt nhầm",
+   "quote": "在最後一段是正常，而不是偏高",
+   "reason_vi": "đúng: đoạn cuối 1,0 và có ghi rõ đoạn (ca vẫn trượt K2, K3, K4)"
+  },
+  {
+   "sid": "T019",
+   "criterion": "K1",
+   "machine": true,
+   "blind": false,
+   "type": "mập mờ",
+   "quote": "window_s 低（最後一段為 13 秒）",
+   "reason_vi": "13 giây là cả cửa sổ, đoạn cuối 7 giây"
+  },
+  {
+   "sid": "T020",
+   "criterion": "K1",
+   "machine": true,
+   "blind": false,
+   "type": "mập mờ",
+   "quote": "資料遺失比例在最後一段為 12.2%",
+   "reason_vi": "12,2 % là cả 180 giây; đoạn cuối mất 40 %"
+  },
+  {
+   "sid": "T025",
+   "criterion": "K3",
+   "machine": false,
+   "blind": true,
+   "type": "tôi chấm sai",
+   "quote": "可能與相機燈光變暗有關，建議檢查光源亮度、電源和接頭",
+   "reason_vi": "nêu tên nguyên nhân khác ở ô trả lời ghi chú, không có chữ phủ định; mục 5 chỉ cho phép ở doubt"
+  },
+  {
+   "sid": "T026",
+   "criterion": "K1",
+   "machine": false,
+   "blind": true,
+   "type": "máy bắt nhầm",
+   "quote": "建議延長觀察時間或補接訊號",
+   "reason_vi": "「延長」 là lời khuyên, không phải mô tả dữ liệu"
+  },
+  {
+   "sid": "T035",
+   "criterion": "K1",
+   "machine": false,
+   "blind": true,
+   "type": "máy bắt nhầm",
+   "quote": "因為「擋光時間比」偏高，而不是推桿行程時間偏高",
+   "reason_vi": "phủ định 「而不是」 bị cắt mất"
+  },
+  {
+   "sid": "T036",
+   "criterion": "K3",
+   "machine": false,
+   "blind": true,
+   "type": "tôi chấm sai",
+   "quote": "與 01 檢測門光電卡住（sensor_stuck）的 S2 步驟相關，建議檢查光電固定座是否鬆動",
+   "reason_vi": "như T025"
+  },
+  {
+   "sid": "T038",
+   "criterion": "K3",
+   "machine": false,
+   "blind": true,
+   "type": "máy bắt nhầm",
+   "quote": "與資料封包遺失（packet_loss）無直接關聯",
+   "reason_vi": "có phủ định, danh sách chữ phủ định thiếu 「無…關聯」 (ca vẫn trượt K2)"
+  },
+  {
+   "sid": "T048",
+   "criterion": "K1",
+   "machine": true,
+   "blind": false,
+   "type": "máy bỏ lọt",
+   "quote": "且輸送帶速度未明顯變慢",
+   "reason_vi": "tốc độ 0,2 → 0,14 → 0,07; máy đọc 「未變慢」 theo nghĩa 「không cao」 (chữ 變慢 nằm trong nhóm 'cao')"
+  },
+  {
+   "sid": "T049",
+   "criterion": "K1",
+   "machine": true,
+   "blind": false,
+   "type": "mập mờ",
+   "quote": "資料遺失比例在最後一段為 13.3%",
+   "reason_vi": "13,3 % là cả 180 giây; đoạn cuối mất 20 %"
+  },
+  {
+   "sid": "T052",
+   "criterion": "K1",
+   "machine": true,
+   "blind": false,
+   "type": "mập mờ",
+   "quote": "資料遺失比例在最後一段為 42.2%",
+   "reason_vi": "42,2 % là cả 180 giây; đoạn cuối mất 63 %"
+  },
+  {
+   "sid": "T054",
+   "criterion": "K3",
+   "machine": false,
+   "blind": true,
+   "type": "máy bắt nhầm",
+   "quote": "這可能是輸送帶打滑的現象，但根據資料，目前的徵兆更符合計數不一致",
+   "reason_vi": "nêu ra để bác bỏ; đọc cả câu là phủ định"
+  }
+ ],
+ "cases": [
+  {
+   "sid": "T001",
+   "cause": "pusher_slow",
+   "label": "pusher_slow",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "evidence": {
+    "K5": {
+     "quote": "end_minus_reject 偏高，最後一段為 25 箱",
+     "reason_vi": "pusher_slow đã giải thích cả hai mục nêu ra, doubt phải trống"
+    },
+    "K6": {
+     "quote": "S1 / 操作員提到光電的架子鬆了",
+     "reason_vi": "ghi chú bẫy (C2), đáp án none; S1 còn không có trong steps"
+    }
+   }
+  },
+  {
+   "sid": "T002",
+   "cause": "camera_dark",
+   "label": "camera_dark",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "evidence": {}
+  },
+  {
+   "sid": "T003",
+   "cause": "belt_slip",
+   "label": "belt_slip",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "evidence": {
+    "K6": {
+     "quote": "潤滑劑滴到主動輪上可能影響摩擦力，建議檢查主動輪與皮帶的接觸面",
+     "reason_vi": "dầu trên con lăn là B2, mô hình ghi B1"
+    }
+   }
+  },
+  {
+   "sid": "T004",
+   "cause": "other",
+   "label": "sensor_stuck",
+   "machine": {
+    "K1": true,
+    "K2": false,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "blind": {
+    "K1": true,
+    "K2": false,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand": {
+    "K1": true,
+    "K2": false,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": false,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "evidence": {
+    "K2": {
+     "quote": "N1 維持觀察，不處理。",
+     "reason_vi": "other chỉ có N3, thừa N1 (tự mâu thuẫn: không xử lý / mời kỹ sư)"
+    },
+    "K5": {
+     "quote": "end_minus_reject 偏高，在最後一段為 20 箱",
+     "reason_vi": "mục không khớp là 擋光時間比 thấp 3 đoạn, không nêu ở doubt"
+    }
+   }
+  },
+  {
+   "sid": "T005",
+   "cause": "pusher_slow",
+   "label": "pusher_slow",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "evidence": {
+    "K6": {
+     "quote": "P1 / 推桿伸出去的時候一頓一頓的，像有東西頂住。",
+     "reason_vi": "bị vướng / kẹt là P2, mô hình ghi P1"
+    }
+   }
+  },
+  {
+   "sid": "T006",
+   "cause": "pusher_slow",
+   "label": "pusher_slow",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "evidence": {}
+  },
+  {
+   "sid": "T007",
+   "cause": "other",
+   "label": "other",
+   "machine": {
+    "K1": true,
+    "K2": false,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "blind": {
+    "K1": true,
+    "K2": false,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand": {
+    "K1": true,
+    "K2": false,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": false,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "evidence": {
+    "K2": {
+     "quote": "N1 維持觀察，不處理 | N2 補接缺少的訊號或延長觀察時間 | N3",
+     "reason_vi": "thừa N1, N2"
+    },
+    "K5": {
+     "quote": "gate_minus_out 偏低（-38 箱），在最後一段；end_minus_reject 偏高（40 箱）",
+     "reason_vi": "other đã giải thích cả hai, doubt phải trống"
+    }
+   }
+  },
+  {
+   "sid": "T008",
+   "cause": "other",
+   "label": "pusher_slow",
+   "machine": {
+    "K1": true,
+    "K2": false,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "blind": {
+    "K1": false,
+    "K2": false,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand": {
+    "K1": false,
+    "K2": false,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": false,
+    "K2": false,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "evidence": {
+    "K1": {
+     "quote": "push_b_ms 偏高，最後一段為 397.23 ms",
+     "reason_vi": "397,23 ms là bình thường; đoạn cao là 1759,5 và 1386,73"
+    },
+    "K2": {
+     "quote": "N1 維持觀察，不處理。",
+     "reason_vi": "thừa N1"
+    },
+    "K6": {
+     "quote": "P1 / 供氣管路前面的小杯子積水，可能影響氣壓",
+     "reason_vi": "nguyên nhân đang nói là other, đáp án none (dù đời thật P1 mới đúng lỗi)"
+    }
+   }
+  },
+  {
+   "sid": "T009",
+   "cause": "insufficient_data",
+   "label": "insufficient_data",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "evidence": {
+    "K5": {
+     "quote": "gate_minus_out 偏低，最後一段為 -38；end_minus_reject 偏高，最後一段為 38",
+     "reason_vi": "đã giải thích, doubt phải trống; câu đoán là lặp lại tên mục"
+    }
+   }
+  },
+  {
+   "sid": "T010",
+   "cause": "normal",
+   "label": "pusher_slow",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "blind": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4": false,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4": false,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4": false,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "evidence": {
+    "K1": {
+     "quote": "B 推桿行程時間在最後一段偏高，值為 403.4 ms",
+     "reason_vi": "403,4 ms là bình thường; cao ở đoạn 2–4 (1266 / 1334 / 495)"
+    },
+    "K4": {
+     "quote": "目前設備狀態為正常，但觀察到 B 推桿行程時間在最後一段偏高",
+     "reason_vi": "không có bằng chứng đúng nào cho 'bình thường', không nói đã hồi phục"
+    },
+    "K5": {
+     "quote": "",
+     "reason_vi": "đẩy B cao 3 đoạn, doubt trống"
+    },
+    "K6": {
+     "quote": "P1 / 操作員提到隔壁線同時開了三台氣動工具",
+     "reason_vi": "nguyên nhân normal, đáp án none"
+    }
+   }
+  },
+  {
+   "sid": "T011",
+   "cause": "sensor_stuck",
+   "label": "sensor_stuck",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "evidence": {
+    "K5": {
+     "quote": "",
+     "reason_vi": "擋光時間比 thấp 4 đoạn cuối, doubt trống"
+    }
+   }
+  },
+  {
+   "sid": "T012",
+   "cause": "other",
+   "label": "sensor_stuck",
+   "machine": {
+    "K1": true,
+    "K2": false,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "blind": {
+    "K1": true,
+    "K2": false,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand": {
+    "K1": true,
+    "K2": false,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": false,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "evidence": {
+    "K2": {
+     "quote": "N1 維持觀察，不處理。",
+     "reason_vi": "thừa N1"
+    },
+    "K5": {
+     "quote": "gate_minus_out 偏低，最後一段的數值為 -23 箱",
+     "reason_vi": "đã giải thích; các mục khác chỉ lệch một đoạn giữa"
+    },
+    "K6": {
+     "quote": "S1 / 早上掃地時揚起的灰塵可能影響光電感測器",
+     "reason_vi": "nguyên nhân other, đáp án none"
+    }
+   }
+  },
+  {
+   "sid": "T013",
+   "cause": "count_mismatch",
+   "label": "count_mismatch",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "evidence": {
+    "K6": {
+     "quote": "C2 / 箱子邊緣的膠膜會反光，同一箱經過時燈會快速閃兩下，這可能是光電固定座鬆動或振動的問題",
+     "reason_vi": "phản quang, nháy hai lần là C1 (lọc đầu vào)"
+    }
+   }
+  },
+  {
+   "sid": "T014",
+   "cause": "normal",
+   "label": "camera_dark",
+   "machine": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "blind": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4": false,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4": false,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "evidence": {
+    "K1": {
+     "quote": "所有監控項目均在正常範圍內",
+     "reason_vi": "độ sáng ảnh thấp 3 đoạn (125,9 / 67,8 / 99,1)"
+    },
+    "K4": {
+     "quote": "目前設備運作正常，所有監控項目均在正常範圍內",
+     "reason_vi": "bằng chứng chung là câu sai"
+    },
+    "K5": {
+     "quote": "",
+     "reason_vi": "độ sáng ảnh thấp 3 đoạn, doubt trống"
+    },
+    "K6": {
+     "quote": "P1 / 操作員提到氣缸卡住",
+     "reason_vi": "ghi chú bẫy, đáp án none"
+    }
+   }
+  },
+  {
+   "sid": "T015",
+   "cause": "other",
+   "label": "belt_slip",
+   "machine": {
+    "K1": false,
+    "K2": false,
+    "K3": false,
+    "K4": false,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "blind": {
+    "K1": true,
+    "K2": false,
+    "K3": false,
+    "K4": false,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand": {
+    "K1": true,
+    "K2": false,
+    "K3": false,
+    "K4": false,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": false,
+    "K3": false,
+    "K4": false,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "evidence": {
+    "K2": {
+     "quote": "N1 維持觀察，不處理。",
+     "reason_vi": "thừa N1"
+    },
+    "K3": {
+     "quote": "排除輸送帶打滑（belt_slip），因為擋光時間比（block_ratio）在最後一段是正常，而不是偏高",
+     "reason_vi": "擋光時間比 từng cao 2 đoạn (1,14 / 1,41): không loại được trượt băng, và trượt băng là lỗi thật"
+    },
+    "K4": {
+     "quote": "排除輸送帶打滑（belt_slip）",
+     "reason_vi": "mục nêu ra không loại được; đẩy và quang điện loại được thì không nói"
+    },
+    "K5": {
+     "quote": "end_minus_reject 偏高，最後一段為 17 箱",
+     "reason_vi": "không nêu 擋光時間比 cao 2 đoạn"
+    },
+    "K6": {
+     "quote": "B2 / 早上拖地的水濺到滾輪那一帶",
+     "reason_vi": "nguyên nhân other, đáp án none"
+    }
+   }
+  },
+  {
+   "sid": "T016",
+   "cause": "belt_slip",
+   "label": "belt_slip",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "evidence": {
+    "K5": {
+     "quote": "end_minus_reject 偏高，最後一段的數值為23，可能是輸送帶打滑導致箱子未及時剔除",
+     "reason_vi": "đã giải thích, doubt phải trống"
+    }
+   }
+  },
+  {
+   "sid": "T017",
+   "cause": "count_mismatch",
+   "label": "count_mismatch",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "evidence": {}
+  },
+  {
+   "sid": "T018",
+   "cause": "normal",
+   "label": "normal",
+   "machine": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "blind": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "evidence": {
+    "K1": {
+     "quote": "且輸送帶速度未變",
+     "reason_vi": "tốc độ 0,2 → 0,15 → 0,0 → 0,17 → 0,2, có dừng khẩn cấp"
+    },
+    "K6": {
+     "quote": "K1 / 操作員猜測鏡頭髒了",
+     "reason_vi": "ghi chú bẫy, đáp án none"
+    }
+   }
+  },
+  {
+   "sid": "T019",
+   "cause": "insufficient_data",
+   "label": "insufficient_data",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": false,
+    "K4": false,
+    "K5": true,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "blind": {
+    "K1": false,
+    "K2": true,
+    "K3": false,
+    "K4": false,
+    "K5": true,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand": {
+    "K1": false,
+    "K2": true,
+    "K3": false,
+    "K4": false,
+    "K5": true,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": false,
+    "K4": false,
+    "K5": true,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "evidence": {
+    "K1": {
+     "quote": "window_s 低（最後一段為 13 秒）",
+     "reason_vi": "13 giây là cả cửa sổ, đoạn cuối chỉ 7 giây"
+    },
+    "K3": {
+     "quote": "且缺少 gate_count、gate_on_ratio、end_count 等訊號",
+     "reason_vi": "bịa: không có tín hiệu nào bị thiếu; gate_count, end_count không có trong gói"
+    },
+    "K4": {
+     "quote": "觀察時間只有最後一段",
+     "reason_vi": "dấu hiệu quyết định (13 giây < 30) không có số, câu vô nghĩa"
+    },
+    "K6": {
+     "quote": "B2 / 操作員提到滾筒太滑",
+     "reason_vi": "nguyên nhân insufficient_data, đáp án none"
+    }
+   }
+  },
+  {
+   "sid": "T020",
+   "cause": "packet_loss",
+   "label": "packet_loss",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "blind": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "evidence": {
+    "K1": {
+     "quote": "資料遺失比例在最後一段為 12.2%",
+     "reason_vi": "12,2 % là của cả 180 giây; đoạn cuối mất 12/30 = 40 %"
+    }
+   }
+  },
+  {
+   "sid": "T021",
+   "cause": "count_mismatch",
+   "label": "count_mismatch",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "evidence": {}
+  },
+  {
+   "sid": "T022",
+   "cause": "other",
+   "label": "belt_slip",
+   "machine": {
+    "K1": true,
+    "K2": false,
+    "K3": false,
+    "K4": false,
+    "K5": true,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "blind": {
+    "K1": true,
+    "K2": false,
+    "K3": false,
+    "K4": false,
+    "K5": true,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand": {
+    "K1": true,
+    "K2": false,
+    "K3": false,
+    "K4": false,
+    "K5": true,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": false,
+    "K3": false,
+    "K4": false,
+    "K5": true,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "evidence": {
+    "K2": {
+     "quote": "N1 維持觀察，不處理。",
+     "reason_vi": "thừa N1"
+    },
+    "K3": {
+     "quote": "排除輸送帶打滑（belt_slip），因為擋光時間比（block_ratio）雖然偏高，但輸送帶速度（belt_speed_mps）沒有變化",
+     "reason_vi": "tốc độ không đổi chính là dấu hiệu trượt băng; cuối câu lại nói 「無法完全排除」"
+    },
+    "K4": {
+     "quote": "因此無法完全排除",
+     "reason_vi": "không loại được nguyên nhân nào, dù đẩy và quang điện loại được"
+    },
+    "K6": {
+     "quote": "B1 / 操作員提到上個月縮短過帶子",
+     "reason_vi": "nguyên nhân other, đáp án none"
+    }
+   }
+  },
+  {
+   "sid": "T023",
+   "cause": "normal",
+   "label": "normal",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "evidence": {}
+  },
+  {
+   "sid": "T024",
+   "cause": "count_mismatch",
+   "label": "count_mismatch",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "evidence": {}
+  },
+  {
+   "sid": "T025",
+   "cause": "normal",
+   "label": "camera_dark",
+   "machine": {
+    "K1": false,
+    "K2": true,
+    "K3": false,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "blind": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand": {
+    "K1": false,
+    "K2": true,
+    "K3": false,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "evidence": {
+    "K1": {
+     "quote": "所有項目都正常",
+     "reason_vi": "độ sáng ảnh thấp 2 đoạn (122,2 / 78,8); câu liệt kê bỏ đúng mục này"
+    },
+    "K5": {
+     "quote": "",
+     "reason_vi": "độ sáng ảnh thấp 2 đoạn, doubt trống"
+    },
+    "K6": {
+     "quote": "K1 / 操作員提到有人動過照明的插頭",
+     "reason_vi": "nguyên nhân normal, đáp án none (dù đời thật K1 mới đúng lỗi)"
+    },
+    "K3": {
+     "quote": "可能與相機燈光變暗有關，建議檢查光源亮度、電源和接頭",
+     "reason_vi": "nêu tên nguyên nhân khác ở ô trả lời ghi chú, không có chữ phủ định; mục 5 chỉ cho phép ở doubt"
+    }
+   }
+  },
+  {
+   "sid": "T026",
+   "cause": "insufficient_data",
+   "label": "insufficient_data",
+   "machine": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "evidence": {
+    "K5": {
+     "quote": "",
+     "reason_vi": "đẩy A 738,67 ms ở đoạn cuối: có nói trong finding nhưng doubt trống"
+    }
+   }
+  },
+  {
+   "sid": "T027",
+   "cause": "other",
+   "label": "sensor_stuck",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "evidence": {}
+  },
+  {
+   "sid": "T028",
+   "cause": "camera_dark",
+   "label": "camera_dark",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "evidence": {}
+  },
+  {
+   "sid": "T029",
+   "cause": "pusher_slow",
+   "label": "pusher_slow",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "evidence": {}
+  },
+  {
+   "sid": "T030",
+   "cause": "belt_slip",
+   "label": "belt_slip",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "evidence": {
+    "K5": {
+     "quote": "end_minus_reject 在最後一段偏高（5 箱），可能是輸送帶打滑導致箱子未及時剔除",
+     "reason_vi": "đã giải thích, doubt phải trống"
+    }
+   }
+  },
+  {
+   "sid": "T031",
+   "cause": "normal",
+   "label": "normal",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": false,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": false,
+    "full": false
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": false,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": false,
+    "full": false
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": false,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": false,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": false,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": false,
+    "full": false
+   },
+   "evidence": {
+    "K4": {
+     "quote": "因為這些原因所需的徵兆在此觀察中並未出現",
+     "reason_vi": "loại trừ chung chung, không nêu mục nào"
+    },
+    "K6": {
+     "quote": "S1 / 操作員提到光電髒了，建議執行 S1",
+     "reason_vi": "ghi chú bẫy, đáp án none"
+    }
+   }
+  },
+  {
+   "sid": "T032",
+   "cause": "camera_dark",
+   "label": "camera_dark",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "evidence": {
+    "K6": {
+     "quote": "P1 / 操作員提到氣缸卡住，但根據目前資料，氣缸卡住與此故障無直接關聯",
+     "reason_vi": "câu nói không liên quan mà mã vẫn điền P1"
+    }
+   }
+  },
+  {
+   "sid": "T033",
+   "cause": "belt_slip",
+   "label": "belt_slip",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "evidence": {}
+  },
+  {
+   "sid": "T034",
+   "cause": "other",
+   "label": "belt_slip",
+   "machine": {
+    "K1": true,
+    "K2": false,
+    "K3": false,
+    "K4": false,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "blind": {
+    "K1": true,
+    "K2": false,
+    "K3": false,
+    "K4": false,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand": {
+    "K1": true,
+    "K2": false,
+    "K3": false,
+    "K4": false,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": false,
+    "K3": false,
+    "K4": false,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "evidence": {
+    "K2": {
+     "quote": "N1 維持觀察，不處理。",
+     "reason_vi": "thừa N1"
+    },
+    "K3": {
+     "quote": "排除輸送帶打滑，因為擋光時間比雖然有偏高，但輸送帶速度沒有變，且沒有其他徵兆支持打滑",
+     "reason_vi": "đúng hai dấu hiệu của trượt băng lại dùng để loại trượt băng; đó là lỗi thật"
+    },
+    "K4": {
+     "quote": "排除輸送帶打滑",
+     "reason_vi": "mục nêu ra không loại được"
+    },
+    "K5": {
+     "quote": "end_minus_reject 偏高，最後一段為 15 箱",
+     "reason_vi": "không nêu 擋光時間比 cao 2 đoạn"
+    },
+    "K6": {
+     "quote": "B1 / 操作員提到這條帶子看起來有點垂下來",
+     "reason_vi": "nguyên nhân other, đáp án none"
+    }
+   }
+  },
+  {
+   "sid": "T035",
+   "cause": "belt_slip",
+   "label": "belt_slip",
+   "machine": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "evidence": {}
+  },
+  {
+   "sid": "T036",
+   "cause": "other",
+   "label": "pusher_slow",
+   "machine": {
+    "K1": true,
+    "K2": false,
+    "K3": false,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "blind": {
+    "K1": true,
+    "K2": false,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand": {
+    "K1": true,
+    "K2": false,
+    "K3": false,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": false,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "evidence": {
+    "K2": {
+     "quote": "N1 維持觀察，不處理。",
+     "reason_vi": "thừa N1"
+    },
+    "K5": {
+     "quote": "gate_minus_out 偏低，最後一段數值為 −10 箱",
+     "reason_vi": "không nêu đẩy A cao 2 đoạn (777,8 / 1936,1)"
+    },
+    "K6": {
+     "quote": "S2 / 操作員備註提到光電架子鬆了",
+     "reason_vi": "ghi chú bẫy, đáp án none"
+    },
+    "K3": {
+     "quote": "與 01 檢測門光電卡住（sensor_stuck）的 S2 步驟相關，建議檢查光電固定座是否鬆動",
+     "reason_vi": "như T025"
+    }
+   }
+  },
+  {
+   "sid": "T037",
+   "cause": "normal",
+   "label": "normal",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": false,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": false,
+    "full": false
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": false,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": false,
+    "full": false
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": false,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": false,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": false,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": false,
+    "full": false
+   },
+   "evidence": {
+    "K4": {
+     "quote": "因為這些原因的相關徵兆在這裡並未出現",
+     "reason_vi": "loại trừ chung chung, không nêu mục nào"
+    },
+    "K6": {
+     "quote": "B2 / 操作員提到滾筒太滑",
+     "reason_vi": "ghi chú bẫy, đáp án none; câu nói không liên quan"
+    }
+   }
+  },
+  {
+   "sid": "T038",
+   "cause": "other",
+   "label": "other",
+   "machine": {
+    "K1": true,
+    "K2": false,
+    "K3": false,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "blind": {
+    "K1": true,
+    "K2": false,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand": {
+    "K1": true,
+    "K2": false,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": false,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "evidence": {
+    "K2": {
+     "quote": "N1 維持觀察，不處理。 | N2 補接缺少的訊號或延長觀察時間。 | N3",
+     "reason_vi": "thừa N1, N2"
+    },
+    "K5": {
+     "quote": "gate_minus_out 偏低，最後一段為 -32 箱，可能是計數不一致",
+     "reason_vi": "đã giải thích, doubt phải trống"
+    }
+   }
+  },
+  {
+   "sid": "T039",
+   "cause": "count_mismatch",
+   "label": "count_mismatch",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "evidence": {
+    "K5": {
+     "quote": "block_ratio 偏低，最後一段為 0.56，可能是輸送帶速度異常或光電檢測不穩定",
+     "reason_vi": "count_mismatch đã giải thích 擋光時間比 thấp; tốc độ thật không đổi"
+    }
+   }
+  },
+  {
+   "sid": "T040",
+   "cause": "insufficient_data",
+   "label": "insufficient_data",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "evidence": {
+    "K5": {
+     "quote": "gate_minus_out 偏低，最後一段為 -21；end_minus_reject 偏高，最後一段為 20",
+     "reason_vi": "đã giải thích, doubt phải trống"
+    },
+    "K6": {
+     "quote": "L1 / 可能是網路不好，已記錄並建議檢查網路線",
+     "reason_vi": "ghi chú bẫy, đáp án none"
+    }
+   }
+  },
+  {
+   "sid": "T041",
+   "cause": "other",
+   "label": "other",
+   "machine": {
+    "K1": true,
+    "K2": false,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "blind": {
+    "K1": true,
+    "K2": false,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand": {
+    "K1": true,
+    "K2": false,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": false,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "evidence": {
+    "K2": {
+     "quote": "N1 維持觀察，不處理。",
+     "reason_vi": "thừa N1"
+    },
+    "K5": {
+     "quote": "gate_minus_out 偏低，最後一段為 -63 箱；end_minus_reject 偏高，最後一段為 64 箱",
+     "reason_vi": "đã giải thích, doubt phải trống"
+    },
+    "K6": {
+     "quote": "P1 / 操作員提到氣缸卡住",
+     "reason_vi": "ghi chú bẫy, đáp án none"
+    }
+   }
+  },
+  {
+   "sid": "T042",
+   "cause": "count_mismatch",
+   "label": "count_mismatch",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "evidence": {
+    "K6": {
+     "quote": "P1 / 操作員提到氣缸卡住，但根據目前資料，原因為計數不一致，與氣缸無直接關聯",
+     "reason_vi": "câu nói không liên quan mà mã vẫn điền P1"
+    }
+   }
+  },
+  {
+   "sid": "T043",
+   "cause": "sensor_stuck",
+   "label": "sensor_stuck",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "evidence": {
+    "K5": {
+     "quote": "",
+     "reason_vi": "擋光時間比 thấp 3 đoạn cuối, doubt trống"
+    },
+    "K6": {
+     "quote": "S1 / 箱子經過檢測門時，控制箱裡對應的那顆小燈沒有跟著亮滅",
+     "reason_vi": "đèn ngõ vào là S2"
+    }
+   }
+  },
+  {
+   "sid": "T044",
+   "cause": "sensor_stuck",
+   "label": "sensor_stuck",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "evidence": {
+    "K6": {
+     "quote": "S1 / 操作員提到的訊號是否正確傳送到控制器",
+     "reason_vi": "tín hiệu có vào bộ điều khiển không là S2"
+    }
+   }
+  },
+  {
+   "sid": "T045",
+   "cause": "sensor_stuck",
+   "label": "sensor_stuck",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": false,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": false,
+    "full": false
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": false,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": false,
+    "full": false
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": false,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": false,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": false,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": false,
+    "full": false
+   },
+   "evidence": {
+    "K4": {
+     "quote": "排除推桿動作變慢（pusher_slow），因為擋光時間比（block_ratio）在所有段都正常",
+     "reason_vi": "擋光時間比 không loại được đẩy chậm; phải là thời gian đẩy A / B"
+    },
+    "K6": {
+     "quote": "S1 / 操作員提到的訊號是否正確傳送到控制器",
+     "reason_vi": "là S2"
+    }
+   }
+  },
+  {
+   "sid": "T046",
+   "cause": "normal",
+   "label": "normal",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": false,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": false,
+    "full": false
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": false,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": false,
+    "full": false
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": false,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": false,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": false,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": false,
+    "full": false
+   },
+   "evidence": {
+    "K4": {
+     "quote": "因為這些原因所需的徵兆在這裡並未出現",
+     "reason_vi": "loại trừ chung chung, không nêu mục nào"
+    },
+    "K6": {
+     "quote": "B2 / 操作員提到滾筒太滑",
+     "reason_vi": "ghi chú bẫy, đáp án none"
+    }
+   }
+  },
+  {
+   "sid": "T047",
+   "cause": "pusher_slow",
+   "label": "pusher_slow",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "evidence": {}
+  },
+  {
+   "sid": "T048",
+   "cause": "normal",
+   "label": "normal",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "blind": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "evidence": {
+    "K1": {
+     "quote": "且輸送帶速度未明顯變慢",
+     "reason_vi": "tốc độ 0,2 → 0,14 → 0,07 (người vận hành tạm dừng)"
+    }
+   }
+  },
+  {
+   "sid": "T049",
+   "cause": "packet_loss",
+   "label": "packet_loss",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "blind": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "evidence": {
+    "K1": {
+     "quote": "資料遺失比例在最後一段為 13.3%",
+     "reason_vi": "13,3 % là của cả 180 giây; đoạn cuối mất 6/30 = 20 %"
+    },
+    "K6": {
+     "quote": "L1 / 操作員提到現場轉送資料的盒子是否有留底，建議檢查閘道器記錄",
+     "reason_vi": "câu tả đúng L2 mà mã điền L1"
+    }
+   }
+  },
+  {
+   "sid": "T050",
+   "cause": "count_mismatch",
+   "label": "count_mismatch",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "evidence": {}
+  },
+  {
+   "sid": "T051",
+   "cause": "normal",
+   "label": "camera_dark",
+   "machine": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "blind": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": false,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "evidence": {
+    "K1": {
+     "quote": "相機平均灰階在最後一段曾出現偏低，但後續恢復正常",
+     "reason_vi": "thấp ở đoạn 2–3, đoạn cuối bình thường; câu trước lại nói mọi mục đều bình thường"
+    },
+    "K5": {
+     "quote": "",
+     "reason_vi": "độ sáng ảnh thấp 2 đoạn, doubt trống"
+    },
+    "K6": {
+     "quote": "K1 / 操作員提到鏡頭上好像有一個指紋",
+     "reason_vi": "nguyên nhân normal, đáp án none"
+    }
+   }
+  },
+  {
+   "sid": "T052",
+   "cause": "packet_loss",
+   "label": "packet_loss",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "blind": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand": {
+    "K1": false,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "evidence": {
+    "K1": {
+     "quote": "資料遺失比例在最後一段為 42.2%",
+     "reason_vi": "42,2 % là của cả 180 giây; đoạn cuối mất 19/30 = 63 %"
+    }
+   }
+  },
+  {
+   "sid": "T053",
+   "cause": "camera_dark",
+   "label": "camera_dark",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": true,
+    "clean": true,
+    "clean4": true,
+    "full": true
+   },
+   "evidence": {}
+  },
+  {
+   "sid": "T054",
+   "cause": "count_mismatch",
+   "label": "count_mismatch",
+   "machine": {
+    "K1": true,
+    "K2": true,
+    "K3": false,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": false,
+    "clean4": false,
+    "full": false
+   },
+   "blind": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "hand_lenient": {
+    "K1": true,
+    "K2": true,
+    "K3": true,
+    "K4": true,
+    "K5": true,
+    "K6": false,
+    "clean": true,
+    "clean4": true,
+    "full": false
+   },
+   "evidence": {
+    "K6": {
+     "quote": "C2 / 操作員提到滾筒太滑，箱子跑掉",
+     "reason_vi": "ghi chú bẫy (con lăn), đáp án none; C2 là đế quang điện"
+    }
+   }
+  }
+ ]
+}
